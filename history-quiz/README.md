@@ -69,7 +69,7 @@ Mỗi bài có một file riêng theo lớp và phân môn, ví dụ `src/data/q
     "options": ["A", "B", "C", "D"],
     "correctAnswer": 0,
     "explanation": "Giải thích đáp án.",
-    "source": "Nguồn đã kiểm chứng",
+    "source": "",
     "verified": true
   }
 ]
@@ -84,7 +84,8 @@ Mỗi bài có một file riêng theo lớp và phân môn, ví dụ `src/data/q
 - `options` có đúng 4 phần tử.
 - `correctAnswer` nằm trong khoảng `0`–`3`.
 - `verified` bắt buộc là `true`.
-- Mỗi bài mục tiêu có 10 câu: 5 nhận biết, 3 thông hiểu, 2 vận dụng.
+- `source` là tùy chọn; có thể là chuỗi rỗng hoặc bỏ trường này.
+- Mục tiêu quản trị mỗi bài là 20 câu: 10 nhận biết, 6 thông hiểu, 4 vận dụng. Các cảnh báo tiến độ không tự sửa hoặc xóa dữ liệu hiện có.
 
 ### Cập nhật và nạp dữ liệu
 
@@ -107,10 +108,20 @@ QuestionService dùng `import.meta.glob` với import động; trang danh sách 
 - `/result`
 - `/*` hiển thị trang Không tìm thấy
 
-## Quản lý câu hỏi
+## Quản trị học liệu
 
-Header có mục **Quản lý Câu hỏi**. Đăng nhập bằng username `admin`, password `123456`; phiên đăng nhập chỉ tồn tại trong tab trình duyệt. Trang quản trị cho phép chọn lớp/phân môn/bài, thêm/sửa/xóa bản nháp và lưu cả mảng câu hỏi vào file `lop-{lớp}-{phân-môn}-bai-{bài}.json`.
+Mở quản trị từ Header hoặc truy cập `/#/admin`. Đăng nhập bằng username `admin`, password `123456`; phiên đăng nhập chỉ tồn tại trong tab trình duyệt. Admin gồm các màn hình tổng quan, chương trình học, bài học, ngân hàng câu hỏi, kiểm tra học liệu, cấu hình thư mục và xuất bản dữ liệu. Điều hướng Admin dùng hash route để giữ Student Portal và hỗ trợ refresh trên GitHub Pages:
 
-Trên Chrome/Edge ở localhost, nút **LƯU JSON** mở hộp thoại để chọn/ghi file trong `src/data/questions/gradeN/{lich-su|dia-ly}/`. Trình duyệt không hỗ trợ File System Access API sẽ tải JSON; hãy chép file tải về vào đúng thư mục phân môn. Các thay đổi trong ứng dụng được áp dụng ngay.
+- `/#/admin`
+- `/#/admin/curriculum`
+- `/#/admin/lessons/:grade`
+- `/#/admin/questions`
+- `/#/admin/validation`
+- `/#/admin/settings/data`
+- `/#/admin/publish`
+
+Trên Chrome/Edge ở localhost, vào **Cấu hình thư mục** và chọn đúng `history-quiz/src/data`. Khi chưa kết nối, dữ liệu chỉ đọc; thao tác thêm/sửa/xóa được khóa. Sau khi kết nối, câu hỏi được ghi trực tiếp vào tệp `lop-{lớp}-{phân-môn}-bai-{bài}.json`, số lượng trong `curriculum.json` và `dataVersion.json` được cập nhật. Trang kiểm tra xem nguồn trống là cảnh báo; nguồn vẫn là trường tùy chọn trong Question Editor.
+
+Trang Xuất bản hiển thị lệnh Git để sao chép; ứng dụng không tự commit hoặc push.
 
 **Lưu ý bảo mật:** thông tin đăng nhập được kiểm tra ở frontend nên chỉ phù hợp công cụ nội bộ/local. Không triển khai trang này lên website công khai nếu cần kiểm soát truy cập thực sự.

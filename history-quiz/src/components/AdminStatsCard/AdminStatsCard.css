@@ -1,0 +1,8 @@
+.admin-stat-card { display: flex; min-height: 126px; align-items: flex-start; gap: 15px; padding: 19px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; box-shadow: 0 4px 16px rgba(15, 23, 42, .035); }
+.admin-stat-icon { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 10px; color: #1d4ed8; background: #dbeafe; font-size: 1.25rem; font-weight: 800; }
+.admin-stat-card--green .admin-stat-icon { color: #15803d; background: #dcfce7; }
+.admin-stat-card--amber .admin-stat-icon { color: #b45309; background: #fef3c7; }
+.admin-stat-card--red .admin-stat-icon { color: #b91c1c; background: #fee2e2; }
+.admin-stat-card p { margin: 0 0 6px; color: #64748b; font-size: .78rem; font-weight: 650; }
+.admin-stat-card strong { display: block; font-size: 1.55rem; line-height: 1; }
+.admin-stat-card small { display: block; margin-top: 8px; color: #94a3b8; font-size: .72rem; }

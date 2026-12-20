@@ -51,7 +51,7 @@ Thư mục `history-quiz/dist/` là bản build sản xuất.
 
 ## SPA Routing
 
-Ứng dụng sử dụng History API với các route:
+Student Portal sử dụng History API với các route:
 
 - `/` — Trang chủ
 - `/grade/:grade` — Chọn phân môn với lớp 6–9; hiển thị danh sách bài Lịch sử với lớp 10–12
@@ -67,7 +67,17 @@ Vite được cấu hình `appType: "spa"` và có `_redirects` để hỗ trợ
 
 ## Quản lý câu hỏi
 
-Header có trang quản trị tại `/admin/login` và `/admin/questions`. Tài khoản local: `admin` / `123456`. CRUD lưu nguyên mảng câu hỏi vào file JSON theo từng lớp/bài; Chrome/Edge cho chọn file trong `history-quiz/src/data/questions/gradeN/` để ghi trực tiếp, trình duyệt khác tải JSON để chép vào thư mục đó. `history-quiz/src/data/` là nguồn dữ liệu duy nhất của ứng dụng.
+Admin Portal dùng hash route để chạy ổn định trên GitHub Pages:
+
+- `/#/admin` — Tổng quan
+- `/#/admin/curriculum` — Chương trình học
+- `/#/admin/lessons/:grade` — Quản lý bài học
+- `/#/admin/questions` — Ngân hàng câu hỏi
+- `/#/admin/validation` — Kiểm tra học liệu
+- `/#/admin/settings/data` — Cấu hình thư mục
+- `/#/admin/publish` — Hướng dẫn xuất bản
+
+Tài khoản local: `admin` / `123456`. Trên Chrome/Edge ở localhost, kết nối thư mục `history-quiz/src/data` trong Cấu hình thư mục để mở quyền CRUD. Thao tác ghi cập nhật đúng JSON bài học, số câu trong curriculum và `dataVersion.json`. Nguồn kiểm chứng vẫn là tùy chọn.
 
 Đây là xác thực frontend-only, không an toàn để bảo vệ website public.
 
@@ -134,7 +144,7 @@ Mỗi phân môn/lớp có thư mục riêng; file lịch sử lớp 6 có dạn
     "options": ["Đáp án A", "Đáp án B", "Đáp án C", "Đáp án D"],
     "correctAnswer": 0,
     "explanation": "Giải thích vì sao đáp án đúng.",
-    "source": "Nguồn kiến thức đã kiểm chứng",
+    "source": "",
     "verified": true
   }
 ]
@@ -150,7 +160,7 @@ Các quy tắc bắt buộc:
 - `correctAnswer`: chỉ số từ `0` đến `3`.
 - `verified`: bắt buộc `true` mới được `QuestionService` nhận.
 - `source`: ghi nguồn thực tế đã kiểm chứng, không ghi “mẫu” hoặc “giả định”.
-- Mỗi bài mục tiêu có 10 câu: 5 nhận biết, 3 thông hiểu, 2 vận dụng.
+- Mục tiêu quản trị mỗi bài là 20 câu: 10 nhận biết, 6 thông hiểu, 4 vận dụng. Trang kiểm tra chỉ cảnh báo thiếu/chưa đạt; không tự sửa nội dung.
 
 ### 3. Khi nào dữ liệu chạy
 
@@ -159,7 +169,7 @@ Sau khi khai báo bài và câu:
 1. Mở đúng trang lớp: `/grade/6`.
 2. LessonCard chỉ kích hoạt nếu bài có ít nhất một câu hợp lệ.
 3. Modal hiển thị số câu hợp lệ và cho chọn 5, 10 hoặc tất cả.
-4. Bài chỉ nên được công bố hoàn chỉnh khi đủ đúng 10 câu đã xác minh.
+4. Bài chỉ nên được công bố hoàn chỉnh khi có 20 câu đã xác minh và đạt phân bổ mục tiêu 10/6/4.
 5. Giữ đúng quy ước tên file `lop-{lớp}-{phân-môn}-bai-{bài}.json`; `subject`, `textbook`, `grade`, `lessonId` và `verified` phải khớp dữ liệu.
 
 ## Kiểm tra

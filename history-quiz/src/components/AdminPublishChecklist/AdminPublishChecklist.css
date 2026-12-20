@@ -1,0 +1,16 @@
+.admin-publish-steps { display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.admin-publish-steps li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 14px 0; border-bottom: 1px solid #f1f5f9; }
+.admin-publish-steps li:last-child { border-bottom: 0; }
+.admin-publish-number { display: grid; width: 30px; height: 30px; place-items: center; border: 1px solid #cbd5e1; border-radius: 50%; color: #64748b; font-size: .78rem; font-weight: 850; }
+.admin-publish-steps li.is-done .admin-publish-number { color: #166534; border-color: #bbf7d0; background: #f0fdf4; }
+.admin-publish-steps strong, .admin-publish-steps small { display: block; }
+.admin-publish-steps strong { font-size: .86rem; }
+.admin-publish-steps small { margin-top: 4px; color: #64748b; font-size: .77rem; line-height: 1.4; }
+.admin-publish-commands { overflow-x: auto; margin: 0 0 15px; padding: 15px; border-radius: 9px; color: #e2e8f0; background: #0f172a; font-size: .82rem; line-height: 1.75; }
+.admin-publish-commands code { font-family: Consolas, "Courier New", monospace; }
+.admin-publish-feedback { min-height: 1.3em; margin: 12px 0 0; color: #166534; font-size: .82rem; }
+@media (max-width: 600px) {
+  .admin-publish-steps li { grid-template-columns: 30px minmax(0,1fr); }
+  .admin-publish-steps li > button { grid-column: 2; justify-self: start; }
+  .admin-publish-commands { font-size: .7rem; }
+}

@@ -1,0 +1,5 @@
+.admin-status-badge { display: inline-flex; min-height: 25px; align-items: center; padding: 3px 9px; border: 1px solid #e2e8f0; border-radius: 999px; color: #475569; background: #f8fafc; font-size: .73rem; font-weight: 750; line-height: 1.2; white-space: nowrap; }
+.admin-status-badge--empty { color: #475569; background: #f1f5f9; }
+.admin-status-badge--drafting, .admin-status-badge--warning, .admin-status-badge--verification, .admin-status-badge--unverified { color: #92400e; border-color: #fde68a; background: #fffbeb; }
+.admin-status-badge--complete, .admin-status-badge--success, .admin-status-badge--verified { color: #166534; border-color: #bbf7d0; background: #f0fdf4; }
+.admin-status-badge--error { color: #b91c1c; border-color: #fecaca; background: #fef2f2; }

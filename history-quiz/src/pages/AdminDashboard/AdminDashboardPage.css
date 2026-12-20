@@ -1,0 +1,32 @@
+.admin-loading { padding: 18px; border: 1px solid #e2e8f0; border-radius: 10px; color: #64748b; background: #fff; }
+.admin-stats-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.admin-dashboard-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(320px, .75fr); align-items: start; gap: 16px; }
+.admin-grade-progress { display: grid; gap: 18px; }
+.admin-grade-progress-row { display: grid; grid-template-columns: minmax(145px, .8fr) minmax(120px, 1.4fr) auto; align-items: center; gap: 12px; }
+.admin-grade-progress-label strong, .admin-grade-progress-label span { display: block; }
+.admin-grade-progress-label strong { font-size: .85rem; }
+.admin-grade-progress-label span { margin-top: 3px; color: #64748b; font-size: .72rem; }
+.admin-progress-track { height: 8px; overflow: hidden; border-radius: 99px; background: #e2e8f0; }
+.admin-progress-track span { display: block; height: 100%; border-radius: inherit; background: #2563eb; transition: width .25s ease; }
+.admin-action-items { display: grid; gap: 8px; }
+.admin-action-item { display: grid; grid-template-columns: minmax(0, 1fr) 34px auto; align-items: center; gap: 9px; padding: 11px 0; border-bottom: 1px solid #f1f5f9; }
+.admin-action-item:last-child { border-bottom: 0; }
+.admin-action-item strong, .admin-action-item small { display: block; }
+.admin-action-item strong { font-size: .82rem; }
+.admin-action-item small { margin-top: 4px; color: #64748b; font-size: .72rem; line-height: 1.4; }
+.admin-action-item > span { display: grid; width: 28px; height: 28px; place-items: center; border-radius: 50%; color: #334155; background: #f1f5f9; font-size: .75rem; font-weight: 800; }
+@media (max-width: 1150px) { .admin-stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 900px) { .admin-dashboard-grid { grid-template-columns: 1fr; } }
+@media (max-width: 560px) {
+  .admin-stats-grid { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .admin-stat-card { min-height: 110px; gap: 9px; padding: 13px 10px; }
+  .admin-stat-icon { width: 32px; height: 32px; font-size: 1rem; }
+  .admin-stat-card strong { font-size: 1.2rem; }
+  .admin-stat-card p { font-size: .68rem; }
+  .admin-stat-card small { font-size: .63rem; }
+  .admin-grade-progress-row { grid-template-columns: 1fr auto; gap: 8px; }
+  .admin-grade-progress-row .admin-progress-track { grid-column: 1; grid-row: 2; }
+  .admin-grade-progress-row .admin-button { grid-column: 2; grid-row: 1 / span 2; }
+  .admin-action-item { grid-template-columns: minmax(0, 1fr) 30px; }
+  .admin-action-item button { grid-column: 1 / -1; justify-self: start; }
+}

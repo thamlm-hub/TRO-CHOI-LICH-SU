@@ -1,0 +1,24 @@
+.admin-validation-summary { display: grid; gap: 5px; padding: 16px 18px; border: 1px solid #bbf7d0; border-radius: 10px; color: #166534; background: #f0fdf4; }
+.admin-validation-summary span { font-size: .84rem; line-height: 1.5; }
+.admin-validation-summary.has-errors { border-color: #fecaca; color: #991b1b; background: #fef2f2; }
+.admin-validation-summary.has-warnings { border-color: #fde68a; color: #92400e; background: #fffbeb; }
+.admin-validation-categories { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 16px 0; }
+.admin-validation-category { display: grid; grid-template-columns: 1fr auto; gap: 5px; padding: 12px; border: 1px solid #e2e8f0; border-radius: 9px; background: #fff; }
+.admin-validation-category > span { color: #475569; font-size: .78rem; font-weight: 700; }
+.admin-validation-category > strong { grid-row: span 2; align-self: center; font-size: 1.1rem; }
+.admin-validation-category > small { color: #94a3b8; font-size: .68rem; }
+.admin-validation-issues { display: grid; gap: 8px; }
+.admin-validation-issue { display: grid; grid-template-columns: 82px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid #e2e8f0; border-radius: 9px; background: #fff; }
+.admin-validation-issue[data-severity="error"] { border-left: 3px solid #dc2626; }
+.admin-validation-issue[data-severity="warning"] { border-left: 3px solid #f59e0b; }
+.admin-validation-severity { color: #92400e; font-size: .67rem; font-weight: 850; letter-spacing: .04em; }
+.admin-validation-issue[data-severity="error"] .admin-validation-severity { color: #b91c1c; }
+.admin-validation-issue strong, .admin-validation-issue small { display: block; }
+.admin-validation-issue strong { color: #334155; font-size: .83rem; line-height: 1.4; }
+.admin-validation-issue small { margin-top: 4px; color: #64748b; font-size: .72rem; }
+@media (max-width: 980px) { .admin-validation-categories { grid-template-columns: repeat(3, minmax(0,1fr)); } }
+@media (max-width: 650px) {
+  .admin-validation-categories { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .admin-validation-issue { grid-template-columns: 1fr auto; }
+  .admin-validation-severity { grid-column: 1 / -1; }
+}

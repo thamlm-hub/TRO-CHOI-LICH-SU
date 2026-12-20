@@ -43,7 +43,8 @@ for (let grade = 6; grade <= 12; grade += 1) {
         throw new TypeError(`Question file must contain an array: ${filePath}`);
       }
 
-      dataHash.update(`${path.relative(dataRoot, filePath)}\0`);
+      const relativePath = path.relative(dataRoot, filePath).split(path.sep).join("/");
+      dataHash.update(`${relativePath}\0`);
       dataHash.update(content);
 
       const lessonNumber = Number(file.match(/\d+/g).pop());
@@ -54,7 +55,7 @@ for (let grade = 6; grade <= 12; grade += 1) {
 
       const ids = new Set();
       lesson.questionCount = questions.filter(question => {
-        const valid = isValidQuestion(question, grade, subject, lessonNumber) && !ids.has(question.id);
+        const valid = isValidQuestion(question, grade, subject, lessonNumber, gradeData.edition) && !ids.has(question.id);
         if (valid) ids.add(question.id);
         return valid;
       }).length;
@@ -79,7 +80,7 @@ writeFileSync(
 );
 console.log("Updated curriculum counts and data version from src/data.");
 
-function isValidQuestion(question, grade, subject, lessonNumber) {
+function isValidQuestion(question, grade, subject, lessonNumber, edition) {
   return Boolean(
     question &&
     typeof question.id === "string" &&
@@ -87,13 +88,14 @@ function isValidQuestion(question, grade, subject, lessonNumber) {
     question.subject === subject &&
     question.lessonId === lessonNumber &&
     question.textbook === "KNTT" &&
+    question.edition === edition &&
+    ["recognition", "understanding", "application"].includes(question.difficulty) &&
     question.verified === true &&
     typeof question.question === "string" &&
     question.question.trim() &&
     typeof question.explanation === "string" &&
     question.explanation.trim() &&
-    typeof question.source === "string" &&
-    question.source.trim() &&
+    (question.source === undefined || typeof question.source === "string") &&
     Array.isArray(question.options) &&
     question.options.length === 4 &&
     question.options.every(option => typeof option === "string" && option.trim()) &&

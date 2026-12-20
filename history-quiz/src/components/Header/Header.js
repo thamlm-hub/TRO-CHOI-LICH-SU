@@ -1,5 +1,5 @@
 import "./Header.css";
-import { navigate } from "../../router/index.js";
+import { navigate, navigateAdmin } from "../../router/index.js";
 import { isAdminAuthenticated } from "../../services/adminAuthService.js";
 
 export function renderHeader(container) {
@@ -16,7 +16,7 @@ export function renderHeader(container) {
     </header>`);
   container.querySelector(".brand").addEventListener("click", () => navigate("/"));
   container.querySelector(".admin-link").addEventListener("click", () => {
-    navigate(isAdminAuthenticated() ? "/admin/questions" : "/admin/login");
+    navigateAdmin(isAdminAuthenticated() ? "/admin" : "/admin/login");
   });
   const saved = (() => { try { return localStorage.getItem("historyTheme") || "dark"; } catch { return "dark"; } })();
   applyTheme(saved);

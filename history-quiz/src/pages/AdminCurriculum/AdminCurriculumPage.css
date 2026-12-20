@@ -1,0 +1,19 @@
+.admin-curriculum-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 15px; }
+.admin-curriculum-card { display: flex; min-width: 0; flex-direction: column; padding: 18px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; box-shadow: 0 4px 16px rgba(15, 23, 42, .035); }
+.admin-curriculum-card-top { display: flex; min-height: 55px; align-items: flex-start; gap: 11px; }
+.admin-grade-number { display: grid; width: 42px; height: 42px; flex: 0 0 auto; place-items: center; border-radius: 10px; color: #1d4ed8; background: #dbeafe; font-size: 1.2rem; font-weight: 850; }
+.admin-curriculum-card-top > div { min-width: 0; flex: 1; }
+.admin-curriculum-card-top h2 { margin: 0 0 4px; font-size: 1rem; }
+.admin-curriculum-card-top p { margin: 0; color: #64748b; font-size: .75rem; line-height: 1.4; }
+.admin-curriculum-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 19px 0; padding: 12px 0; border-top: 1px solid #f1f5f9; border-bottom: 1px solid #f1f5f9; }
+.admin-curriculum-metrics strong, .admin-curriculum-metrics span { display: block; }
+.admin-curriculum-metrics strong { font-size: 1.1rem; }
+.admin-curriculum-metrics span { margin-top: 3px; color: #64748b; font-size: .69rem; }
+.admin-curriculum-progress small { display: block; margin-top: 7px; color: #64748b; font-size: .7rem; }
+.admin-curriculum-card footer { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 18px; }
+.admin-curriculum-edition { color: #94a3b8; font-size: .66rem; line-height: 1.3; }
+@media (max-width: 1100px) { .admin-curriculum-grid { grid-template-columns: repeat(2, minmax(0,1fr)); } }
+@media (max-width: 620px) {
+  .admin-curriculum-grid { grid-template-columns: 1fr; }
+  .admin-curriculum-card { padding: 15px; }
+}

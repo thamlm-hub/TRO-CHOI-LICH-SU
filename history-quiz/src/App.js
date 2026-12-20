@@ -1,4 +1,4 @@
-import { getPath, navigate } from "./router/index.js";
+import { getAdminLocation, getPath, navigate, navigateAdmin } from "./router/index.js";
 import { renderHeader } from "./components/Header/Header.js";
 import { renderHome } from "./pages/Home/HomePage.js";
 import { renderLessons } from "./pages/Lessons/LessonsPage.js";
@@ -8,12 +8,37 @@ import { renderNotFound } from "./pages/NotFound/NotFoundPage.js";
 import { quizStore } from "./store/quizStore.js";
 import { isAdminAuthenticated } from "./services/adminAuthService.js";
 import { renderAdminLogin } from "./pages/AdminLogin/AdminLoginPage.js";
-import { renderAdminQuestions } from "./pages/AdminQuestions/AdminQuestionsPage.js";
 import { getSubjectsByGrade } from "./services/curriculumService.js";
 import { getSubjectPath } from "./router/routes.js";
+import { renderAdminPortal } from "./pages/AdminPortal/AdminPortal.js";
+import { getAdminStatus, setSaveStatus } from "./services/adminStatusService.js";
 
 export function renderApp() {
   const app = document.getElementById("app");
+  const adminLocation = getAdminLocation();
+  if (!adminLocation && /^\/admin(?:\/|$)/.test(window.location.pathname)) {
+    navigateAdmin(window.location.pathname + window.location.search);
+    return;
+  }
+  if (adminLocation) {
+    document.body.classList.add("admin-mode");
+    if (adminLocation.path === "/admin/login") {
+      if (isAdminAuthenticated()) {
+        navigateAdmin("/admin");
+        return;
+      }
+      app.replaceChildren();
+      renderAdminLogin(app);
+      return;
+    }
+    if (!isAdminAuthenticated()) {
+      navigateAdmin("/admin/login");
+      return;
+    }
+    renderAdminPortal(app, adminLocation);
+    return;
+  }
+  document.body.classList.remove("admin-mode");
   app.innerHTML = "";
   app.insertAdjacentHTML("beforeend", '<div id="modal-root"></div>');
   renderHeader(app);
@@ -80,13 +105,26 @@ export function renderApp() {
       return;
     }
     else renderResult(page);
-  } else if (path === "/admin/login") {
-    renderAdminLogin(page);
-  } else if (path === "/admin/questions") {
-    if (!isAdminAuthenticated()) navigate("/admin/login");
-    else renderAdminQuestions(page);
   } else renderNotFound(page);
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+let lastKnownHash = window.location.hash;
+
 window.addEventListener("popstate", renderApp);
+window.addEventListener("hashchange", () => {
+  if (getAdminStatus().save === "dirty") {
+    const confirmed = window.confirm("Bạn có thay đổi chưa lưu. Rời trang sẽ làm mất các nội dung đang nhập. Tiếp tục?");
+    if (!confirmed) {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${window.location.pathname}${window.location.search}${lastKnownHash}`
+      );
+      return;
+    }
+    setSaveStatus("saved");
+  }
+  lastKnownHash = window.location.hash;
+  renderApp();
+});

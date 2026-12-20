@@ -1,0 +1,2 @@
+.admin-data-settings { animation: admin-settings-appear .18s ease-out; }
+@keyframes admin-settings-appear { from { opacity: .7; } to { opacity: 1; } }

@@ -1,0 +1,7 @@
+.admin-validation-controls { display: flex; align-items: center; gap: 9px; margin-bottom: 14px; }
+.admin-validation-run-status { margin-left: auto; color: #64748b; font-size: .8rem; }
+.admin-validation-panel { display: grid; gap: 12px; }
+@media (max-width: 600px) {
+  .admin-validation-controls { flex-wrap: wrap; }
+  .admin-validation-run-status { width: 100%; margin-left: 0; }
+}

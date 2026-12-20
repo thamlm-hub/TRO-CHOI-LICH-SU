@@ -1,369 +1,316 @@
 import "./AdminQuestionsPage.css";
-import {
-  getGrades,
-  getGrade,
-  getLessonsByGrade,
-  getSubjectsByGrade,
-  updateLessonQuestionCount
-} from "../../services/curriculumService.js";
-import {
-  getQuestionsForManagement,
-  setLessonQuestions,
-  validateQuestionData
-} from "../../services/questionService.js";
-import { logoutAdmin } from "../../services/adminAuthService.js";
-import { saveQuestionOverride } from "../../services/storageService.js";
-import { navigate } from "../../router/index.js";
+import { getGrades, getGrade, getLessonsByGrade, getSubjectsByGrade, getSubjectLabel, updateLessonQuestionCount } from "../../services/curriculumService.js";
+import { getQuestionInventory, getQuestionsForManagement, setLessonQuestions } from "../../services/questionService.js";
+import { getDataDirectoryConnection, saveQuestionData } from "../../services/dataFileService.js";
+import { getInventoryQuestions } from "../../services/adminDataService.js";
+import { setSaveStatus } from "../../services/adminStatusService.js";
+import { navigateAdmin } from "../../router/index.js";
+import { renderAdminPageHeading } from "../../components/AdminPageHeading/AdminPageHeading.js";
+import { renderAdminQuestionTable } from "../../components/AdminQuestionTable/AdminQuestionTable.js";
+import { renderAdminQuestionEditor } from "../../components/AdminQuestionEditor/AdminQuestionEditor.js";
+import { renderAdminQuestionDetails } from "../../components/AdminQuestionDetails/AdminQuestionDetails.js";
+import { showAdminConfirm } from "../../components/AdminConfirmDialog/AdminConfirmDialog.js";
+import { escapeHtml, subjectLabel } from "../../utils/adminUtils.js";
 
-const fileHandles = new Map();
-const difficulties = [
-  ["recognition", "Nhận biết"],
-  ["understanding", "Thông hiểu"],
-  ["application", "Vận dụng"]
-];
-
-export function renderAdminQuestions(container) {
-  const section = document.createElement("section");
-  section.className = "admin-page";
-  section.innerHTML = `
-    <div class="admin-head">
-      <div><p class="eyebrow">Khu vực quản trị</p><h1>Quản lý Câu hỏi</h1><p>Chọn lớp và bài học để thêm, chỉnh sửa hoặc xóa câu hỏi.</p></div>
-      <div class="admin-actions"><button class="btn btn-secondary" type="button" data-home>TRANG CHỦ</button><button class="btn btn-secondary" type="button" data-logout>ĐĂNG XUẤT</button></div>
-    </div>
-    <div class="admin-toolbar">
-      <label>Lớp học<select class="admin-select" id="admin-grade"></select></label>
-      <label>Phân môn<select class="admin-select" id="admin-subject"></select></label>
-      <label>Bài học<select class="admin-select" id="admin-lesson"></select></label>
-      <button class="btn btn-primary" type="button" id="admin-reload">TẢI LẠI</button>
-    </div>
-    <div class="admin-note">
-      Thay đổi được ghi trực tiếp vào tệp JSON đã chọn. Hãy chọn đúng file trong <code>src/data/questions/gradeN/{lich-su|dia-ly}/</code>.
-      Nếu trình duyệt không hỗ trợ ghi file, ứng dụng sẽ tải JSON để bạn thay thế file trong thư mục phân môn tương ứng. Câu hỏi chưa đánh dấu xác minh sẽ không xuất hiện trong trò chơi.
-    </div>
-    <div class="admin-status" role="status" aria-live="polite">Chọn bài học để tải câu hỏi.</div>
-    <div class="admin-question-list"></div>
-    <form class="question-form admin-add-form" id="admin-add-form"></form>
-    <div class="admin-footer-actions">
-      <button class="btn btn-secondary" type="button" id="admin-discard">HỦY THAY ĐỔI</button>
-      <button class="btn btn-primary" type="button" id="admin-save" disabled>LƯU JSON</button>
-    </div>`;
-  container.appendChild(section);
-
-  const gradeSelect = section.querySelector("#admin-grade");
-  const subjectSelect = section.querySelector("#admin-subject");
-  const lessonSelect = section.querySelector("#admin-lesson");
-  const list = section.querySelector(".admin-question-list");
-  const addForm = section.querySelector("#admin-add-form");
-  const status = section.querySelector(".admin-status");
-  const saveButton = section.querySelector("#admin-save");
-  let selectedQuestions = [];
-  let baseline = "[]";
-  let selectedGrade = 6;
-  let selectedSubject = "lich-su";
-  let selectedLesson = null;
-  let loadToken = 0;
-
-  gradeSelect.innerHTML = getGrades().map(grade =>
-    `<option value="${grade.grade}">Lớp ${grade.grade} — ${escapeHtml(grade.textbook)}</option>`
-  ).join("");
-
-  const setStatus = (message, kind = "") => {
-    status.textContent = message;
-    status.dataset.kind = kind;
-  };
-
-  const currentFileName = () => `lop-${selectedGrade}-${selectedSubject}-bai-${selectedLesson}.json`;
-  const hasChanges = () => JSON.stringify(selectedQuestions) !== baseline;
-  const updateSaveButton = () => {
-    saveButton.disabled = selectedLesson === null || !hasChanges();
-  };
-
-  function renderQuestions() {
-    list.replaceChildren();
-    if (!selectedQuestions.length) {
-      list.innerHTML = '<div class="admin-empty">Bài này hiện chưa có câu hỏi. Bạn có thể thêm câu hỏi bên dưới.</div>';
-      return;
-    }
-    selectedQuestions.forEach((question, index) => {
-      list.appendChild(createQuestionForm(question, index));
-    });
-  }
-
-  async function loadSelectedLesson() {
-    const token = ++loadToken;
-    selectedGrade = Number(gradeSelect.value);
-    selectedLesson = lessonSelect.value ? Number(lessonSelect.value) : null;
-    selectedQuestions = [];
-    baseline = "[]";
-    list.replaceChildren();
-    renderAddForm(addForm);
-    updateSaveButton();
-    if (selectedLesson === null) {
-      setStatus("Lớp này chưa có bài học đã xác minh để quản lý.");
-      return;
-    }
-    setStatus(`Đang tải ${currentFileName()}...`);
-    try {
-      const loaded = await getQuestionsForManagement(selectedGrade, selectedSubject, selectedLesson);
-      if (token !== loadToken || !section.isConnected) return;
-      selectedQuestions = loaded;
-      baseline = JSON.stringify(loaded);
-      renderQuestions();
-      const playable = loaded.filter(validateQuestionData).length;
-      setStatus(`${loaded.length} câu trong file; ${playable} câu hợp lệ và đã xác minh, được dùng trong trò chơi.`, "success");
-      updateSaveButton();
-    } catch (error) {
-      if (token !== loadToken) return;
-      setStatus("Không đọc được file câu hỏi. Kiểm tra JSON rồi thử tải lại.", "error");
-      console.error("Could not load question data for management:", error);
-    }
-  }
-
-  section.addEventListener("submit", event => {
-    const form = event.target.closest(".question-form");
-    if (!form || !section.contains(form)) return;
-    event.preventDefault();
-    const mode = form.dataset.mode;
-    const existingIndex = Number(form.dataset.index);
-    const existing = mode === "edit" ? selectedQuestions[existingIndex] : null;
-    const candidate = readQuestionForm(form, existing);
-    if (mode === "add") candidate.id = generateQuestionId();
-    const error = validateDraft(candidate);
-    if (error) {
-      setStatus(error, "error");
-      return;
-    }
-    if (mode === "edit") selectedQuestions[existingIndex] = candidate;
-    else selectedQuestions.push(candidate);
-    renderQuestions();
-    renderAddForm(addForm);
-    updateSaveButton();
-    setStatus("Đã cập nhật bản nháp. Nhấn “LƯU JSON” để ghi file.", "success");
-  });
-
-  section.addEventListener("click", event => {
-    const deleteButton = event.target.closest("[data-delete]");
-    if (!deleteButton) return;
-    const index = Number(deleteButton.dataset.delete);
-    const removed = selectedQuestions.splice(index, 1)[0];
-    renderQuestions();
-    updateSaveButton();
-    setStatus(`Đã xóa “${removed?.id || "câu hỏi"}” khỏi bản nháp. Nhấn “LƯU JSON” để ghi file.`);
-  });
-
-  async function saveQuestions() {
-    if (selectedLesson === null || !hasChanges()) return;
-    const invalidIndex = selectedQuestions.findIndex(question => validateDraft(question));
-    if (invalidIndex !== -1) {
-      setStatus(`Câu ${invalidIndex + 1} chưa hợp lệ. Hoàn thiện đủ câu hỏi, 4 đáp án, giải thích và nguồn trước khi lưu.`, "error");
-      return;
-    }
-    const fileName = currentFileName();
-    const json = `${JSON.stringify(selectedQuestions, null, 2)}\n`;
-    try {
-      if (typeof window.showSaveFilePicker === "function" && window.isSecureContext) {
-        let handle = fileHandles.get(fileName);
-        if (!handle) {
-          handle = await window.showSaveFilePicker({
-            suggestedName: fileName,
-            types: [{ description: "JSON", accept: { "application/json": [".json"] } }]
-          });
-          if (handle.name !== fileName) {
-            setStatus(`Tên file phải là ${fileName}. Chưa lưu thay đổi.`, "error");
-            return;
-          }
-          fileHandles.set(fileName, handle);
-        }
-        const writable = await handle.createWritable();
-        await writable.write(json);
-        await writable.close();
-        setStatus(`Đã lưu ${fileName}. File nguồn đã được cập nhật.`, "success");
-      } else {
-        downloadJson(fileName, json);
-        setStatus(`Đã tải ${fileName}. Chép file vào src/data/questions/grade${selectedGrade}/${selectedSubject}/ để cập nhật nguồn.`, "success");
-      }
-
-      setLessonQuestions(selectedGrade, selectedSubject, selectedLesson, selectedQuestions);
-      saveQuestionOverride(selectedGrade, selectedSubject, selectedLesson, selectedQuestions);
-      const verifiedCount = selectedQuestions.filter(validateQuestionData).length;
-      updateLessonQuestionCount(selectedGrade, selectedSubject, selectedLesson, verifiedCount);
-      selectedQuestions = selectedQuestions.map(question => ({ ...question }));
-      baseline = JSON.stringify(selectedQuestions);
-      updateSaveButton();
-    } catch (error) {
-      if (error.name === "AbortError") return;
-      setStatus(`Không thể lưu JSON: ${error.message || "lỗi không xác định"}`, "error");
-      console.error("Could not save question JSON:", error);
-    }
-  }
-
-  async function discardChanges() {
-    const token = ++loadToken;
-    if (selectedLesson === null) return;
-    setStatus(`Đang tải lại ${currentFileName()}...`);
-    try {
-      const fresh = await getQuestionsForManagement(selectedGrade, selectedSubject, selectedLesson);
-      if (token !== loadToken) return;
-      selectedQuestions = fresh;
-      baseline = JSON.stringify(fresh);
-      renderQuestions();
-      updateSaveButton();
-      setStatus("Đã hủy thay đổi chưa lưu.", "success");
-    } catch (error) {
-      setStatus("Không tải lại được file hiện tại.", "error");
-      console.error("Could not discard question changes:", error);
-    }
-  }
-
-  function updateLessonOptions() {
-    selectedGrade = Number(gradeSelect.value);
-    selectedSubject = subjectSelect.value;
-    const lessons = getLessonsByGrade(selectedGrade, selectedSubject);
-    lessonSelect.innerHTML = lessons.map(lesson =>
-      `<option value="${lesson.lessonNumber}">Bài ${lesson.lessonNumber} — ${escapeHtml(lesson.title)}</option>`
-    ).join("");
-    lessonSelect.disabled = lessons.length === 0;
-    if (!lessons.length) {
-      selectedLesson = null;
-      selectedQuestions = [];
-      baseline = "[]";
-      list.innerHTML = '<div class="admin-empty">Chưa có bài học đã xác minh cho lớp này.</div>';
-      renderAddForm(addForm);
-      updateSaveButton();
-      setStatus("Thêm curriculum đã xác minh trước khi quản lý câu hỏi của lớp này.");
-      return;
-    }
-    loadSelectedLesson();
-  }
-
-  function updateSubjectOptions() {
-    selectedGrade = Number(gradeSelect.value);
-    const subjects = getSubjectsByGrade(selectedGrade);
-    subjectSelect.innerHTML = subjects.map(subject =>
-      `<option value="${subject.slug}">${escapeHtml(subject.label)}</option>`
-    ).join("");
-    subjectSelect.disabled = subjects.length < 2;
-    selectedSubject = subjects[0]?.slug || "";
-    updateLessonOptions();
-  }
-
-  gradeSelect.addEventListener("change", updateSubjectOptions);
-  subjectSelect.addEventListener("change", updateLessonOptions);
-  lessonSelect.addEventListener("change", loadSelectedLesson);
-  section.querySelector("#admin-reload").addEventListener("click", loadSelectedLesson);
-  saveButton.addEventListener("click", saveQuestions);
-  section.querySelector("#admin-discard").addEventListener("click", discardChanges);
-  section.querySelector("[data-home]").addEventListener("click", () => navigate("/"));
-  section.querySelector("[data-logout]").addEventListener("click", () => {
-    logoutAdmin();
-    navigate("/admin/login");
-  });
-  updateSubjectOptions();
+function listSubjects(grade) {
+  if (grade !== "all") return getSubjectsByGrade(grade);
+  const found = new Map();
+  getGrades().forEach(item => getSubjectsByGrade(item.grade).forEach(subject => {
+    found.set(subject.slug, subject);
+  }));
+  return [...found.values()];
 }
 
-function questionFormMarkup(question, title, mode) {
-  const options = question?.options || ["", "", "", ""];
-  return `
-    <h3 class="question-main">${title}</h3>
-    ${question ? `<input type="hidden" name="id" value="${escapeAttribute(question.id)}">` : ""}
-    <label class="question-main">Nội dung câu hỏi<textarea name="question" required>${escapeHtml(question?.question || "")}</textarea></label>
-    <div class="option-grid">
-      ${options.map((option, index) => `<label><span>${String.fromCharCode(65 + index)}</span><input name="option${index}" value="${escapeAttribute(option)}" placeholder="Nội dung đáp án ${String.fromCharCode(65 + index)}" required></label>`).join("")}
+function listLessons(grade, subject) {
+  const grades = grade === "all" ? getGrades() : [getGrade(grade)].filter(Boolean);
+  return grades.flatMap(item => getLessonsByGrade(item.grade, subject === "all" ? undefined : subject)
+    .map(lesson => ({
+      grade: Number(item.grade),
+      subject: lesson.subject,
+      lessonNumber: lesson.lessonNumber,
+      title: lesson.title
+    })));
+}
+
+function lessonFilterValue(lesson) {
+  return `${lesson.grade}|${lesson.subject}|${lesson.lessonNumber}`;
+}
+
+function parseLessonFilter(value) {
+  const [grade, subject, lessonNumber] = value.split("|");
+  return { grade: Number(grade), subject, lessonNumber: Number(lessonNumber) };
+}
+
+export async function renderAdminQuestionsPage(container, route) {
+  const routeMarker = container.dataset.route;
+  const initialGrade = route.query.get("grade") || "all";
+  const initialSubject = route.query.get("subject") || "all";
+  const initialLesson = route.query.has("lesson")
+    ? `${initialGrade}|${initialSubject}|${route.query.get("lesson")}`
+    : "all";
+  container.replaceChildren(renderAdminPageHeading({
+    eyebrow: "Quản lý học liệu",
+    title: "Ngân hàng câu hỏi",
+    description: "Tìm, xem và cập nhật câu hỏi theo lớp, phân môn và bài học."
+  }));
+  const controls = document.createElement("section");
+  controls.className = "admin-card admin-question-filters";
+  controls.innerHTML = `
+    <div class="admin-question-filter-grid">
+      <label class="admin-form-field admin-question-search">Tìm câu hỏi
+        <input class="admin-input" type="search" placeholder="Tìm theo nội dung hoặc mã câu hỏi" aria-label="Tìm câu hỏi" />
+      </label>
+      <label class="admin-form-field">Lớp học<select class="admin-select" data-filter="grade" aria-label="Lọc theo lớp"></select></label>
+      <label class="admin-form-field">Phân môn<select class="admin-select" data-filter="subject" aria-label="Lọc theo phân môn"></select></label>
+      <label class="admin-form-field">Bài học<select class="admin-select" data-filter="lesson" aria-label="Lọc theo bài học"></select></label>
+      <label class="admin-form-field">Mức độ<select class="admin-select" data-filter="difficulty" aria-label="Lọc theo mức độ">
+        <option value="all">Tất cả mức độ</option><option value="recognition">Nhận biết</option>
+        <option value="understanding">Thông hiểu</option><option value="application">Vận dụng</option>
+      </select></label>
+      <label class="admin-form-field">Xác minh<select class="admin-select" data-filter="verification" aria-label="Lọc theo trạng thái xác minh">
+        <option value="all">Tất cả trạng thái</option><option value="verified">Đã xác minh</option><option value="unverified">Chưa xác minh</option>
+      </select></label>
     </div>
-    <label>Đáp án đúng<select name="correctAnswer">${options.map((_, index) => `<option value="${index}" ${question?.correctAnswer === index ? "selected" : ""}>${String.fromCharCode(65 + index)}</option>`).join("")}</select></label>
-    <label>Độ khó<select name="difficulty">${difficulties.map(([value, label]) => `<option value="${value}" ${question?.difficulty === value ? "selected" : ""}>${label}</option>`).join("")}</select></label>
-    <label class="question-explanation">Giải thích<textarea name="explanation" required>${escapeHtml(question?.explanation || "")}</textarea></label>
-    <label class="question-source">Nguồn kiểm chứng<input name="source" value="${escapeAttribute(question?.source || "")}" placeholder="Tên tài liệu, trang hoặc đường dẫn nguồn" required></label>
-    <div class="question-form-actions">
-      <label class="verified-toggle"><input type="checkbox" name="verified" ${question?.verified ? "checked" : ""}><span>Đã xác minh</span></label>
-      <div>
-        ${mode === "edit" ? '<button class="btn btn-secondary btn-danger" type="button" data-delete>XÓA</button>' : ""}
-        <button class="btn btn-secondary" type="submit">${mode === "edit" ? "CẬP NHẬT BẢN NHÁP" : "THÊM VÀO DANH SÁCH"}</button>
+    <p class="admin-question-connection" role="status" aria-live="polite"></p>
+    <div class="admin-question-toolbar"><span class="admin-question-count" aria-live="polite"></span>
+      <div class="admin-inline-actions">
+        <button type="button" class="admin-button admin-button--secondary" data-settings>Kết nối thư mục</button>
+        <button type="button" class="admin-button" data-add disabled>+ Thêm câu hỏi</button>
       </div>
     </div>`;
-}
+  container.appendChild(controls);
+  const listSection = document.createElement("section");
+  listSection.className = "admin-card admin-section-gap";
+  const table = document.createElement("div");
+  const pagination = document.createElement("div");
+  pagination.className = "admin-question-pagination";
+  listSection.appendChild(table);
+  listSection.appendChild(pagination);
+  container.appendChild(listSection);
 
-function createQuestionForm(question, index) {
-  const form = document.createElement("form");
-  form.className = "question-form";
-  form.dataset.index = String(index);
-  form.dataset.mode = "edit";
-  form.innerHTML = questionFormMarkup(question, `CÂU ${index + 1} · ${escapeHtml(question.id || "Chưa có ID")}`, "edit");
-  form.querySelector("[data-delete]").dataset.delete = String(index);
-  return form;
-}
+  const gradeSelect = controls.querySelector('[data-filter="grade"]');
+  const subjectSelect = controls.querySelector('[data-filter="subject"]');
+  const lessonSelect = controls.querySelector('[data-filter="lesson"]');
+  const searchInput = controls.querySelector('input[type="search"]');
+  const difficultySelect = controls.querySelector('[data-filter="difficulty"]');
+  const verificationSelect = controls.querySelector('[data-filter="verification"]');
+  gradeSelect.innerHTML = `<option value="all">Tất cả lớp</option>${getGrades().map(grade =>
+    `<option value="${grade.grade}">Lớp ${grade.grade}</option>`).join("")}`;
+  gradeSelect.value = [...gradeSelect.options].some(option => option.value === initialGrade) ? initialGrade : "all";
+  difficultySelect.value = route.query.get("difficulty") || "all";
+  verificationSelect.value = route.query.get("verified") === "false" ? "unverified" : "all";
 
-function renderAddForm(form) {
-  form.innerHTML = questionFormMarkup(null, "THÊM CÂU HỎI MỚI", "add");
-  form.dataset.mode = "add";
-}
+  function syncSubjectAndLessons(preferredLesson = "all", preferredSubject = null) {
+    const subjects = listSubjects(gradeSelect.value);
+    subjectSelect.innerHTML = `<option value="all">Tất cả phân môn</option>${subjects.map(subject =>
+      `<option value="${subject.slug}">${escapeHtml(subject.label)}</option>`).join("")}`;
+    const subjectToSelect = preferredSubject ?? (
+      subjects.some(subject => subject.slug === initialSubject) && gradeSelect.value === initialGrade
+        ? initialSubject
+        : "all"
+    );
+    subjectSelect.value = subjects.some(subject => subject.slug === subjectToSelect) ? subjectToSelect : "all";
+    const lessons = listLessons(gradeSelect.value, subjectSelect.value);
+    lessonSelect.innerHTML = `<option value="all">Tất cả bài học</option>${lessons.map(lesson =>
+      `<option value="${lessonFilterValue(lesson)}">Lớp ${lesson.grade} · ${escapeHtml(subjectLabel(lesson.subject))} · Bài ${lesson.lessonNumber}: ${escapeHtml(lesson.title)}</option>`).join("")}`;
+    lessonSelect.value = [...lessonSelect.options].some(option => option.value === preferredLesson)
+      ? preferredLesson : "all";
+  }
+  syncSubjectAndLessons(initialLesson);
 
-function readQuestionForm(form, existing) {
-  const data = new FormData(form);
-  const grade = Number(document.getElementById("admin-grade").value);
-  const lesson = Number(document.getElementById("admin-lesson").value);
-  return {
-    id: existing?.id || "",
-    grade,
-    subject: document.getElementById("admin-subject").value,
-    lessonId: lesson,
-    textbook: "KNTT",
-    edition: getGrade(grade).edition,
-    difficulty: data.get("difficulty"),
-    question: String(data.get("question") || "").trim(),
-    options: [0,1,2,3].map(index => String(data.get(`option${index}`) || "").trim()),
-    correctAnswer: Number(data.get("correctAnswer")),
-    explanation: String(data.get("explanation") || "").trim(),
-    source: String(data.get("source") || "").trim(),
-    verified: data.get("verified") === "on"
+  let inventory = [];
+  let records = [];
+  let currentPage = 0;
+  const pageSize = 25;
+  let connection = { status: "disconnected", message: "Chưa kết nối thư mục dữ liệu. Có thể xem dữ liệu nhưng chưa thể chỉnh sửa." };
+  const refreshInventory = async () => {
+    inventory = await getQuestionInventory();
+    records = getInventoryQuestions(inventory);
   };
-}
+  const connectionResult = await getDataDirectoryConnection();
+  if (container.dataset.route !== routeMarker) return;
+  connection = connectionResult;
+  await refreshInventory();
+  if (container.dataset.route !== routeMarker) return;
+  controls.querySelector(".admin-question-connection").textContent =
+    connection.status === "connected"
+      ? "Đã kết nối thư mục nguồn. Bạn có thể thêm, sửa và xóa câu hỏi."
+      : `${connection.message} Hãy kết nối thư mục trong Cấu hình thư mục.`;
+  controls.querySelector("[data-settings]").addEventListener("click", () => navigateAdmin("/admin/settings/data"));
 
-function validateDraft(question) {
-  if (!question.question || question.options.some(option => !option) ||
-      !question.explanation || !question.source) return "Điền đầy đủ nội dung, bốn đáp án, giải thích và nguồn.";
-  if (!["recognition", "understanding", "application"].includes(question.difficulty)) return "Chọn độ khó hợp lệ.";
-  if (!Number.isInteger(question.correctAnswer) || question.correctAnswer < 0 || question.correctAnswer > 3) return "Chọn một đáp án đúng.";
-  if (!question.id || !Number.isInteger(question.grade) || !Number.isInteger(question.lessonId) ||
-      !["lich-su", "dia-ly"].includes(question.subject)) return "Thiếu ID hoặc phạm vi lớp/bài/phân môn.";
-  return "";
-}
+  const contextForSelectedLesson = () => {
+    if (lessonSelect.value === "all") return null;
+    const selected = parseLessonFilter(lessonSelect.value);
+    const lesson = getLessonsByGrade(selected.grade, selected.subject)
+      .find(item => item.lessonNumber === selected.lessonNumber);
+    return lesson ? {
+      ...selected,
+      lessonTitle: lesson.title,
+      subjectLabel: getSubjectLabel(selected.subject)
+    } : null;
+  };
 
-function generateQuestionId() {
-  const grade = Number(document.getElementById("admin-grade").value);
-  const subject = document.getElementById("admin-subject").value;
-  const lesson = Number(document.getElementById("admin-lesson").value);
-  const subjectCode = subject === "lich-su" ? "LS" : "DL";
-  const prefix = `HIS-${grade}-${subjectCode}-${String(lesson).padStart(3, "0")}-`;
-  const used = new Set(selectedIds());
-  let sequence = 1;
-  while (used.has(`${prefix}${String(sequence).padStart(3, "0")}`)) sequence += 1;
-  return `${prefix}${String(sequence).padStart(3, "0")}`;
-}
+  const matchesFilters = record => {
+    const question = record.question || {};
+    if (gradeSelect.value !== "all" && record.grade !== Number(gradeSelect.value)) return false;
+    if (subjectSelect.value !== "all" && record.subject !== subjectSelect.value) return false;
+    if (lessonSelect.value !== "all" && lessonFilterValue(record) !== lessonSelect.value) return false;
+    if (difficultySelect.value !== "all" && question.difficulty !== difficultySelect.value) return false;
+    if (verificationSelect.value === "verified" && question.verified !== true) return false;
+    if (verificationSelect.value === "unverified" && question.verified === true) return false;
+    const query = searchInput.value.trim().toLocaleLowerCase();
+    if (query && !`${question.id || ""} ${question.question || ""}`.toLocaleLowerCase().includes(query)) return false;
+    return true;
+  };
 
-function selectedIds() {
-  return Array.from(document.querySelectorAll(".admin-question-list [name=id]")).map(input => input.value);
-}
+  const drawTable = () => {
+    const filtered = records.filter(matchesFilters);
+    const pageCount = Math.max(1, Math.ceil(filtered.length / pageSize));
+    currentPage = Math.min(currentPage, pageCount - 1);
+    const start = currentPage * pageSize;
+    const pageRecords = filtered.slice(start, start + pageSize);
+    controls.querySelector(".admin-question-count").textContent = filtered.length
+      ? `Hiển thị ${start + 1}–${Math.min(start + pageSize, filtered.length)} / ${filtered.length} câu hỏi`
+      : `Hiển thị 0 / ${records.length} câu hỏi`;
+    const context = contextForSelectedLesson();
+    controls.querySelector("[data-add]").disabled = connection.status !== "connected" || !context;
+    controls.querySelector(".admin-question-connection").textContent =
+      connection.status === "connected"
+        ? context
+          ? "Đã kết nối thư mục nguồn. Bạn có thể thêm, sửa và xóa câu hỏi."
+          : "Đã kết nối thư mục nguồn. Chọn lớp, phân môn và bài học cụ thể để thêm câu hỏi."
+        : `${connection.message} Hãy kết nối thư mục trong Cấu hình thư mục.`;
+    renderAdminQuestionTable(table, pageRecords, {
+      editable: connection.status === "connected",
+      onView: record => renderAdminQuestionDetails(container, record),
+      onEdit: record => openEditor(record),
+      onDelete: record => deleteQuestion(record)
+    });
+    pagination.innerHTML = filtered.length > pageSize ? `
+      <button type="button" class="admin-button admin-button--secondary admin-button--small" data-page="previous" ${currentPage === 0 ? "disabled" : ""}>Trang trước</button>
+      <span>Trang ${currentPage + 1} / ${pageCount}</span>
+      <button type="button" class="admin-button admin-button--secondary admin-button--small" data-page="next" ${currentPage >= pageCount - 1 ? "disabled" : ""}>Trang sau</button>` : "";
+    pagination.querySelector('[data-page="previous"]')?.addEventListener("click", () => {
+      currentPage -= 1;
+      drawTable();
+    });
+    pagination.querySelector('[data-page="next"]')?.addEventListener("click", () => {
+      currentPage += 1;
+      drawTable();
+    });
+  };
 
-function downloadJson(fileName, json) {
-  const blob = new Blob([json], { type: "application/json;charset=utf-8" });
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement("a");
-  link.href = url;
-  link.download = fileName;
-  link.click();
-  URL.revokeObjectURL(url);
-}
+  const openEditor = record => {
+    if (connection.status !== "connected") {
+      navigateAdmin("/admin/settings/data");
+      return;
+    }
+    const context = record
+      ? {
+          grade: record.grade,
+          subject: record.subject,
+          lessonNumber: record.lessonNumber,
+          lessonTitle: getLessonsByGrade(record.grade, record.subject)
+            .find(item => item.lessonNumber === record.lessonNumber)?.title || "",
+          subjectLabel: getSubjectLabel(record.subject)
+        }
+      : contextForSelectedLesson();
+    if (!context) return;
+    const difficultyCounts = records
+      .filter(item => item.grade === context.grade &&
+        item.subject === context.subject &&
+        item.lessonNumber === context.lessonNumber)
+      .reduce((counts, item) => {
+        const difficulty = item.question?.difficulty;
+        if (Object.prototype.hasOwnProperty.call(counts, difficulty)) counts[difficulty] += 1;
+        return counts;
+      }, { recognition: 0, understanding: 0, application: 0 });
+    renderAdminQuestionEditor(container, {
+      context,
+      question: record?.question || null,
+      difficultyCounts,
+      onSave: async (candidate, { originalId }) => {
+        const questions = await getQuestionsForManagement(context.grade, context.subject, context.lessonNumber);
+        const duplicate = questions.some(item => item.id === candidate.id && item.id !== originalId);
+        if (duplicate) throw new Error("Mã câu hỏi này đã tồn tại trong bài học.");
+        const nextQuestions = [...questions];
+        if (originalId) {
+          const index = Number.isInteger(record?.index) && questions[record.index]?.id === originalId
+            ? record.index : questions.findIndex(item => item.id === originalId);
+          if (index < 0) throw new Error("Không tìm thấy câu hỏi cần cập nhật trong dữ liệu.");
+          nextQuestions[index] = { ...questions[index], ...candidate };
+        } else {
+          nextQuestions.push(candidate);
+        }
+        await saveQuestionData({
+          grade: context.grade,
+          subject: context.subject,
+          lessonNumber: context.lessonNumber,
+          questions: nextQuestions
+        });
+        setLessonQuestions(context.grade, context.subject, context.lessonNumber, nextQuestions);
+        updateLessonQuestionCount(context.grade, context.subject, context.lessonNumber, nextQuestions.length);
+        await refreshInventory();
+        drawTable();
+        return true;
+      }
+    });
+  };
 
-function escapeHtml(value) {
-  return String(value ?? "")
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#39;");
-}
+  const deleteQuestion = async record => {
+    if (connection.status !== "connected") return;
+    const confirmed = await showAdminConfirm({
+      title: "Xóa câu hỏi này?",
+      message: `Câu hỏi ${record.question?.id || ""} sẽ bị xóa khỏi tệp JSON của bài học. Thao tác này không thể tự hoàn tác.`,
+      confirmLabel: "Xóa câu hỏi",
+      danger: true
+    });
+    if (!confirmed) return;
+    try {
+      setSaveStatus("saving");
+      const questions = await getQuestionsForManagement(record.grade, record.subject, record.lessonNumber);
+      const index = Number.isInteger(record.index) && questions[record.index]?.id === record.question?.id
+        ? record.index : questions.findIndex(item => item.id === record.question?.id);
+      if (index < 0) throw new Error("Không tìm thấy câu hỏi cần xóa trong dữ liệu.");
+      questions.splice(index, 1);
+      await saveQuestionData({
+        grade: record.grade,
+        subject: record.subject,
+        lessonNumber: record.lessonNumber,
+        questions
+      });
+      setLessonQuestions(record.grade, record.subject, record.lessonNumber, questions);
+      updateLessonQuestionCount(record.grade, record.subject, record.lessonNumber, questions.length);
+      await refreshInventory();
+      drawTable();
+    } catch (error) {
+      setSaveStatus("error");
+      controls.querySelector(".admin-question-connection").textContent =
+        error.message || "Không thể xóa câu hỏi.";
+    }
+  };
 
-function escapeAttribute(value) {
-  return escapeHtml(value);
+  gradeSelect.addEventListener("change", () => {
+    currentPage = 0;
+    syncSubjectAndLessons();
+    drawTable();
+  });
+  subjectSelect.addEventListener("change", () => {
+    currentPage = 0;
+    const selectedSubject = subjectSelect.value;
+    syncSubjectAndLessons("all", selectedSubject);
+    drawTable();
+  });
+  [lessonSelect, difficultySelect, verificationSelect].forEach(select =>
+    select.addEventListener("change", () => {
+      currentPage = 0;
+      drawTable();
+    })
+  );
+  searchInput.addEventListener("input", () => {
+    currentPage = 0;
+    drawTable();
+  });
+  controls.querySelector("[data-add]").addEventListener("click", () => openEditor(null));
+  drawTable();
 }

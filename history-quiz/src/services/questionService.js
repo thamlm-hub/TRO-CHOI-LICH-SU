@@ -70,6 +70,53 @@ export async function getQuestionsForManagement(grade, subject, lesson) {
   return (await loadRawLessonQuestions(grade, subject, lesson)).map(question => ({ ...question }));
 }
 
+export async function getQuestionInventory() {
+  const files = Object.entries(questionFiles);
+  return Promise.all(files.map(async ([filePath, loader]) => {
+    const match = filePath.match(
+      /questions\/grade(\d+)\/([^/]+)\/lop-(\d+)-([^/]+)-bai-(\d+)\.json$/
+    );
+    const metadata = match
+      ? {
+          grade: Number(match[1]),
+          subject: match[2],
+          fileGrade: Number(match[3]),
+          fileSubject: match[4],
+          lessonNumber: Number(match[5])
+        }
+      : { grade: null, subject: null, fileGrade: null, fileSubject: null, lessonNumber: null };
+    const errors = [];
+    if (!match || metadata.grade !== metadata.fileGrade || metadata.subject !== metadata.fileSubject) {
+      errors.push("Tên tệp hoặc thư mục không đúng quy ước.");
+    }
+
+    try {
+      const cachedQuestions = metadata.grade && metadata.subject && metadata.lessonNumber
+        ? rawLessonCache.get(getLessonKey(metadata.grade, metadata.subject, metadata.lessonNumber))
+        : null;
+      const questions = cachedQuestions
+        ? await cachedQuestions
+        : (await loader()).default;
+      if (!Array.isArray(questions)) {
+        return { ...metadata, filePath, questions: [], errors: [...errors, "Tệp phải chứa danh sách câu hỏi."] };
+      }
+      return {
+        ...metadata,
+        filePath,
+        questions: questions.map((question, index) => ({ question, index })),
+        errors
+      };
+    } catch (error) {
+      return {
+        ...metadata,
+        filePath,
+        questions: [],
+        errors: [...errors, `Không thể đọc tệp JSON: ${error.message}`]
+      };
+    }
+  }));
+}
+
 export function setLessonQuestions(grade, subject, lesson, questions) {
   if (!Array.isArray(questions)) {
     throw new TypeError("Lesson questions must be an array.");
@@ -133,8 +180,7 @@ export function validateQuestionData(question) {
     question.question.trim() &&
     typeof question.explanation === "string" &&
     question.explanation.trim() &&
-    typeof question.source === "string" &&
-    question.source.trim() &&
+    (question.source === undefined || typeof question.source === "string") &&
     ["lich-su", "dia-ly"].includes(question.subject) &&
     typeof question.edition === "string" &&
     question.edition.trim() &&
