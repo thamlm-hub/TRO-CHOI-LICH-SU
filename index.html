@@ -3,12 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0f172a">
   <title>Hành trình lịch sử</title>
   <style>
     :root {
-      --header-height: 68px;
-      --footer-height: 58px;
-      --app-vertical-padding: 44px;
       --bg: #0f172a;
       --panel: #172033;
       --panel-2: #1d2942;
@@ -23,7 +21,7 @@
     }
     :root[data-theme="light"] {
       --bg: #eef4ff;
-      --panel: #ffffff;
+      --panel: #fff;
       --panel-2: #f1f5ff;
       --text: #172033;
       --muted: #526178;
@@ -31,1159 +29,749 @@
       --shadow: 0 18px 45px rgba(30, 64, 175, .14);
     }
     * { box-sizing: border-box; scrollbar-width: none; }
-    *::-webkit-scrollbar { width: 0; height: 0; display: none; }
-    html, body {
-      width: 100%;
-      height: 100%;
-      overflow: hidden;
-    }
+    *::-webkit-scrollbar { width: 0; height: 0; }
+    html, body { width: 100%; min-height: 100%; margin: 0; }
     body {
-      margin: 0;
-      overflow-x: hidden;
       min-height: 100vh;
       min-height: 100dvh;
       display: flex;
       flex-direction: column;
-      font-family: "Segoe UI", Arial, sans-serif;
+      overflow-x: hidden;
       color: var(--text);
+      font-family: "Segoe UI", Arial, sans-serif;
       background:
-        radial-gradient(circle at 15% 15%, rgba(37,99,235,.22), transparent 28rem),
-        radial-gradient(circle at 85% 80%, rgba(245,158,11,.12), transparent 26rem),
-        linear-gradient(145deg, #0b1222 0%, #111b31 54%, #0f172a 100%);
-      transition: color .25s ease, background .25s ease;
+        radial-gradient(circle at 12% 12%, rgba(37,99,235,.20), transparent 28rem),
+        radial-gradient(circle at 88% 82%, rgba(245,158,11,.10), transparent 24rem),
+        linear-gradient(145deg,#0b1222,#111b31 54%,#0f172a);
     }
     :root[data-theme="light"] body {
       background:
-        radial-gradient(circle at 15% 15%, rgba(37,99,235,.12), transparent 28rem),
-        radial-gradient(circle at 85% 80%, rgba(245,158,11,.10), transparent 26rem),
-        linear-gradient(145deg, #f8fbff 0%, #edf4ff 54%, #eef4ff 100%);
+        radial-gradient(circle at 12% 12%, rgba(37,99,235,.11), transparent 28rem),
+        linear-gradient(145deg,#f8fbff,#edf4ff 54%,#eef4ff);
     }
     button, select { font: inherit; }
-    button, select, [tabindex] { outline: none; }
-    button:focus-visible, select:focus-visible, [tabindex]:focus-visible {
-      box-shadow: 0 0 0 3px rgba(96,165,250,.45);
-    }
-    .app {
-      flex: 1;
-      min-height: 0;
-      overflow: hidden;
-      display: grid;
-      place-items: center;
-      padding: 22px;
-      position: relative;
-    }
+    button { cursor: pointer; }
+    button:disabled { cursor: not-allowed; opacity: .55; }
+    :focus-visible { outline: 3px solid rgba(96,165,250,.55); outline-offset: 3px; }
     .site-header, .site-footer {
       position: relative;
-      z-index: 5;
+      z-index: 20;
       width: 100%;
-      border-color: var(--line);
-      background: rgba(11,18,34,.78);
+      background: rgba(11,18,34,.82);
       backdrop-filter: blur(14px);
+      border-color: var(--line);
     }
     :root[data-theme="light"] .site-header,
-    :root[data-theme="light"] .site-footer {
-      background: rgba(255,255,255,.82);
+    :root[data-theme="light"] .site-footer { background: rgba(255,255,255,.84); }
+    .site-header { min-height: 68px; display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+    .site-footer { min-height: 58px; display: flex; align-items: center; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+    .header-inner, .footer-inner, .app { width: min(1120px, calc(100% - 32px)); margin: auto; }
+    .header-inner { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+    .brand { display:flex; align-items:center; gap:10px; border:0; background:transparent; color:var(--text); font-weight:900; text-align:left; }
+    .brand-mark {
+      width:38px; height:38px; display:grid; place-items:center; flex:none;
+      border-radius:11px; background:linear-gradient(145deg,#2563eb,#1d4ed8);
+      box-shadow:0 8px 18px rgba(37,99,235,.22); font-size:20px;
     }
-    .site-header {
-      min-height: 68px;
-      display: flex;
-      align-items: center;
-      border-bottom: 1px solid var(--line);
+    .brand-name span { color:#60a5fa; }
+    .theme-toggle, .icon-button {
+      min-height:42px; border:1px solid var(--line); border-radius:999px;
+      color:var(--text); background:var(--panel-2); font-weight:800;
     }
-    .header-inner, .footer-inner {
-      width: min(1120px, calc(100% - 32px));
-      margin: 0 auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .school-name {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-      font-weight: 900;
-      line-height: 1.25;
-    }
-    .school-name span {
-      color: #60a5fa;
-    }
-    :root[data-theme="light"] .school-name span {
-      color: #1d4ed8;
-    }
-    .school-icon {
-      width: 38px;
-      height: 38px;
-      flex: 0 0 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: linear-gradient(145deg, #2563eb, #1d4ed8);
-      box-shadow: 0 8px 18px rgba(37,99,235,.22);
-    }
-    .theme-toggle {
-      min-width: 112px;
-      min-height: 42px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      border: 1px solid var(--line);
-      border-radius: 999px;
-      color: var(--text);
-      background: var(--panel-2);
-      font-weight: 800;
-      cursor: pointer;
-      transition: transform .18s ease, background .18s ease;
-    }
-    .theme-toggle:hover { transform: translateY(-2px); }
-    .site-footer {
-      min-height: 58px;
-      display: flex;
-      align-items: center;
-      border-top: 1px solid var(--line);
-      color: var(--muted);
-      font-size: 13px;
-      text-align: center;
-    }
-    .footer-inner { justify-content: center; }
-    .footer-inner strong { color: var(--text); }
-    .ambient {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      overflow: hidden;
-    }
-    .ambient::before, .ambient::after {
-      content: "";
-      position: absolute;
-      width: 280px;
-      height: 280px;
-      border: 1px solid rgba(148,163,184,.06);
-      border-radius: 50%;
-    }
-    .ambient::before { left: -140px; bottom: -140px; }
-    .ambient::after { right: -100px; top: -180px; }
-    .screen {
-      width: min(960px, 100%);
-      height: auto;
-      max-height: 100%;
-      min-height: 0;
-      display: none;
-      position: relative;
-      z-index: 1;
-    }
-    .screen.active {
-      display: grid;
-      place-items: center;
-      animation: fadeIn .45s ease both;
-    }
-    .home-card, .game-card, .result-card {
-      background: linear-gradient(145deg, rgba(23,32,51,.98), rgba(18,27,46,.98));
-      border: 1px solid var(--line);
-      border-radius: 28px;
-      box-shadow: var(--shadow);
-      max-height: calc(100dvh - var(--header-height) - var(--footer-height) - var(--app-vertical-padding));
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-    :root[data-theme="light"] .home-card,
-    :root[data-theme="light"] .game-card,
-    :root[data-theme="light"] .result-card {
-      background: rgba(255,255,255,.96);
-    }
-    .home-card {
-      max-width: 760px;
-      width: 100%;
-      margin: auto;
-      padding: 42px;
-      text-align: center;
-      animation: slideUp .55s cubic-bezier(.2,.75,.25,1) both;
-    }
+    .theme-toggle { min-width:112px; display:inline-flex; align-items:center; justify-content:center; gap:8px; }
+    .app { flex:1; padding:32px 0; }
+    .footer-inner { text-align:center; }
+    .footer-inner strong { color:var(--text); }
+
+    .hero { text-align:center; margin:8px auto 28px; max-width:760px; animation:fadeIn .45s ease both; }
     .history-mark {
-      width: 92px;
-      height: 92px;
-      margin: 0 auto 18px;
-      display: grid;
-      place-items: center;
-      border-radius: 24px;
-      font-size: 48px;
-      background: linear-gradient(145deg, #f59e0b, #d97706);
-      box-shadow: 0 16px 35px rgba(245,158,11,.22);
-      transform: rotate(-3deg);
+      width:78px; height:78px; margin:0 auto 14px; display:grid; place-items:center;
+      border:1px solid rgba(96,165,250,.24); border-radius:24px;
+      background:linear-gradient(145deg,rgba(37,99,235,.24),rgba(245,158,11,.10));
+      box-shadow:var(--shadow); font-size:38px;
     }
-    .eyebrow {
-      margin: 0 0 6px;
-      color: #93c5fd;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 2.4px;
-      text-transform: uppercase;
+    .eyebrow { margin:0 0 6px; color:#60a5fa; font-size:12px; font-weight:900; letter-spacing:.16em; text-transform:uppercase; }
+    h1, h2, h3, p { margin-top:0; }
+    h1 { margin-bottom:8px; font-size:clamp(28px,5vw,46px); line-height:1.05; }
+    .tagline { color:#fcd34d; font-weight:800; }
+    .description { color:var(--muted); line-height:1.7; }
+    .grade-grid {
+      display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px;
     }
-    h1, h2, h3, p { margin-top: 0; }
-    h1 {
-      margin-bottom: 8px;
-      font-size: clamp(34px, 7vw, 58px);
-      line-height: 1.08;
-      letter-spacing: -1.5px;
+    .grade-card, .lesson-card, .panel, .quiz-card, .result-card {
+      border:1px solid var(--line); border-radius:22px; background:rgba(23,32,51,.92);
+      box-shadow:var(--shadow);
     }
-    .tagline { color: var(--secondary); font-weight: 800; font-size: clamp(16px, 3vw, 20px); }
-    .description {
-      max-width: 580px;
-      margin: 14px auto 26px;
-      color: var(--muted);
-      line-height: 1.7;
+    :root[data-theme="light"] .grade-card,
+    :root[data-theme="light"] .lesson-card,
+    :root[data-theme="light"] .panel,
+    :root[data-theme="light"] .quiz-card,
+    :root[data-theme="light"] .result-card { background:rgba(255,255,255,.94); }
+    .grade-card {
+      position:relative; min-height:220px; padding:20px; text-align:left;
+      color:var(--text); transition:.22s ease;
+      animation:slideUp .48s ease both;
     }
-    .setup {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      max-width: 640px;
-      margin: auto;
-    }
-    .field { text-align: left; }
-    .field label {
-      display: block;
-      margin: 0 0 8px 4px;
-      color: var(--muted);
-      font-size: 13px;
-      font-weight: 800;
-    }
-    select {
-      width: 100%;
-      height: 54px;
-      padding: 0 42px 0 16px;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      color: var(--text);
-      background: #202d47;
-      cursor: pointer;
-    }
+    .grade-card:nth-child(2){animation-delay:.05s}.grade-card:nth-child(3){animation-delay:.10s}.grade-card:nth-child(4){animation-delay:.15s}
+    .grade-card:nth-child(5){animation-delay:.20s}.grade-card:nth-child(6){animation-delay:.25s}.grade-card:nth-child(7){animation-delay:.30s}
+    .grade-card:hover { transform:translateY(-7px); border-color:rgba(96,165,250,.55); }
+    .grade-icon { width:48px; height:48px; display:grid; place-items:center; border-radius:15px; background:rgba(37,99,235,.16); font-size:24px; }
+    .grade-card h2 { margin:16px 0 6px; font-size:21px; }
+    .grade-card .textbook { min-height:44px; color:var(--muted); line-height:1.4; }
+    .grade-stats { display:flex; gap:8px; margin:12px 0 16px; color:var(--muted); font-size:13px; }
+    .grade-stats strong { color:var(--text); }
     .btn {
-      min-height: 54px;
-      border: 0;
-      border-radius: 14px;
-      color: white;
-      font-weight: 900;
-      letter-spacing: .3px;
-      cursor: pointer;
-      transition: transform .18s ease, filter .18s ease, background .18s ease;
+      min-height:48px; padding:0 18px; border:1px solid transparent; border-radius:14px;
+      font-weight:900; transition:.18s ease;
     }
-    .btn:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .btn:active { transform: translateY(0) scale(.98); }
-    .btn-primary {
-      background: linear-gradient(135deg, #3b82f6, #1d4ed8);
-      box-shadow: 0 12px 28px rgba(37,99,235,.28);
-    }
-    .start-btn { width: 100%; align-self: end; }
-    .instructions {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 24px;
-    }
-    .instruction {
-      padding: 14px 10px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-    .instruction strong { display: block; color: var(--text); margin-bottom: 3px; }
-    .high-score {
-      margin-top: 18px;
-      color: #94a3b8;
-      font-size: 14px;
-    }
-    .high-score span { color: var(--secondary); font-weight: 900; }
+    .btn:hover:not(:disabled) { transform:translateY(-2px); filter:brightness(1.08); }
+    .btn:active:not(:disabled) { transform:scale(.98); }
+    .btn-primary { color:#fff; background:linear-gradient(135deg,#2563eb,#1d4ed8); box-shadow:0 10px 24px rgba(37,99,235,.22); }
+    .btn-secondary { color:var(--text); border-color:var(--line); background:var(--panel-2); }
+    .grade-card .btn { position:absolute; left:20px; right:20px; bottom:20px; width:calc(100% - 40px); }
 
-    .game-card { padding: 28px; animation: slideUp .45s ease both; }
-    .game-head {
-      display: grid;
-      grid-template-columns: 1fr auto;
-      align-items: center;
-      gap: 16px;
+    .page-head { display:flex; align-items:flex-end; justify-content:space-between; gap:16px; margin-bottom:20px; animation:fadeIn .35s ease both; }
+    .breadcrumb { color:var(--muted); font-size:13px; margin-bottom:8px; }
+    .breadcrumb button { border:0; background:transparent; color:#60a5fa; padding:0; font-weight:800; }
+    .page-head h1 { margin:0 0 5px; font-size:clamp(24px,4vw,38px); }
+    .page-head p { margin:0; color:var(--muted); }
+    .lesson-toolbar { display:flex; gap:10px; }
+
+    .lesson-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; }
+    .lesson-card { padding:16px; min-height:180px; transition:.2s ease; animation:slideUp .42s ease both; }
+    .lesson-card:hover { transform:translateY(-5px); border-color:rgba(96,165,250,.42); }
+    .lesson-number { display:inline-flex; min-height:30px; align-items:center; padding:0 10px; border-radius:999px; background:rgba(37,99,235,.16); color:#93c5fd; font-weight:900; }
+    .lesson-card h3 { min-height:44px; margin:14px 0 8px; font-size:16px; line-height:1.35; }
+    .lesson-status { color:var(--muted); font-size:13px; }
+    .lesson-card .btn { width:100%; margin-top:14px; }
+    .empty-state { max-width:720px; margin:24px auto; padding:28px; border:1px solid rgba(245,158,11,.28); border-radius:22px; background:rgba(245,158,11,.08); text-align:center; }
+    .empty-state strong { display:block; margin-bottom:8px; color:#fcd34d; }
+    .empty-state p { color:var(--muted); margin:0; line-height:1.7; }
+
+    .overlay {
+      position:fixed; inset:0; z-index:100; display:grid; place-items:center; padding:18px;
+      background:rgba(2,8,23,.78); backdrop-filter:blur(8px);
+      animation:fadeIn .18s ease both;
     }
-    .question-meta {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      align-items: center;
+    .overlay[hidden] { display:none; }
+    .modal {
+      width:min(520px,100%); max-height:calc(100vh - 36px); overflow:auto;
+      border:1px solid var(--line); border-radius:22px; background:var(--panel); box-shadow:0 30px 80px rgba(0,0,0,.48);
+      padding:22px; animation:modalIn .22s ease both;
     }
-    .pill {
-      padding: 8px 11px;
-      border-radius: 999px;
-      background: rgba(37,99,235,.16);
-      border: 1px solid rgba(96,165,250,.18);
-      color: #dbeafe;
-      font-size: 13px;
-      font-weight: 800;
+    .modal-head { display:flex; align-items:start; justify-content:space-between; gap:12px; }
+    .modal h2 { margin:4px 0 6px; }
+    .icon-button { width:42px; height:42px; border-radius:50%; font-size:20px; }
+    .modal-meta { color:var(--muted); line-height:1.7; }
+    .choice-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:16px 0; }
+    .choice-grid.range { grid-template-columns:repeat(2,1fr); }
+    .choice {
+      min-height:44px; border:1px solid var(--line); border-radius:12px; color:var(--text); background:var(--panel-2); font-weight:900;
     }
-    .score-pill { background: rgba(245,158,11,.12); border-color: rgba(245,158,11,.22); color: #fde68a; }
-    .progress-track {
-      height: 10px;
-      margin: 18px 0 24px;
-      overflow: hidden;
-      border-radius: 999px;
-      background: #26334d;
-    }
-    .progress-bar {
-      width: 0;
-      height: 100%;
-      border-radius: inherit;
-      background: linear-gradient(90deg, #2563eb, #22c55e);
-      transition: width .5s cubic-bezier(.2,.75,.25,1);
-    }
-    .category { color: #93c5fd; font-size: 14px; font-weight: 800; margin-bottom: 8px; }
-    .question-text {
-      min-height: 78px;
-      margin: 0 0 20px;
-      font-size: clamp(20px, 4vw, 28px);
-      line-height: 1.35;
-    }
-    .answers { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .choice.active { border-color:#60a5fa; background:rgba(37,99,235,.18); }
+    .modal-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:18px; }
+    .range-fields { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+    .range-fields label { display:block; margin-bottom:7px; color:var(--muted); font-size:13px; font-weight:800; }
+    select { width:100%; min-height:48px; border:1px solid var(--line); border-radius:12px; padding:0 12px; color:var(--text); background:var(--panel-2); }
+
+    .quiz-card, .result-card { max-width:820px; margin:auto; padding:24px; animation:slideUp .38s ease both; }
+    .quiz-head, .next-row, .result-actions { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .pill { display:inline-flex; min-height:34px; align-items:center; padding:0 11px; border:1px solid var(--line); border-radius:999px; background:var(--panel-2); color:var(--muted); font-size:13px; font-weight:800; }
+    .progress-track { height:9px; margin:18px 0; overflow:hidden; border-radius:999px; background:var(--panel-2); }
+    .progress-bar { height:100%; width:0; border-radius:999px; background:linear-gradient(90deg,#2563eb,#60a5fa); transition:width .35s ease; }
+    .category { color:#fbbf24; font-weight:900; font-size:13px; }
+    .question-text { margin:12px 0 18px; line-height:1.35; }
+    .answers { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .answer {
-      min-height: 64px;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 12px 14px;
-      border: 1px solid var(--line);
-      border-radius: 15px;
-      color: var(--text);
-      background: #1d2942;
-      text-align: left;
-      cursor: pointer;
-      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+      min-height:68px; display:flex; align-items:center; gap:12px; padding:12px;
+      border:1px solid var(--line); border-radius:15px; color:var(--text); background:var(--panel-2); text-align:left;
+      transition:.16s ease;
     }
-    .answer:hover:not(:disabled) { transform: translateY(-2px); border-color: #60a5fa; background: #233253; }
-    .answer:disabled { cursor: default; }
-    :root[data-theme="light"] select,
-    :root[data-theme="light"] .answer,
-    :root[data-theme="light"] .stat {
-      color: var(--text);
-      background: #eef4ff;
-    }
-    :root[data-theme="light"] .answer:hover:not(:disabled) {
-      background: #e0ecff;
-    }
-    :root[data-theme="light"] .progress-track {
-      background: #dbe7fa;
-    }
-    :root[data-theme="light"] .feedback {
-      background: #f7faff;
-    }
-    .answer.selected.correct { background: rgba(34,197,94,.18); border-color: var(--success); }
-    .answer.selected.wrong { background: rgba(239,68,68,.18); border-color: var(--error); }
-    .answer.correct-reveal { background: rgba(34,197,94,.18); border-color: var(--success); }
-    .answer-letter {
-      flex: 0 0 38px;
-      height: 38px;
-      display: grid;
-      place-items: center;
-      border-radius: 10px;
-      background: rgba(148,163,184,.12);
-      font-weight: 900;
-    }
-    .answer.correct-reveal .answer-letter, .answer.selected.correct .answer-letter { background: var(--success); }
-    .answer.selected.wrong .answer-letter { background: var(--error); }
-    .answer.correct-pulse { animation: pulseCorrect .55s ease; }
-    .answer.shake { animation: shake .42s ease; }
-    .feedback {
-      min-height: 108px;
-      margin-top: 16px;
-      padding: 15px 16px;
-      display: none;
-      border-radius: 15px;
-      border: 1px solid var(--line);
-      background: rgba(15,23,42,.48);
-    }
-    .feedback.show { display: block; animation: slideUp .28s ease both; }
-    .feedback.correct-feedback { border-color: rgba(34,197,94,.42); }
-    .feedback.wrong-feedback { border-color: rgba(239,68,68,.42); }
-    .feedback-title { font-weight: 900; margin-bottom: 5px; }
-    .feedback.correct-feedback .feedback-title { color: #86efac; }
-    .feedback.wrong-feedback .feedback-title { color: #fca5a5; }
-    .feedback p { margin: 0; color: var(--muted); line-height: 1.55; }
-    .next-row { display: flex; justify-content: flex-end; margin-top: 14px; min-height: 54px; }
-    .next-btn { width: min(220px, 100%); display: none; }
-    .next-btn.show { display: block; }
+    .answer:hover:not(:disabled) { transform:translateY(-2px); border-color:#60a5fa; }
+    .answer-letter { width:34px; height:34px; display:grid; place-items:center; flex:none; border-radius:10px; background:rgba(148,163,184,.12); font-weight:900; }
+    .answer.correct, .answer.correct-reveal { border-color:var(--success); background:rgba(34,197,94,.16); }
+    .answer.wrong { border-color:var(--error); background:rgba(239,68,68,.16); }
+    .correct-pulse { animation:pulse .55s ease; }
+    .shake { animation:shake .42s ease; }
+    .feedback { display:none; margin-top:14px; border-radius:14px; padding:13px 15px; line-height:1.55; }
+    .feedback.show { display:block; }
+    .feedback.correct-feedback { border:1px solid rgba(34,197,94,.3); background:rgba(34,197,94,.10); }
+    .feedback.wrong-feedback { border:1px solid rgba(239,68,68,.3); background:rgba(239,68,68,.10); }
+    .feedback-title { font-weight:900; }
+    .feedback p { margin:5px 0 0; color:var(--muted); }
+    .next-row { margin-top:14px; justify-content:flex-end; }
 
-    .result-card {
-      max-width: 780px;
-      margin: auto;
-      padding: 34px;
-      animation: slideUp .55s ease both;
+    .result-head { text-align:center; }
+    .trophy { width:86px; height:86px; margin:0 auto 12px; display:grid; place-items:center; border-radius:50%; background:rgba(245,158,11,.12); font-size:48px; animation:trophy .7s ease both; }
+    .result-title { margin-bottom:6px; }
+    .result-comment { color:var(--muted); }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin:18px 0; }
+    .stat { padding:14px 8px; border:1px solid var(--line); border-radius:15px; background:var(--panel-2); text-align:center; }
+    .stat strong { display:block; color:#60a5fa; font-size:24px; }
+    .stat span { color:var(--muted); font-size:12px; }
+    .wrong-list { margin-top:16px; }
+    .wrong-items { display:grid; gap:8px; }
+    .wrong-item { padding:12px; border:1px solid var(--line); border-radius:12px; background:var(--panel-2); line-height:1.5; }
+    .wrong-item strong { display:block; }
+    .wrong-item div { color:var(--muted); font-size:13px; }
+    .no-wrong { color:var(--success); text-align:center; font-weight:800; }
+    .result-actions { justify-content:center; flex-wrap:wrap; margin-top:18px; }
+
+    .confetti { position:fixed; z-index:200; top:-20px; width:9px; height:14px; border-radius:2px; animation:confetti var(--duration) linear forwards; }
+    @keyframes fadeIn { from{opacity:0}to{opacity:1} }
+    @keyframes slideUp { from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)} }
+    @keyframes modalIn { from{opacity:0;transform:scale(.94) translateY(10px)}to{opacity:1;transform:none} }
+    @keyframes pulse { 50%{box-shadow:0 0 0 8px rgba(34,197,94,.16)} }
+    @keyframes shake { 20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)} }
+    @keyframes trophy { 0%{transform:scale(.5) rotate(-12deg);opacity:0}70%{transform:scale(1.12) rotate(4deg)}100%{transform:none;opacity:1} }
+    @keyframes confetti { to{transform:translate(var(--drift),110vh) rotate(720deg);opacity:.8} }
+    @media(max-width:900px){.grade-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.lesson-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:620px){
+      .header-inner,.footer-inner,.app{width:min(100% - 24px,1120px)}
+      .brand-name{max-width:190px;font-size:14px}.theme-toggle{min-width:84px}
+      .app{padding:20px 0}.hero{margin-bottom:18px}.history-mark{width:64px;height:64px;font-size:30px}
+      .grade-grid,.lesson-grid,.answers,.stats,.range-fields{grid-template-columns:1fr}
+      .grade-card{min-height:205px}.page-head{align-items:flex-start}.page-head h1{font-size:26px}
+      .lesson-toolbar{flex-direction:column}.modal-actions{display:grid;grid-template-columns:1fr 1fr}
+      .choice-grid{grid-template-columns:1fr}.choice-grid.range{grid-template-columns:1fr}
+      .quiz-card,.result-card{padding:16px}.quiz-head{align-items:flex-start}.next-row{justify-content:stretch}.next-row .btn{width:100%}
     }
-    .result-head { text-align: center; }
-    .trophy {
-      width: 110px;
-      height: 110px;
-      margin: 0 auto 16px;
-      display: grid;
-      place-items: center;
-      border-radius: 50%;
-      font-size: 58px;
-      background: radial-gradient(circle at 35% 30%, #fde68a, #f59e0b 58%, #b45309);
-      box-shadow: 0 18px 40px rgba(245,158,11,.25);
-      animation: trophyIn .75s cubic-bezier(.2,.75,.25,1) both;
-    }
-    .result-title { margin-bottom: 4px; color: #fde68a; font-size: clamp(24px, 5vw, 38px); }
-    .result-comment { color: var(--muted); margin-bottom: 20px; }
-    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-    .stat {
-      min-height: 92px;
-      display: grid;
-      place-items: center;
-      align-content: center;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: #1a263c;
-    }
-    .stat strong { font-size: 26px; color: #bfdbfe; }
-    .stat span { color: var(--muted); font-size: 12px; }
-    .wrong-list { margin-top: 22px; }
-    .wrong-list h3 { margin-bottom: 10px; }
-    .wrong-items {
-      max-height: 230px;
-      overflow-y: auto;
-      display: grid;
-      gap: 8px;
-      padding-right: 4px;
-    }
-    .wrong-item {
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(239,68,68,.25);
-      background: rgba(239,68,68,.07);
-      color: #fecaca;
-      line-height: 1.45;
-    }
-    .no-wrong { color: #86efac; text-align: center; padding: 12px; }
-    .result-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 20px; }
-    .btn-secondary { background: #334155; border: 1px solid var(--line); }
-    .confetti {
-      position: fixed;
-      z-index: 20;
-      width: 9px;
-      height: 14px;
-      top: -20px;
-      pointer-events: none;
-      animation: confettiFall var(--duration) linear forwards;
-    }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes slideUp { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes shake { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-7px); } 50% { transform: translateX(7px); } 75% { transform: translateX(-4px); } }
-    @keyframes pulseCorrect { 50% { transform: scale(1.025); box-shadow: 0 0 24px rgba(34,197,94,.26); } }
-    @keyframes trophyIn { 0% { transform: scale(.2) rotate(-20deg); opacity: 0; } 70% { transform: scale(1.12) rotate(5deg); } 100% { transform: scale(1) rotate(0); opacity: 1; } }
-    @keyframes confettiFall {
-      to { transform: translate(var(--drift), 105vh) rotate(720deg); opacity: .85; }
-    }
-    @media (max-width: 680px) {
-      :root {
-        --app-vertical-padding: 16px;
-      }
-      .app { padding: 8px 10px; }
-      .header-inner { width: calc(100% - 20px); }
-      .school-name { font-size: 13px; }
-      .school-icon { width: 34px; height: 34px; flex-basis: 34px; }
-      .theme-toggle { min-width: 46px; width: 46px; height: 42px; padding: 0; }
-      .theme-toggle #themeText { display: none; }
-      .screen { height: 100%; margin: 0; }
-      .home-card, .game-card, .result-card { border-radius: 20px; padding: 20px 14px; }
-      .home-card {
-        display: flex;
-        flex-direction: column;
-        justify-content: center;
-        width: min(520px, 100%);
-      }
-      .history-mark { width: 64px; height: 64px; margin-bottom: 10px; font-size: 34px; }
-      .home-card h1 { margin-bottom: 4px; }
-      .home-card .description { margin: 8px auto 14px; }
-      .setup { grid-template-columns: 1fr 1fr; gap: 8px; }
-      .setup .start-btn { min-height: 52px; }
-      .answers, .stats, .result-actions { grid-template-columns: 1fr; }
-      .instructions { gap: 6px; }
-      .instruction { font-size: 11px; padding: 10px 5px; }
-      .game-head { align-items: start; }
-      .question-text { min-height: 0; }
-      .answer { min-height: 58px; }
-      .stats { grid-template-columns: repeat(2, 1fr); }
-      .stat { min-height: 78px; }
-      .result-card { margin-bottom: 10px; }
-    }
-    @media (max-height: 700px) {
-      :root {
-        --header-height: 58px;
-        --footer-height: 44px;
-      }
-      .site-header { min-height: 58px; }
-      .site-footer { min-height: 44px; }
-      .app { padding: 8px 14px; }
-      .home-card { padding: 18px 24px; }
-      .history-mark { width: 62px; height: 62px; margin-bottom: 8px; font-size: 32px; border-radius: 16px; }
-      h1 { font-size: clamp(28px, 5vw, 42px); }
-      .tagline { margin-bottom: 8px; }
-      .description { margin: 8px auto 12px; line-height: 1.45; }
-      .instructions { margin-top: 10px; }
-      .instruction { padding: 8px 6px; }
-      .high-score { margin-top: 8px; }
-      .game-card { padding: 16px 20px; }
-      .progress-track { margin: 10px 0 12px; }
-      .question-text { min-height: 54px; margin-bottom: 12px; }
-      .answer { min-height: 52px; }
-      .feedback { min-height: 82px; margin-top: 10px; padding: 10px 12px; }
-      .next-row { margin-top: 8px; min-height: 48px; }
-      .next-btn, .btn { min-height: 48px; }
-      .result-card { padding: 16px 20px; }
-      .trophy { width: 78px; height: 78px; margin-bottom: 8px; font-size: 42px; }
-      .result-comment { margin-bottom: 10px; }
-      .wrong-list { margin-top: 12px; }
-      .wrong-items { max-height: 120px; }
-      .result-actions { margin-top: 10px; }
-    }
-    @media (max-width: 680px) and (max-height: 700px) {
-      .home-card {
-        padding: 12px 12px;
-        border-radius: 16px;
-      }
-      .home-card .history-mark {
-        width: 54px;
-        height: 54px;
-        margin-bottom: 5px;
-        font-size: 28px;
-      }
-      .home-card .eyebrow { display: none; }
-      .home-card h1 { font-size: 26px; }
-      .home-card .tagline { font-size: 14px; margin-bottom: 4px; }
-      .home-card .description {
-        margin: 5px auto 8px;
-        line-height: 1.35;
-        font-size: 12px;
-      }
-      .home-card .setup { gap: 6px; }
-      .home-card select { height: 46px; }
-      .home-card .start-btn { min-height: 46px; }
-      .home-card .instructions { margin-top: 8px; }
-      .home-card .instruction { padding: 7px 4px; }
-      .home-card .high-score { margin-top: 6px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: .01ms !important;
-        scroll-behavior: auto !important;
-      }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
     }
   </style>
 </head>
 <body>
   <header class="site-header">
     <div class="header-inner">
-      <div class="school-name">
-        <span class="school-icon" aria-hidden="true">🏫</span>
-        <span>THCS &amp; THPT Minh Thuận</span>
-      </div>
-      <button id="themeToggle" class="theme-toggle" type="button" aria-label="Chuyển sang light mode">
-        <span id="themeIcon" aria-hidden="true">🌙</span>
-        <span id="themeText">Dark</span>
+      <button id="brandButton" class="brand" type="button" aria-label="Về trang chủ">
+        <span class="brand-mark" aria-hidden="true">🏛️</span>
+        <span class="brand-name">HÀNH TRÌNH <span>LỊCH SỬ</span></span>
+      </button>
+      <button id="themeToggle" class="theme-toggle" type="button">
+        <span id="themeIcon" aria-hidden="true">🌙</span><span id="themeText">Dark</span>
       </button>
     </div>
   </header>
-
-  <main class="app">
-    <div class="ambient"></div>
-
-    <section id="homeScreen" class="screen active" aria-label="Trang chủ">
-      <div class="home-card">
-        <div class="history-mark" aria-hidden="true">🏛️</div>
-        <p class="eyebrow">Trò chơi trắc nghiệm</p>
-        <h1>HÀNH TRÌNH LỊCH SỬ</h1>
-        <p class="tagline">Khám phá quá khứ – Chinh phục tri thức</p>
-        <p class="description">Chinh phục các câu hỏi lịch sử Việt Nam và thế giới, từ nền văn minh cổ đại đến lịch sử hiện đại.</p>
-        <div class="setup">
-          <div class="field">
-            <label for="gradeSelect">Chọn lớp học</label>
-            <select id="gradeSelect">
-              <option value="6">Lịch sử lớp 6</option>
-              <option value="7">Lịch sử lớp 7</option>
-              <option value="8">Lịch sử lớp 8</option>
-              <option value="9">Lịch sử lớp 9</option>
-              <option value="10">Lịch sử lớp 10</option>
-              <option value="11">Lịch sử lớp 11</option>
-              <option value="12">Lịch sử lớp 12</option>
-              <option value="all">Tổng hợp lớp 6–12</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="countSelect">Số câu hỏi</label>
-            <select id="countSelect">
-              <option value="5">5 câu</option>
-              <option value="10" selected>10 câu</option>
-              <option value="15">15 câu</option>
-              <option value="20">20 câu</option>
-            </select>
-          </div>
-          <button id="startButton" class="btn btn-primary start-btn" style="grid-column:1/-1" type="button">BẮT ĐẦU CHƠI</button>
-        </div>
-        <div class="instructions" aria-label="Hướng dẫn chơi">
-          <div class="instruction"><strong>1. Chọn đáp án</strong>Cẩn thận và có suy luận</div>
-          <div class="instruction"><strong>2. Xem giải thích</strong>Ghi nhớ kiến thức</div>
-          <div class="instruction"><strong>3. Hoàn thành</strong>Nhận danh hiệu lịch sử</div>
-        </div>
-        <div class="high-score">Điểm cao nhất: <span id="highScoreText">0</span></div>
-      </div>
-    </section>
-
-    <section id="gameScreen" class="screen" aria-label="Màn hình chơi">
-      <div class="game-card">
-        <div class="game-head">
-          <div class="question-meta">
-            <span id="questionNumber" class="pill">Câu 1/10</span>
-            <span id="gradePill" class="pill">Lớp 6</span>
-          </div>
-          <span id="scorePill" class="pill score-pill">Điểm: 0</span>
-        </div>
-        <div class="progress-track" aria-label="Tiến trình"><div id="progressBar" class="progress-bar"></div></div>
-        <div id="category" class="category"></div>
-        <h2 id="questionText" class="question-text"></h2>
-        <div id="answers" class="answers"></div>
-        <div id="feedback" class="feedback" role="status" aria-live="polite">
-          <div id="feedbackTitle" class="feedback-title"></div>
-          <p id="feedbackText"></p>
-        </div>
-        <div class="next-row">
-          <button id="nextButton" class="btn btn-primary next-btn" type="button">CÂU TIẾP THEO</button>
-        </div>
-      </div>
-    </section>
-
-    <section id="resultScreen" class="screen" aria-label="Màn hình kết quả">
-      <div class="result-card">
-        <div class="result-head">
-          <div id="trophy" class="trophy" aria-hidden="true">🏆</div>
-          <h2 id="resultTitle" class="result-title"></h2>
-          <p id="resultComment" class="result-comment"></p>
-        </div>
-        <div class="stats">
-          <div class="stat"><strong id="totalScore">0</strong><span>Tổng điểm</span></div>
-          <div class="stat"><strong id="correctCount">0</strong><span>Câu đúng</span></div>
-          <div class="stat"><strong id="wrongCount">0</strong><span>Câu sai</span></div>
-          <div class="stat"><strong id="accuracyValue">0%</strong><span>Tỷ lệ đúng</span></div>
-        </div>
-        <div class="wrong-list">
-          <h3>Câu trả lời cần xem lại</h3>
-          <div id="wrongItems" class="wrong-items"></div>
-        </div>
-        <div class="result-actions">
-          <button id="restartButton" class="btn btn-primary" type="button">CHƠI LẠI</button>
-          <button id="homeButton" class="btn btn-secondary" type="button">VỀ TRANG CHỦ</button>
-        </div>
-      </div>
-    </section>
-  </main>
-
+  <main id="app" class="app" aria-live="polite"></main>
   <footer class="site-footer">
-    <div class="footer-inner">
-      <span>Website được phát triển bởi <strong>Lưu Minh Thám</strong></span>
-    </div>
+    <div class="footer-inner">Website được phát triển bởi <strong>Lưu Minh Thám</strong></div>
   </footer>
+  <div id="modalRoot"></div>
 
   <script>
     "use strict";
 
-    const questions = [
-      // Lớp 6
-      {id:1,grade:6,level:"recognition",category:"Lịch sử Việt Nam",question:"Loài người xuất hiện đầu tiên ở vùng nào của Trái Đất?",options:["Châu Phi","Châu Á","Châu Âu","Châu Mỹ"],correctAnswer:0,explanation:"Các bằng chứng khảo cổ cho thấy tổ tiên loài người xuất hiện sớm nhất ở châu Phi."},
-      {id:2,grade:6,level:"recognition",category:"Lịch sử thế giới",question:"Ai Cập cổ đại hình thành ở lưu vực con sông nào?",options:["Sông Nin","Sông Hằng","Sông Tigris","Sông Hoàng Hà"],correctAnswer:0,explanation:"Nền văn minh Ai Cập cổ đại phát triển quanh lưu vực sông Nin."},
-      {id:3,grade:6,level:"recognition",category:"Các nền văn minh",question:"Chữ tượng hình là loại chữ của nền văn minh nào?",options:["Ai Cập cổ đại","Hy Lạp cổ đại","La Mã cổ đại","Ấn Độ cổ đại"],correctAnswer:0,explanation:"Người Ai Cập cổ đại sử dụng chữ viết tượng hình."},
-      {id:4,grade:6,level:"understanding",category:"Lịch sử Việt Nam",question:"Những dấu tích người tiền sử đầu tiên ở Việt Nam thuộc loại nào?",options:["Người hiện đại","Người tối cổ","Vượn người","Khỉ"],correctAnswer:1,explanation:"Các di chỉ núi Đọ, Quan Yên cho thấy bằng chứng của người tối cổ trên đất nước ta."},
-      {id:5,grade:6,level:"recognition",category:"Các nền văn minh",question:"Cư dân sông Ấn cổ đại sống chủ yếu ở khu vực nào?",options:["Lưu vực sông Ấn và sông Hằng","Lưu vực sông Nin","Lưu vực sông Hoàng Hà","Lưu vực sông Euphrates"],correctAnswer:0,explanation:"Nền văn minh cổ Ấn Độ hình thành và phát triển ở lưu vực sông Ấn - Hằng."},
-      {id:6,grade:6,level:"recognition",category:"Lịch sử thế giới",question:"Kim tự tháp nổi tiếng thuộc nền văn minh nào?",options:["Ai Cập","Trung Hoa","La Mã","Lưỡng Hà"],correctAnswer:0,explanation:"Kim tự tháp là công trình kiến trúc nổi tiếng của Ai Cập cổ đại."},
-      {id:7,grade:6,level:"understanding",category:"Lịch sử Việt Nam",question:"Nhà nước Văn Lang ra đời vào thời gian nào?",options:["Khoảng thế kỷ VII TCN","Khoảng thế kỷ III TCN","Khoảng năm 179 TCN","Khoảng thế kỷ I SCN"],correctAnswer:0,explanation:"Theo truyền thuyết và căn cứ khảo cổ, Nhà nước Văn Lang ra đời khoảng thế kỷ VII TCN."},
-      {id:8,grade:6,level:"recognition",category:"Lịch sử Việt Nam",question:"Người đứng đầu Nhà nước Văn Lang là ai?",options:["Hùng Vương","An Dương Vương","Lý Bôn","Thục Phán"],correctAnswer:0,explanation:"Người đứng đầu Nhà nước Văn Lang mang danh hiệu Hùng Vương."},
-      {id:9,grade:6,level:"recognition",category:"Lịch sử Việt Nam",question:"Âu Lạc ra đời sau sự hợp nhất của Văn Lang với người nào?",options:["Người Âu Việt","Người Thái","Người Chăm","Người Khơ-me"],correctAnswer:0,explanation:"Thục Phán hợp nhất nước Văn Lang của người Lạc Việt và Âu Việt để thành lập Âu Lạc."},
-      {id:10,grade:6,level:"recognition",category:"Lịch sử Việt Nam",question:"Thành Cổ Loa là kinh đô của nhà nước nào?",options:["Âu Lạc","Văn Lang","Đại Cồ Việt","Đại Việt"],correctAnswer:0,explanation:"Thành Cổ Loa là kinh đô của nhà nước Âu Lạc do Thục Phán thành lập."},
-      {id:11,grade:6,level:"recognition",category:"Lịch sử thế giới",question:"Olympia cổ đại gắn với nền văn hóa nào?",options:["Hy Lạp","La Mã","Ba Tư","Ai Cập"],correctAnswer:0,explanation:"Olympia là nơi tổ chức Thế vận hội cổ đại của Hy Lạp."},
-      {id:12,grade:6,level:"understanding",category:"Các nền văn minh",question:"Dấu hiệu nào cho thấy người nguyên thủy đã chuyển sang sản xuất nông nghiệp?",options:["Làm dụng cụ bằng kim loại","Trồng trọt và chăn nuôi","Xây thành luỹ bằng đá","Chế tạo giấy"],correctAnswer:1,explanation:"Việc trồng trọt và chăn nuôi đánh dấu bước chuyển sang sản xuất nông nghiệp."},
-      {id:13,grade:6,level:"recognition",category:"Lịch sử thế giới",question:"Đền Parthenon nằm ở quốc gia nào?",options:["Hy Lạp","Ai Cập","Ấn Độ","Trung Quốc"],correctAnswer:0,explanation:"Parthenon là công trình kiến trúc Hy Lạp cổ đại nổi tiếng ở Athens."},
-      {id:14,grade:6,level:"understanding",category:"Lịch sử Việt Nam",question:"Tầng lớp nô tì trong xã hội Văn Lang chủ yếu làm công việc gì?",options:["Làm các việc nặng nhọc và hầu hạ","Cầm quân đánh giặc","Quản lí sản xuất","Xây dựng luật pháp"],correctAnswer:0,explanation:"Nô tì là tầng lớp thấp nhất, làm việc nặng nhọc và hầu hạ cho quý tộc."},
-      {id:15,grade:6,level:"application",category:"Các nền văn minh",question:"Sông Nin bồi đắp phù sa giúp người Ai Cập cổ đại phát triển loại kinh tế nào?",options:["Nông nghiệp","Hải sản","Khai thác dầu","Du mục"],correctAnswer:0,explanation:"Dưới ảnh hưởng của sông Nin, nông nghiệp Ai Cập phát triển nhờ đất đai màu mỡ."},
-      {id:16,grade:6,level:"recognition",category:"Lịch sử thế giới",question:"Nền dân chủ cổ đại tiêu biểu nhất thuộc thành bang nào?",options:["Athens","Roma","Sparta","Thebes"],correctAnswer:0,explanation:"Athens là thành bang Hy Lạp cổ đại nổi tiếng với nền dân chủ."},
-      {id:17,grade:6,level:"understanding",category:"Lịch sử Việt Nam",question:"Những tộc người Lạc Việt và Âu Việt sống ở khu vực nào?",options:["Miền Bắc và Bắc Trung Bộ Việt Nam","Nam Bộ","Tây Nguyên","Các đảo"],correctAnswer:0,explanation:"Lạc Việt và Âu Việt chủ yếu cư trú ở vùng châu thổ sông Hồng và miền núi Bắc Bộ."},
-      {id:18,grade:6,level:"recognition",category:"Các nền văn minh",question:"La Mã cổ đại hình thành ở bán đảo nào?",options:["Bán đảo I-ta-li-a","Bán đảo Ban-căng","Bán đảo Triều Tiên","Bán đảo Ấn Độ"],correctAnswer:0,explanation:"La Mã cổ đại hình thành trên bán đảo I-ta-li-a."},
-      {id:19,grade:6,level:"application",category:"Lịch sử thế giới",question:"Chữ viết là một thành tựu quan trọng vì nó giúp con người làm gì?",options:["Ghi chép và lưu truyền tri thức","Chỉ dùng để trang trí","Thay thế hoàn toàn ngôn ngữ nói","Ngăn cản trao đổi văn hóa"],correctAnswer:0,explanation:"Chữ viết cho phép ghi chép, lưu giữ và truyền lại tri thức qua nhiều thế hệ."},
-      {id:20,grade:6,level:"understanding",category:"Lịch sử Việt Nam",question:"Đời sống vật chất của người Việt cổ gắn liền với nghề nào?",options:["Trồng lúa nước","Nuôi thỏ ở sa mạc","Chăn nuôi tuần lộc","Khai thác vàng cát"],correctAnswer:0,explanation:"Trồng lúa nước là nghề nông nghiệp chủ yếu của người Việt cổ."},
+    const curriculum = {
+      6:{grade:6,textbook:"Lịch sử và Địa lí 6",series:"Kết nối tri thức với cuộc sống",edition:"2026",lessons:[]},
+      7:{grade:7,textbook:"Lịch sử và Địa lí 7",series:"Kết nối tri thức với cuộc sống",edition:"2026",lessons:[]},
+      8:{grade:8,textbook:"Lịch sử và Địa lí 8",series:"Kết nối tri thức với cuộc sống",edition:"2026",lessons:[]},
+      9:{grade:9,textbook:"Lịch sử và Địa lí 9",series:"Kết nối tri thức với cuộc sống",edition:"2026",lessons:[]},
+      10:{grade:10,textbook:"Lịch sử 10",series:"Kết nối tri thức với cuộc sống",edition:"2026",lessons:[]},
+      11:{grade:11,textbook:"Lịch sử 11",series:"Kết nối tri thức với cuộc sống",edition:"current",lessons:[]},
+      12:{grade:12,textbook:"Lịch sử 12",series:"Kết nối tri thức với cuộc sống",edition:"current",lessons:[]}
+    };
 
-      // Lớp 7
-      {id:21,grade:7,level:"recognition",category:"Lịch sử Việt Nam",question:"Ngô Quyền chiến thắng quân Nam Hán vào năm nào?",options:["938","939","968","1010"],correctAnswer:0,explanation:"Năm 938, Ngô Quyền đánh bại quân Nam Hán trên sông Bạch Đằng."},
-      {id:22,grade:7,level:"recognition",category:"Lịch sử Việt Nam",question:"Chiến thắng Bạch Đằng năm 938 gắn với nhân vật nào?",options:["Ngô Quyền","Trần Hưng Đạo","Lê Lợi","Quang Trung"],correctAnswer:0,explanation:"Ngô Quyền chỉ huy quân ta đánh tan quân Nam Hán trên sông Bạch Đằng."},
-      {id:23,grade:7,level:"recognition",category:"Lịch sử Việt Nam",question:"Đinh Bộ Lĩnh dẹp loạn 12 sứ quân vào thế kỷ nào?",options:["Thế kỷ X","Thế kỷ IX","Thế kỷ XI","Thế kỷ XII"],correctAnswer:0,explanation:"Sự kiện dẹp loạn 12 sứ quân diễn ra trong thế kỷ X."},
-      {id:24,grade:7,level:"recognition",category:"Lịch sử Việt Nam",question:"Nhà nước Đại Cồ Việt được thành lập dưới triều nào?",options:["Nhà Đinh","Nhà Ngô","Nhà Lý","Nhà Trần"],correctAnswer:0,explanation:"Đinh Bộ Lĩnh lập ra nhà nước Đại Cồ Việt vào năm 968."},
-      {id:25,grade:7,level:"recognition",category:"Lịch sử Việt Nam",question:"Vua Lý Công Uẩn dời đô về Đại La vào năm nào?",options:["1010","1009","1054","1077"],correctAnswer:0,explanation:"Năm 1010, vua Lý Thái Tổ ban Chiếu dời đô và đổi Đại La thành Thăng Long."},
-      {id:26,grade:7,level:"understanding",category:"Lịch sử Việt Nam",question:"Thăng Long có ý nghĩa gì đối với nhà Lý?",options:["Trung tâm chính trị - văn hóa - kinh tế","Cảng biển duy nhất","Lãnh thổ biên giới","Nơi cấm đào than"],correctAnswer:0,explanation:"Thăng Long trở thành kinh đô, trung tâm quản lí và giao thương của Đại Việt."},
-      {id:27,grade:7,level:"recognition",category:"Lịch sử thế giới",question:"Nước Hồi giáo ra đời ở bán đảo nào?",options:["A-rập","I-ta-li-a","I-bê-ri-a","Balkan"],correctAnswer:0,explanation:"Hồi giáo ra đời ở bán đảo Ả Rập với người sáng lập là Muhammad."},
-      {id:28,grade:7,level:"recognition",category:"Lịch sử thế giới",question:"Kinh đô của Đế quốc Đông La Mã là đâu?",options:["Constantinopolis","Roma","Athens","Alexandria"],correctAnswer:0,explanation:"Constantinopolis là kinh đô Đông La Mã và là trung tâm thương mại quan trọng."},
-      {id:29,grade:7,level:"recognition",category:"Lịch sử thế giới",question:"Đế quốc Mông Cổ nổi tiếng dưới thời vị vua nào?",options:["Thành Cát Tư Hãn","Kublai Khan","Tamerlane","Nayman"],correctAnswer:0,explanation:"Thành Cát Tư Hãn thống nhất các bộ lạc Mông Cổ và lập đế quốc rộng lớn."},
-      {id:30,grade:7,level:"recognition",category:"Lịch sử Việt Nam",question:"Chiến thắng chống quân Tống năm 1077 gắn với ai?",options:["Lý Thường Kiệt","Lê Hoàn","Trần Thủ Độ","Nguyễn Huệ"],correctAnswer:0,explanation:"Lý Thường Kiệt là người chỉ huy phòng tuyến và đánh bại quân Tống trên sông Như Nguyệt."},
-      {id:31,grade:7,level:"understanding",category:"Lịch sử Việt Nam",question:"Phòng tuyến sông Như Nguyệt giúp quân dân Đại Việt làm gì?",options:["Chặn quân Tống xâm lược","Bảo vệ thung lũng sông Hồng","Cấm thương nhân qua lại","Đào hào nuôi cá"],correctAnswer:0,explanation:"Phòng tuyến sông Như Nguyệt góp phần ngăn quân Tống tiến sâu vào Thăng Long."},
-      {id:32,grade:7,level:"recognition",category:"Lịch sử thế giới",question:"Đế quốc Khmer cổ đại gắn với công trình nổi tiếng nào?",options:["Angkor Wat","Colosseum","Kim tự tháp Giza","Taj Mahal"],correctAnswer:0,explanation:"Angkor Wat là công trình kiến trúc tiêu biểu của đế quốc Khmer."},
-      {id:33,grade:7,level:"understanding",category:"Lịch sử Việt Nam",question:"Bộ luật Hồng Đức là của triều đại nào?",options:["Nhà Lê sơ","Nhà Trần","Nhà Nguyễn","Nhà Lý"],correctAnswer:0,explanation:"Bộ luật Hồng Đức được ban hành dưới triều vua Lê Thánh Tông."},
-      {id:34,grade:7,level:"recognition",category:"Lịch sử Việt Nam",question:"Chiến thắng Chi Lăng gắn với cuộc kháng chiến nào?",options:["Kháng chiến chống quân Minh","Kháng chiến chống quân Tống","Kháng chiến chống quân Nguyên","Kháng chiến chống Pháp"],correctAnswer:0,explanation:"Chiến thắng Chi Lăng năm 1427 góp phần kết thúc cuộc kháng chiến chống quân Minh."},
-      {id:35,grade:7,level:"recognition",category:"Lịch sử Việt Nam",question:"Hội nghị Diên Hồng là do vua nào tổ chức?",options:["Trần Thánh Tông","Trần Nhân Tông","Lý Thánh Tông","Lê Thánh Tông"],correctAnswer:0,explanation:"Hội nghị Diên Hồng do vua Trần Thánh Tông tổ chức để hỏi ý kiến bô lão."},
-      {id:36,grade:7,level:"understanding",category:"Lịch sử Việt Nam",question:"Chiến thắng Đống Đa năm 1789 gắn với nhà vua nào?",options:["Nguyễn Huệ","Gia Long","Lê Thánh Tông","Mạc Thái Tổ"],correctAnswer:0,explanation:"Nguyễn Huệ lên ngôi Hoàng đế Quang Trung và đánh bại quân Thanh năm 1789."},
-      {id:37,grade:7,level:"application",category:"Lịch sử thế giới",question:"Hậu quả lớn của việc phát minh chữ in là gì?",options:["Tri thức lan truyền nhanh hơn","Giảm dân số","Ngăn chặn thương mại","Xóa bỏ ngôn ngữ"],correctAnswer:0,explanation:"Chữ in giúp sản xuất sách nhanh, rẻ hơn và lan tỏa tri thức."},
-      {id:38,grade:7,level:"recognition",category:"Lịch sử Việt Nam",question:"Tam Đảo, Tây Thiên thuộc quốc gia cổ nào?",options:["Đại Việt","Champa","Cam-pu-chia","Lào"],correctAnswer:0,explanation:"Tam Đảo, Tây Thiên là những địa danh gắn với văn hóa Đại Việt."},
-      {id:39,grade:7,level:"understanding",category:"Lịch sử Việt Nam",question:"Vì sao ba lần kháng chiến chống quân Mông - Nguyên giành thắng lợi?",options:["Toàn dân đoàn kết và có kế hoạch tác chiến hợp lí","Quân Nguyên không có quân đội","Đại Việt được Trung Quốc giúp đỡ","Chiến tranh diễn ra ở sa mạc"],correctAnswer:0,explanation:"Tinh thần đoàn kết, lực lượng tự vệ và chiến thuật linh hoạt của nhà Trần góp phần quyết định."},
-      {id:40,grade:7,level:"recognition",category:"Lịch sử thế giới",question:"Cải cách Tin Lành do ai khởi xướng?",options:["Martin Luther","Christopher Columbus","Leonardo da Vinci","Johannes Gutenberg"],correctAnswer:0,explanation:"Martin Luther khởi xướng phong trào cải cách Tin Lành ở châu Âu."},
+    // Official question bank. Intentionally empty until lesson titles and sources
+    // can be verified against the corresponding textbooks.
+    const questions = [];
 
-      // Lớp 8
-      {id:41,grade:8,level:"recognition",category:"Lịch sử thế giới",question:"Cách mạng công nghiệp lần thứ nhất bắt đầu ở nước nào?",options:["Anh","Pháp","Mỹ","Đức"],correctAnswer:0,explanation:"Cách mạng công nghiệp lần đầu tiên bắt đầu ở Anh vào thế kỷ XVIII."},
-      {id:42,grade:8,level:"recognition",category:"Lịch sử Việt Nam",question:"Chúa Nguyễn lập ra vùng Thuận Hóa - Quảng Nam vào thế kỷ nào?",options:["Thế kỷ XVI","Thế kỷ XIV","Thế kỷ XVIII","Thế kỷ XIX"],correctAnswer:0,explanation:"Chúa Nguyễn bắt đầu khai thác vùng Thuận Hóa - Quảng Nam từ thế kỷ XVI."},
-      {id:43,grade:8,level:"recognition",category:"Lịch sử Việt Nam",question:"Cuộc khởi nghĩa Tây Sơn nổ ra dưới sự lãnh đạo của ai?",options:["Ba anh em Nguyễn Nhạc, Nguyễn Lữ, Nguyễn Huệ","Nguyễn Ánh","Trịnh Sâm","Lê Hiển Tông"],correctAnswer:0,explanation:"Ba anh em Tây Sơn là người lãnh đạo phong trào nông dân khởi nghĩa."},
-      {id:44,grade:8,level:"understanding",category:"Lịch sử Việt Nam",question:"Vì sao Nguyễn Huệ tiến quân ra Bắc diệt chính quyền họ Trịnh?",options:["Giải quyết quyền tập trung thống nhất đất nước","Mở rộng sang Trung Quốc","Chiếm vương miện của nhà Lê","Bắt buộc dân chúng nộp thuế"],correctAnswer:0,explanation:"Cuộc tiến quân ra Bắc của Tây Sơn nhằm xóa bỏ phân chia Đàng Trong - Đàng Ngoài."},
-      {id:45,grade:8,level:"recognition",category:"Lịch sử Việt Nam",question:"Nhà Nguyễn ra đời năm nào?",options:["1802","1789","1858","1945"],correctAnswer:0,explanation:"Năm 1802, Nguyễn Ánh hoàn thành thống nhất và lập ra triều Nguyễn."},
-      {id:46,grade:8,level:"recognition",category:"Lịch sử Việt Nam",question:"Thành Cổ Loa thuộc nhà nước nào?",options:["Âu Lạc","Đại Việt","Đại Cồ Việt","Nam Việt"],correctAnswer:0,explanation:"Cổ Loa là kinh đô nhà nước Âu Lạc."},
-      {id:47,grade:8,level:"understanding",category:"Lịch sử thế giới",question:"Cách mạng tư sản Pháp bắt đầu năm nào?",options:["1789","1776","1848","1917"],correctAnswer:0,explanation:"Cách mạng tư sản Pháp bùng nổ năm 1789."},
-      {id:48,grade:8,level:"recognition",category:"Lịch sử thế giới",question:"Tuyên ngôn Độc lập của Hoa Kỳ được thông qua năm nào?",options:["1776","1789","1812","1861"],correctAnswer:0,explanation:"Tuyên ngôn Độc lập Hoa Kỳ được thông qua ngày 4-7-1776."},
-      {id:49,grade:8,level:"recognition",category:"Lịch sử thế giới",question:"Cuộc phát kiến địa lí của người châu Âu gắn với ai?",options:["C. Colombo","I. Newton","J. Gutenberg","D. C. Marat"],correctAnswer:0,explanation:"Christopher Columbus đi tìm đường sang Ấn Độ nhưng cập bến châu Mỹ năm 1492."},
-      {id:50,grade:8,level:"understanding",category:"Lịch sử thế giới",question:"Bước ngoặt của Cách mạng công nghiệp là sự ra đời của máy nào?",options:["Máy hơi nước","Máy in","Máy bay","Máy vi tính"],correctAnswer:0,explanation:"Máy hơi nước nâng cao năng suất và là động lực quan trọng của cách mạng công nghiệp."},
-      {id:51,grade:8,level:"recognition",category:"Lịch sử Việt Nam",question:"Người được giao soạn bộ “Hoàng Lê nhất thống chí” là ai?",options:["Ngô gia văn phái","Nguyễn Du","Lê Quý Đôn","Ninh Tốn"],correctAnswer:0,explanation:"Hoàng Lê nhất thống chí do Ngô gia văn phái biên soạn."},
-      {id:52,grade:8,level:"application",category:"Lịch sử Việt Nam",question:"Việc Quang Trung bố trí phòng tuyến ở Tam Điệp có ý nghĩa gì?",options:["Ngăn chặn quân Thanh tiến lên","Đào kênh tưới tiêu","Bảo vệ ranh giới với Lào","Phát triển thương mại"],correctAnswer:0,explanation:"Phòng tuyến Tam Điệp là nơi quân Tây Sơn chặn đứng bước tiến của quân Thanh."},
-      {id:53,grade:8,level:"recognition",category:"Lịch sử thế giới",question:"Chủ nghĩa tư bản hình thành trên cơ sở nào?",options:["Quan hệ sản xuất tư bản chủ nghĩa","Quan hệ nông nô","Quan hệ công xã nguyên thủy","Quan hệ chiếm hữu nô lệ"],correctAnswer:0,explanation:"Chủ nghĩa tư bản dựa trên sở hữu tư liệu sản xuất và quan hệ bóc lột lao động làm thuê."},
-      {id:54,grade:8,level:"understanding",category:"Lịch sử Việt Nam",question:"Chính sách phân chia ruộng đất của nhà Nguyễn nhằm mục đích gì?",options:["Tăng thu ngân sách và củng cố quyền lực","Đổi ruộng đất thành đồn điền tư bản","Cấm toàn bộ nông dân canh tác","Giải thể làng xã"],correctAnswer:0,explanation:"Nhà Nguyễn kiểm soát ruộng đất để duy trì thuế khóa và tăng cường bộ máy phong kiến."},
-      {id:55,grade:8,level:"recognition",category:"Lịch sử thế giới",question:"“Bút ký” của Ph. Mác và Ăng-ghen nêu luận cương cơ bản của chủ nghĩa gì?",options:["Chủ nghĩa xã hội khoa học","Chủ nghĩa thực dân","Chủ nghĩa dân tộc","Chủ nghĩa duy tâm"],correctAnswer:0,explanation:"Luận cương của Mác và Ăng-ghen đặt nền móng cho chủ nghĩa xã hội khoa học."},
-      {id:56,grade:8,level:"recognition",category:"Lịch sử Việt Nam",question:"Quê hương Nguyễn Ánh là vùng nào?",options:["Thuận Hóa - Quảng Nam","Bắc Kạn","Thanh Hóa","Hà Nội"],correctAnswer:0,explanation:"Nguyễn Ánh là con cháu dòng họ Nguyễn chúa ở Thuận Hóa - Phú Xuân."},
-      {id:57,grade:8,level:"application",category:"Lịch sử thế giới",question:"Cách mạng công nghiệp thúc đẩy chủ nghĩa tư bản phát triển vì đâu?",options:["Năng suất lao động tăng mạnh","Giảm sản xuất hàng hóa","Tăng thời gian làm thủ công","Ngăn thương mại"],correctAnswer:0,explanation:"Máy móc và phân công lao động làm năng suất tăng, mở rộng sản xuất tư bản chủ nghĩa."},
-      {id:58,grade:8,level:"recognition",category:"Lịch sử Việt Nam",question:"Thời Bắc thuộc kéo dài bắt đầu chủ yếu từ khi nào?",options:["Sau khi Triệu Đà đánh thắng Âu Lạc","Sau chiến thắng Bạch Đằng","Sau khi nhà Nguyễn lập","Sau khi Pháp đến"],correctAnswer:0,explanation:"Năm 179 TCN, Triệu Đà chiếm Âu Lạc, mở đầu nhiều thế kỷ Bắc thuộc."},
-      {id:59,grade:8,level:"understanding",category:"Lịch sử Việt Nam",question:"Khởi nghĩa Hai Bà Trưng mang ý nghĩa gì?",options:["Khôi phục nền độc lập dân tộc đầu tiên","Thiết lập nhà Nguyễn","Mở đầu kháng chiến chống Pháp","Thành lập nhà nước Văn Lang"],correctAnswer:0,explanation:"Khởi nghĩa Hai Bà Trưng giành quyền tự chủ và khẳng định tinh thần đấu tranh của dân tộc."},
-      {id:60,grade:8,level:"recognition",category:"Lịch sử thế giới",question:"In-xơ-luýt là thành bang cổ đại nổi tiếng của người nào?",options:["Hy Lạp","La Mã","Ai Cập","Ba Tư"],correctAnswer:0,explanation:"In-xơ-luýt là nền văn minh đảo Crete thuộc phạm vi Hy Lạp cổ đại."},
-
-      // Lớp 9
-      {id:61,grade:9,level:"recognition",category:"Lịch sử Việt Nam",question:"Thực dân Pháp nổ súng tấn công Đà Nẵng năm nào?",options:["1858","1857","1862","1874"],correctAnswer:0,explanation:"Ngày 1-9-1858, thực dân Pháp nổ súng tấn công Đà Nẵng."},
-      {id:62,grade:9,level:"recognition",category:"Lịch sử Việt Nam",question:"Trương Định chống Pháp ở vùng nào?",options:["Nam Kỳ","Bắc Kỳ","Trung Kỳ","Lào"],correctAnswer:0,explanation:"Trương Định lãnh đạo khởi nghĩa ở các tỉnh miền Đông Nam Kỳ."},
-      {id:63,grade:9,level:"recognition",category:"Lịch sử Việt Nam",question:"Phong trào Cần vương nổ ra sau sự kiện nào?",options:["Vua Hàm Nghi ra chiếu Cần vương","Hợp tác xã thành lập","Bản Tuyên ngôn Độc lập","Tháng Tám thành công"],correctAnswer:0,explanation:"Sau khi vua Hàm Nghi ra Chiếu Cần vương năm 1885, phong trào lan rộng."},
-      {id:64,grade:9,level:"recognition",category:"Lịch sử Việt Nam",question:"Phan Bội Châu thành lập tổ chức nào?",options:["Việt Nam Quang phục Hội","Đảng Cộng sản Việt Nam","Việt Minh","Đông Dương Cộng sản Đảng"],correctAnswer:0,explanation:"Năm 1912, Phan Bội Châu thành lập Việt Nam Quang phục Hội."},
-      {id:65,grade:9,level:"recognition",category:"Lịch sử Việt Nam",question:"Nguyễn Tất Thành ra đi tìm đường cứu nước từ bến cảng nào?",options:["Cảng Nhà Rồng","Cảng Hải Phòng","Cảng Đà Nẵng","Cảng Cửa Lò"],correctAnswer:0,explanation:"Ngày 5-6-1911, Nguyễn Tất Thành ra đi từ cảng Nhà Rồng."},
-      {id:66,grade:9,level:"recognition",category:"Lịch sử Việt Nam",question:"Hội nghị thành lập Đảng Cộng sản Việt Nam diễn ra khi nào?",options:["Đầu năm 1930","Cuối năm 1929","Năm 1945","Năm 1951"],correctAnswer:0,explanation:"Hội nghị hợp nhất tổ chức cộng sản diễn ra tại Hương Cảng, đầu năm 1930."},
-      {id:67,grade:9,level:"recognition",category:"Lịch sử Việt Nam",question:"Cách mạng Tháng Tám năm 1945 bùng nổ do ai lãnh đạo?",options:["Đảng cộng sản và Mặt trận Việt Minh","Hoàng đế Bảo Đại","Quân đội Pháp","Quân Anh"],correctAnswer:0,explanation:"Đảng Cộng sản Đông Dương và Việt Minh là lực lượng lãnh đạo Cách mạng Tháng Tám."},
-      {id:68,grade:9,level:"recognition",category:"Lịch sử Việt Nam",question:"Bản Tuyên ngôn Độc lập được đọc tại đâu?",options:["Quảng trường Ba Đình","Hội trường Thống Nhất","Sân vận động Hàng Đẫy","Khu 5 Cầu Giấy"],correctAnswer:0,explanation:"Ngày 2-9-1945, Chủ tịch Hồ Chí Minh đọc Tuyên ngôn tại Quảng trường Ba Đình."},
-      {id:69,grade:9,level:"recognition",category:"Lịch sử Việt Nam",question:"Chiến thắng Điện Biên Phủ diễn ra năm nào?",options:["1954","1945","1950","1968"],correctAnswer:0,explanation:"Chiến dịch Điện Biên Phủ kết thúc thắng lợi vào ngày 7-5-1954."},
-      {id:70,grade:9,level:"understanding",category:"Lịch sử Việt Nam",question:"Hiệp định Giơ-ne-vơ năm 1954 quy định điều gì?",options:["Chấm dứt chiến tranh ở Đông Dương","Sáp nhập hai miền Nam - Bắc","Chia Việt Nam vĩnh viễn","Giải thể Việt Minh"],correctAnswer:0,explanation:"Hiệp định Giơ-ne-vơ xác lập đình chiến, giải phóng miền Bắc và quy định Việt Nam tạm thời chia hai miền."},
-      {id:71,grade:9,level:"recognition",category:"Lịch sử thế giới",question:"Chiến tranh thế giới thứ nhất bùng nổ năm nào?",options:["1914","1917","1939","1945"],correctAnswer:0,explanation:"Chiến tranh thế giới thứ nhất bùng nổ năm 1914."},
-      {id:72,grade:9,level:"recognition",category:"Lịch sử thế giới",question:"Cách mạng tháng Mười Nga bùng nổ dưới lãnh đạo của ai?",options:["V. I. Lênin","M. Gô-bach","I. V. Stalin","G. Ngo-ri-đơn"],correctAnswer:0,explanation:"Đảng Bôn-sê-vích do Lênin lãnh đạo giành chính quyền ở Nga năm 1917."},
-      {id:73,grade:9,level:"recognition",category:"Lịch sử thế giới",question:"Chiến tranh thế giới thứ hai kết thúc năm nào?",options:["1945","1939","1941","1950"],correctAnswer:0,explanation:"Thế chiến thứ hai kết thúc năm 1945 sau khi phát xít Đức và Nhật Bản đầu hàng."},
-      {id:74,grade:9,level:"application",category:"Lịch sử Việt Nam",question:"Ý nghĩa của việc thành lập Đảng là gì?",options:["Đưa cách mạng thành công có hướng đi đúng","Chấm dứt mọi khó khăn","Ngăn cản khối đại đoàn kết","Loại bỏ phong trào quần chúng"],correctAnswer:0,explanation:"Sự ra đời của Đảng đưa phong trào cách mạng Việt Nam có tổ chức và đường lối đúng đắn."},
-      {id:75,grade:9,level:"recognition",category:"Lịch sử Việt Nam",question:"Khởi nghĩa Ba Đình do ai lãnh đạo?",options:["Phạm Bành và Đinh Công Tráng","Cao Bá Quát","Phan Đình Phùng","Nguyễn Trung Trực"],correctAnswer:0,explanation:"Khởi nghĩa Ba Đình do Phạm Bành và Đinh Công Tráng lãnh đạo."},
-      {id:76,grade:9,level:"understanding",category:"Lịch sử Việt Nam",question:"Vì sao phong trào Cần vương thất bại?",options:["Thiếu liên kết và lạc hậu về tổ chức","Khách quan có súng hiện đại","Chưa có lập trường yêu nước","Quân Pháp rút khỏi Việt Nam"],correctAnswer:0,explanation:"Phong trào chủ yếu mang tính chất phong kiến, chưa có đường lối giải phóng dân tộc đúng đắn."},
-      {id:77,grade:9,level:"recognition",category:"Lịch sử Việt Nam",question:"Vua Tự Đức lên ngôi khi nào?",options:["1847","1832","1858","1862"],correctAnswer:0,explanation:"Tự Đức lên ngôi năm 1847, là thời kỳ thực dân Pháp bắt đầu xâm lược Việt Nam."},
-      {id:78,grade:9,level:"recognition",category:"Lịch sử thế giới",question:"Tổ chức Liên Xô được thành lập năm nào?",options:["1922","1917","1945","1955"],correctAnswer:0,explanation:"Liên bang Cộng hòa xã hội chủ nghĩa Xô viết được thành lập năm 1922."},
-      {id:79,grade:9,level:"recognition",category:"Lịch sử Việt Nam",question:"Cuộc kháng chiến chống thực dân Pháp bùng nổ trên quy mô toàn quốc năm nào?",options:["1946","1945","1954","1960"],correctAnswer:0,explanation:"Sau Lời kêu gọi toàn quốc kháng chiến ngày 19-12-1946, cuộc kháng chiến lan rộng."},
-      {id:80,grade:9,level:"application",category:"Lịch sử Việt Nam",question:"Tính chất chủ yếu của Cách mạng tháng Tám là gì?",options:["Cách mạng dân tộc dân chủ nhân dân","Cách mạng tư sản","Cách mạng công nghiệp","Cải cách ruộng đất"],correctAnswer:0,explanation:"Cách mạng Tháng Tám vừa giải phóng dân tộc, vừa dành quyền dân chủ cho nhân dân."},
-
-      // Lớp 10
-      {id:81,grade:10,level:"recognition",category:"Lịch sử thế giới",question:"Văn minh Lưỡng Hà hình thành ở khu vực hai con sông nào?",options:["Tigris và Euphrates","Hằng và Ấn","Nin và Xanh","Hoàng Hà và Trường Giang"],correctAnswer:0,explanation:"Lưỡng Hà nghĩa là giữa hai dòng sông Tigris và Euphrates."},
-      {id:82,grade:10,level:"recognition",category:"Lịch sử thế giới",question:"Chữ cái Latinh có nguồn gốc từ chữ của nền văn minh nào?",options:["La Mã","Phương Đông","Ấn Độ","Trung Hoa"],correctAnswer:0,explanation:"Chữ cái Latinh phát triển từ hệ chữ của người La Mã cổ đại."},
-      {id:83,grade:10,level:"recognition",category:"Lịch sử thế giới",question:"Bộ luật đầu tiên còn lưu lại của Lưỡng Hà thuộc vua nào?",options:["Hammurabi","Alexander","Augustus","Ashoka"],correctAnswer:0,explanation:"Bộ luật Hammurabi là một bộ luật cổ nổi tiếng của Babilon."},
-      {id:84,grade:10,level:"understanding",category:"Lịch sử Việt Nam",question:"Cơ sở hình thành nhà nước Văn Lang là gì?",options:["Phân hóa xã hội và nhu cầu trị thủy","Thương mại hàng hải","Cải cách khởi nghiệp","Chiến tranh thế giới"],correctAnswer:0,explanation:"Sự phân hóa xã hội cùng nhu cầu trị thủy và bảo vệ cộng đồng tạo cơ sở hình thành nhà nước."},
-      {id:85,grade:10,level:"recognition",category:"Lịch sử thế giới",question:"Tôn giáo nào ra đời ở Ấn Độ cổ đại?",options:["Phật giáo","Kito giáo","Hồi giáo","Tin Lành"],correctAnswer:0,explanation:"Phật giáo ra đời ở Ấn Độ vào thế kỷ VI TCN."},
-      {id:86,grade:10,level:"recognition",category:"Lịch sử thế giới",question:"Kinh tế Hy Lạp cổ đại nổi bật ở lĩnh vực nào?",options:["Thương mại và thủ công","Chăn nuôi du mục","Khai thác than đá","Công nghiệp nặng"],correctAnswer:0,explanation:"Do đất đai hạn hẹp, Hy Lạp phát triển thương nghiệp và thủ công."},
-      {id:87,grade:10,level:"understanding",category:"Lịch sử thế giới",question:"Thành thị trung đại hình thành chủ yếu từ đâu?",options:["Địa hạt tu viện và chợ","Khu công nghiệp","Căn cứ quân sự","Làng nô tì"],correctAnswer:0,explanation:"Thành thị trung đại xuất hiện gắn với chợ, địa điểm giao lưu và phường thủ công."},
-      {id:88,grade:10,level:"recognition",category:"Lịch sử thế giới",question:"Phong trào Văn hóa Phục hưng xuất hiện ở quốc gia nào?",options:["Italia","Anh","Nga","Trung Quốc"],correctAnswer:0,explanation:"Phục hưng bắt đầu ở Italia và lan rộng sang châu Âu."},
-      {id:89,grade:10,level:"recognition",category:"Lịch sử Việt Nam",question:"Cuộc khởi nghĩa Hai Bà Trưng diễn ra năm nào?",options:["40","40 TCN","542","248"],correctAnswer:0,explanation:"Khởi nghĩa Hai Bà Trưng nổ ra năm 40 SCN."},
-      {id:90,grade:10,level:"application",category:"Lịch sử Việt Nam",question:"Nhà nước Âu Lạc có biện pháp nào để bảo vệ lãnh thổ?",options:["Xây thành Cổ Loa và nỏ bắn nhanh","Đạo Hồi hóa","Xây thành Roma","Cấm nông nghiệp"],correctAnswer:0,explanation:"Thục Phán xây thành Cổ Loa kiên cố và cho quân đội trang bị nỏ."},
-      {id:91,grade:10,level:"recognition",category:"Lịch sử thế giới",question:"Thành thị tự do ở Tây Âu phát triển gắn với tầng lớp nào?",options:["Thợ thủ công và thương nhân","Quý tộc phong kiến","Nông nô","Tăng lữ"],correctAnswer:0,explanation:"Thợ thủ công và thương nhân là lực lượng chủ yếu trong thành thị trung đại."},
-      {id:92,grade:10,level:"understanding",category:"Lịch sử thế giới",question:"Chế độ phong kiến châu Âu dựa trên quan hệ nào?",options:["Lãnh địa - nông nô","Hợp tác xã","Công nghiệp tư bản","Chế độ nô lệ"],correctAnswer:0,explanation:"Quan hệ lãnh địa và nông nô là cơ sở kinh tế - xã hội của phong kiến châu Âu."},
-      {id:93,grade:10,level:"recognition",category:"Lịch sử thế giới",question:"Đế quốc Rô-ma tan rã phần Tây vào năm nào?",options:["476","395","1453","800"],correctAnswer:0,explanation:"Đế quốc Rô-ma Tây tan rã năm 476."},
-      {id:94,grade:10,level:"recognition",category:"Lịch sử thế giới",question:"Vương triều Hồi giáo Umayyad có kinh đô ở đâu?",options:["Damascus","Baghdad","Cordoba","Cairo"],correctAnswer:0,explanation:"Triều Umayyad đặt kinh đô ở Damascus."},
-      {id:95,grade:10,level:"understanding",category:"Lịch sử Việt Nam",question:"Khởi nghĩa Lý Bí năm 542 có ý nghĩa gì?",options:["Lập nhà nước tự chủ Vạn Xuân","Thành lập nhà Nguyễn","Khôi phục nhà Đinh","Đánh quân Thanh"],correctAnswer:0,explanation:"Lý Bí khởi nghĩa và lập ra nước Vạn Xuân năm 544."},
-      {id:96,grade:10,level:"recognition",category:"Lịch sử thế giới",question:"Văn minh Trung Hoa cổ đại phát triển chủ yếu trên lưu vực sông nào?",options:["Hoàng Hà và Trường Giang","Nin và Congo","Tigris và Euphrates","Hằng và Ấn"],correctAnswer:0,explanation:"Văn minh Trung Hoa hình thành trên lưu vực Hoàng Hà và Trường Giang."},
-      {id:97,grade:10,level:"application",category:"Lịch sử thế giới",question:"Vì sao phong kiến Trung Quốc có thể duy trì lâu dài?",options:["Bộ máy nhà nước tập quyền và nông nghiệp ổn định","Không có quân đội","Không có nông dân","Luôn chịu ngoại tộc cai trị"],correctAnswer:0,explanation:"Bộ máy quan liêu tập quyền cùng nền nông nghiệp nhỏ giúp chế độ phong kiến duy trì."},
-      {id:98,grade:10,level:"recognition",category:"Lịch sử Việt Nam",question:"Triều đại phong kiến nào mở đầu thời Bắc thuộc chính thức?",options:["Nhà Hán","Nhà Ngô","Nhà Lý","Nhà Trần"],correctAnswer:0,explanation:"Sau khởi nghĩa Hai Bà Trưng bị đàn áp, nhà Hán thiết lập bộ máy cai trị lâu dài."},
-      {id:100,grade:10,level:"understanding",category:"Lịch sử thế giới",question:"Cầu lục địa của phương Đông cổ đại phát triển nhờ yếu tố nào?",options:["Nông nghiệp trồng trọt ven sông lớn","Du mục sa mạc","Khai thác mỏ","Nhiều đảo ven bờ"],correctAnswer:0,explanation:"Đất bồi ven sông và hệ thống thủy lợi tạo điều kiện cho nông nghiệp phát triển."},
-      {id:99,grade:10,level:"recognition",category:"Lịch sử thế giới",question:"Công trình Pyramids gắn với nền văn minh nào?",options:["Ai Cập cổ đại","Trung Hoa cổ đại","Hy Lạp cổ đại","Ấn Độ cổ đại"],correctAnswer:0,explanation:"Kim tự tháp Giza là công trình của các Pharaoh Ai Cập."},
-
-      // Lớp 11
-      {id:101,grade:11,level:"recognition",category:"Lịch sử thế giới",question:"Cách mạng tư sản đầu tiên thành công ở nước nào?",options:["Anh","Pháp","Mỹ","Phổ"],correctAnswer:0,explanation:"Cách mạng tư sản Anh kết thúc trong thế kỷ XVII với sự thiết lập chế độ quân chủ lập hiến."},
-      {id:102,grade:11,level:"recognition",category:"Lịch sử thế giới",question:"Cách mạng tư sản Pháp kết thúc giai đoạn 1789-1794 bằng sự kiện nào?",options:["Chế độ Cộng hòa được thiết lập","Lập đế quốc Napoléon","Đế quốc chấm dứt","Nhà Bourbon trở lại"],correctAnswer:0,explanation:"Giai đoạn 1792-1794 đưa nền cộng hòa và chủ nghĩa Jacobin lên nắm quyền."},
-      {id:103,grade:11,level:"recognition",category:"Lịch sử thế giới",question:"Phong trào công nhân quốc tế năm 1864 thành lập tổ chức nào?",options:["Quốc tế thứ nhất","Quốc tế thứ hai","Quốc tế thứ ba","Hiệp hội nhân dân"],correctAnswer:0,explanation:"Quốc tế Công nhân (Quốc tế I) được thành lập năm 1864 do Karl Marx tham gia."},
-      {id:104,grade:11,level:"recognition",category:"Lịch sử Việt Nam",question:"Đảng Cộng sản Việt Nam ra đời năm nào?",options:["1930","1931","1945","1951"],correctAnswer:0,explanation:"Đảng Cộng sản Việt Nam được thành lập ngày 3-2-1930."},
-      {id:105,grade:11,level:"recognition",category:"Lịch sử Việt Nam",question:"Luận cương chính trị đầu tiên của Đảng tháng 10-1930 do ai vạch ra?",options:["Trần Phú","Nguyễn Ái Quốc","Lê Hồng Phong","Hà Huy Tập"],correctAnswer:0,explanation:"Luận cương do Trần Phú soạn thảo, xác định phương hướng cách mạng."},
-      {id:106,grade:11,level:"understanding",category:"Lịch sử Việt Nam",question:"Cương lĩnh chính trị đầu tiên của Đảng nêu nhiệm vụ chủ yếu nào?",options:["Chống đế quốc và phong kiến","Chống tư bản Mỹ","Cải cách kinh tế","Liên kết hai miền"],correctAnswer:0,explanation:"Cương lĩnh xác định nhiệm vụ chống đế quốc, phong kiến và tay sai."},
-      {id:107,grade:11,level:"recognition",category:"Lịch sử Việt Nam",question:"Cách mạng Việt Nam 1930-1931 có điểm nổi bật ở đâu?",options:["Chủ nghĩa cộng sản là hạt nhân lãnh đạo","Không có giai cấp nông dân","Chưa có lãnh đạo","Chỉ trong thành thị"],correctAnswer:0,explanation:"Phong trào 1930-1931 do Đảng và công nhân nông dân lãnh đạo."},
-      {id:108,grade:11,level:"recognition",category:"Lịch sử thế giới",question:"Cách mạng tháng Mười Nga năm 1917 do ai lãnh đạo?",options:["V. I. Lênin","F. Roosevelt","C. Lenin","W. Wilson"],correctAnswer:0,explanation:"V.I. Lênin và Đảng Bôn-sê-vích lãnh đạo Cách mạng tháng Mười."},
-      {id:109,grade:11,level:"understanding",category:"Lịch sử thế giới",question:"Hệ quả quan trọng của Chiến tranh thế giới thứ nhất là gì?",options:["Chủ nghĩa tư bản được bảo toàn nhưng suy yếu","Chủ nghĩa tư bản bị xóa bỏ hoàn toàn","Tất cả thuộc địa độc lập ngay","Phát xít Đức thắng"],correctAnswer:0,explanation:"Thế chiến I làm trật tự cũ suy sụp và mở ra cuộc cách mạng Nga."},
-      {id:110,grade:11,level:"recognition",category:"Lịch sử thế giới",question:"Liên Hợp Quốc được thành lập năm nào?",options:["1945","1919","1939","1955"],correctAnswer:0,explanation:"Liên Hợp Quốc chính thức hoạt động từ năm 1945."},
-      {id:111,grade:11,level:"recognition",category:"Lịch sử thế giới",question:"Chiến tranh lạnh bắt đầu sau sự kiện nào?",options:["Thế chiến thứ hai kết thúc","Cách mạng Nga","Chiến tranh Pháp - Đức","Đế quốc Ottoman tan rã"],correctAnswer:0,explanation:"Sau 1945, Mỹ và Liên Xô bắt đầu cạnh tranh dẫn đến Chiến tranh lạnh."},
-      {id:112,grade:11,level:"application",category:"Lịch sử thế giới",question:"Liên Xô và Mỹ tham gia Chiến tranh lạnh chủ yếu vì gì?",options:["Mâu thuẫn hệ tư tưởng và ảnh hưởng quốc tế","Muốn chia sẻ lãnh thổ","Cùng chống chủ nghĩa tư bản","Cùng duy trì thuộc địa"],correctAnswer:0,explanation:"Hai siêu cường đối lập về tư tưởng xã hội chủ nghĩa và tư bản chủ nghĩa."},
-      {id:113,grade:11,level:"recognition",category:"Lịch sử Việt Nam",question:"Phong trào dân chủ 1936-1939 nêu khẩu hiệu gì?",options:["Chống phát xít, chống chiến tranh","Đánh đuổi Nhật - Pháp","Độc lập dân tộc, ruộng đất cho dân","Cải cách ruộng đất"],correctAnswer:0,explanation:"Mặt trận Dân chủ Đông Dương đấu tranh chống phát xít, đòi tự do dân chủ và cơm áo."},
-      {id:114,grade:11,level:"recognition",category:"Lịch sử Việt Nam",question:"Hội nghị Ban Chấp hành Trung ương Đảng tháng 11-1939 đặt nhiệm vụ nào?",options:["Giương cao ngọn cờ giải phóng dân tộc","Chống Phát xít Đức","Thành lập nước Việt Nam Dân chủ Cộng hòa","Tiêu diệt quân Nhật"],correctAnswer:0,explanation:"Hội nghị xác định giải quyết vấn đề dân tộc là nhiệm vụ hàng đầu."},
-      {id:115,grade:11,level:"recognition",category:"Lịch sử Việt Nam",question:"Việt Nam độc lập và tự do còn là quyền thiêng liêng được ghi trong văn kiện nào?",options:["Tuyên ngôn Độc lập","Hiệp ước Pháp - Việt","Luận cương chính trị","Nghị quyết 15"],correctAnswer:0,explanation:"Tuyên ngôn khẳng định quyền tự do độc lập của dân tộc Việt Nam."},
-      {id:116,grade:11,level:"understanding",category:"Lịch sử Việt Nam",question:"Kháng chiến toàn quốc chống thực dân Pháp bùng nổ do nguyên nhân trực tiếp nào?",options:["Pháp gửi tối hậu thư đòi trao quyền lực","Nhật đầu hàng","Đảng giải thể","Mỹ chiếm Hà Nội"],correctAnswer:0,explanation:"Tối hậu thư của Pháp đòi kiểm soát lực lượng tự vệ buộc nhân dân vào cuộc kháng chiến."},
-      {id:117,grade:11,level:"recognition",category:"Lịch sử Việt Nam",question:"Chiến dịch Biên giới 1950 do ai là người trực tiếp chỉ huy?",options:["Đại tướng Võ Nguyên Giáp","Trường Chinh","Phạm Văn Đồng","Hồ Chí Minh"],correctAnswer:0,explanation:"Đại tướng Võ Nguyên Giáp là tổng tư lệnh chỉ huy chiến dịch Biên giới."},
-      {id:118,grade:11,level:"recognition",category:"Lịch sử thế giới",question:"Khối ASEAN được thành lập năm nào?",options:["1967","1954","1975","1945"],correctAnswer:0,explanation:"ASEAN được thành lập tại Bangkok năm 1967."},
-      {id:119,grade:11,level:"application",category:"Lịch sử thế giới",question:"Phong trào giải phóng dân tộc sau 1945 phát triển mạnh vì đâu?",options:["Chủ nghĩa thực dân suy yếu và nhân dân thức tỉnh","Các thuộc địa giàu kinh tế","Phát xít thắng chiến tranh","Liên Hợp Quốc ủng hộ thực dân"],correctAnswer:0,explanation:"Hậu quả chiến tranh và sức mạnh dân tộc thúc đẩy phong trào giải phóng dân tộc."},
-      {id:120,grade:11,level:"recognition",category:"Lịch sử Việt Nam",question:"Hiệp định Sơ bộ Việt - Pháp được ký năm nào?",options:["1946","1945","1954","1951"],correctAnswer:0,explanation:"Hiệp định Sơ bộ được ký ngày 6-3-1946."},
-
-      // Lớp 12
-      {id:121,grade:12,level:"recognition",category:"Lịch sử Việt Nam",question:"Cách mạng tháng Tám 1945 nổ ra vào tháng mấy?",options:["Tháng 8","Tháng 7","Tháng 9","Tháng 10"],correctAnswer:0,explanation:"Cách mạng Tháng Tám diễn ra trong những ngày 14-30 tháng 8 năm 1945."},
-      {id:122,grade:12,level:"recognition",category:"Lịch sử Việt Nam",question:"Việt Nam tuyên bố độc lập vào ngày nào?",options:["2-9-1945","19-8-1945","7-5-1954","30-4-1975"],correctAnswer:0,explanation:"Ngày 2-9-1945, Bác Hồ đọc Tuyên ngôn Độc lập."},
-      {id:123,grade:12,level:"recognition",category:"Lịch sử Việt Nam",question:"Chiến thắng Điện Biên Phủ năm 1954 kết thúc chiến tranh ở miền nào?",options:["Miền Bắc","Miền Nam","Cả ba miền","Trung Trung Bộ"],correctAnswer:0,explanation:"Chiến thắng Điện Biên Phủ kết thúc cuộc kháng chiến chống thực dân Pháp."},
-      {id:124,grade:12,level:"recognition",category:"Lịch sử Việt Nam",question:"Miền Bắc hoàn thành thống nhất về mặt nhà nước năm nào?",options:["1976","1975","1975","1986"],correctAnswer:0,explanation:"Sau đại thắng 1975, Quốc hội thống nhất cả nước và xác định tên nước năm 1976."},
-      {id:125,grade:12,level:"recognition",category:"Lịch sử Việt Nam",question:"Đại thắng mùa Xuân 1975 kết thúc bằng sự kiện nào?",options:["Giải phóng Sài Gòn ngày 30-4-1975","Hội nghị Genève","Hiệp định Paris","Chiến thắng Điện Biên Phủ"],correctAnswer:0,explanation:"Ngày 30-4-1975, Dinh Độc Lập được giải phóng, chiến tranh kết thúc."},
-      {id:126,grade:12,level:"understanding",category:"Lịch sử Việt Nam",question:"Nội dung cơ bản của Hiệp định Paris 1973 là gì?",options:["Mỹ rút quân và thừa nhận các quyền dân tộc","Mỹ trao miền Nam cho Việt Nam ngay lập tức","Xóa bỏ tạm thời chia cắt","Nhận ba miền thống nhất"],correctAnswer:0,explanation:"Hiệp định Paris buộc Mỹ rút quân, chấm dứt can thiệp quân sự và thừa nhận quyền dân tộc của Việt Nam."},
-      {id:127,grade:12,level:"recognition",category:"Lịch sử Việt Nam",question:"Cuộc Tổng tiến công và nổi dậy Tết Mậu Thân diễn ra năm nào?",options:["1968","1968","1969","1975"],correctAnswer:0,explanation:"Tết Mậu Thân năm 1968, quân dân miền Nam tiến công đô thị."},
-      {id:128,grade:12,level:"recognition",category:"Lịch sử Việt Nam",question:"Hội nghị Trung ương 6 khóa VI đề ra chủ trương đổi mới năm nào?",options:["1986","1986","1976","1991"],correctAnswer:0,explanation:"Hội nghị Trung ương 6 khóa VI tháng 12-1986 là khởi đầu công cuộc Đổi mới."},
-      {id:129,grade:12,level:"understanding",category:"Lịch sử Việt Nam",question:"Ba chương trình kinh tế lớn trong Đổi mới gồm những nội dung nào?",options:["Lương thực - thực phẩm, hàng tiêu dùng, hàng xuất khẩu","Tài chính, quân sự, ngoại giao","Giáo dục, y tế, quốc phòng","Du lịch, khai khoáng, công nghệ"],correctAnswer:0,explanation:"Ba chương trình kinh tế lớn là lương thực - thực phẩm, hàng tiêu dùng và hàng xuất khẩu."},
-      {id:130,grade:12,level:"recognition",category:"Lịch sử thế giới",question:"Liên Xô tan rã năm nào?",options:["1991","1989","1999","1985"],correctAnswer:0,explanation:"Liên bang Xô viết chính thức tan rã năm 1991."},
-      {id:131,grade:12,level:"recognition",category:"Lịch sử thế giới",question:"Chiến tranh lạnh kết thúc thường được gắn với sự kiện nào?",options:["Liên Xô tan rã","Chiến tranh Triều Tiên","Thành lập ASEAN","Hiệp định Helsinki"],correctAnswer:0,explanation:"Sự tan rã của Liên Xô năm 1991 đánh dấu kết thúc trật tự hai cực."},
-      {id:132,grade:12,level:"recognition",category:"Lịch sử thế giới",question:"Trật tự hai cực I-an-ta tan rã do nguyên nhân nào?",options:["Liên Xô tan rã và bùng nổ chủ nghĩa tư bản","Thế chiến I kết thúc","Tây Âu thống nhất","ASEAN mở rộng"],correctAnswer:0,explanation:"Từ sau 1989-1991, các sự kiện Đông Âu và Liên Xô tan rã làm trật tự I-an-ta sụp đổ."},
-      {id:133,grade:12,level:"understanding",category:"Lịch sử Việt Nam",question:"Vì sao ta tạm thời chấm dứt chiến tranh ở miền Nam năm 1954?",options:["Do Hiệp định Genève và lực lượng cách mạng có thời gian xây dựng","Do đầu hàng Mỹ","Do mất miền Bắc","Do quân ta không còn lực lượng"],correctAnswer:0,explanation:"Miền Bắc được giải phóng để xây dựng chủ nghĩa xã hội; miền Nam tiếp tục cuộc đấu tranh thống nhất."},
-      {id:134,grade:12,level:"recognition",category:"Lịch sử Việt Nam",question:"Tổng tuyển cử đầu tiên của nước Việt Nam diễn ra năm nào?",options:["1946","1945","1954","1960"],correctAnswer:0,explanation:"Ngày 6-1-1946, nhân dân cả nước bầu Quốc hội đầu tiên."},
-      {id:135,grade:12,level:"recognition",category:"Lịch sử Việt Nam",question:"Kế hoạch Rơ-ve được thực hiện trong giai đoạn nào?",options:["1949-1950","1954-1955","1965-1968","1975-1976"],correctAnswer:0,explanation:"Kế hoạch Rơ-ve là kế hoạch chiến lược của Pháp nhằm giành thế chủ động giai đoạn 1949-1950."},
-      {id:136,grade:12,level:"application",category:"Lịch sử Việt Nam",question:"Đại hội Đảng toàn quốc lần thứ VI có ý nghĩa gì?",options:["Mở đường cho đổi mới toàn diện","Khẳng định chiến tranh lạnh","Giải thể Nhà nước","Rút khỏi khối Xô viết"],correctAnswer:0,explanation:"Đại hội VI xác định đổi mới tư duy, cơ chế và chính sách phát triển."},
-      {id:137,grade:12,level:"recognition",category:"Lịch sử thế giới",question:"Tổ chức NATO được thành lập năm nào?",options:["1949","1945","1955","1967"],correctAnswer:0,explanation:"NATO được thành lập năm 1949 do Mỹ và các nước Tây Âu."},
-      {id:138,grade:12,level:"recognition",category:"Lịch sử thế giới",question:"Tổ chức Hiệp ước Vacsava được thành lập năm nào?",options:["1955","1949","1961","1975"],correctAnswer:0,explanation:"Hiệp ước Warszawa được thành lập năm 1955 để đối trọng NATO."},
-      {id:139,grade:12,level:"understanding",category:"Lịch sử Việt Nam",question:"Việt Nam gia nhập ASEAN năm nào?",options:["1995","1986","2007","1991"],correctAnswer:0,explanation:"Việt Nam chính thức gia nhập ASEAN ngày 28-7-1995."},
-      {id:140,grade:12,level:"application",category:"Lịch sử Việt Nam",question:"Một bài học của lịch sử đối với công cuộc xây dựng đất nước là gì?",options:["Đoàn kết và bám sát thực tiễn","Chỉ dựa vào viện trợ","Tách khỏi thế giới","Bỏ qua giáo dục"],correctAnswer:0,explanation:"Đại đoàn kết dân tộc và đổi mới sáng tạo theo thực tiễn là bài học quan trọng."}
-    ];
-
+    const gradeIcons = ["🏺","⚔️","🏰","🌍","📜","🎓","🕊️"];
+    const app = document.getElementById("app");
+    const modalRoot = document.getElementById("modalRoot");
     const state = {
-      selectedGrade: "6",
-      questionCount: 10,
-      activeQuestions: [],
-      currentIndex: 0,
-      score: 0,
-      correctCount: 0,
-      wrongAnswers: [],
-      answered: false,
-      highScore: 0
+      route:"",
+      activeQuestions:[],
+      currentIndex:0,
+      score:0,
+      correctCount:0,
+      wrongAnswers:[],
+      answered:false,
+      scope:null,
+      modalTrigger:null
     };
 
-    const elements = {
-      themeToggle: document.getElementById("themeToggle"),
-      themeIcon: document.getElementById("themeIcon"),
-      themeText: document.getElementById("themeText"),
-      homeScreen: document.getElementById("homeScreen"),
-      gameScreen: document.getElementById("gameScreen"),
-      resultScreen: document.getElementById("resultScreen"),
-      gradeSelect: document.getElementById("gradeSelect"),
-      countSelect: document.getElementById("countSelect"),
-      startButton: document.getElementById("startButton"),
-      highScoreText: document.getElementById("highScoreText"),
-      questionNumber: document.getElementById("questionNumber"),
-      gradePill: document.getElementById("gradePill"),
-      scorePill: document.getElementById("scorePill"),
-      progressBar: document.getElementById("progressBar"),
-      category: document.getElementById("category"),
-      questionText: document.getElementById("questionText"),
-      answers: document.getElementById("answers"),
-      feedback: document.getElementById("feedback"),
-      feedbackTitle: document.getElementById("feedbackTitle"),
-      feedbackText: document.getElementById("feedbackText"),
-      nextButton: document.getElementById("nextButton"),
-      trophy: document.getElementById("trophy"),
-      resultTitle: document.getElementById("resultTitle"),
-      resultComment: document.getElementById("resultComment"),
-      totalScore: document.getElementById("totalScore"),
-      correctCount: document.getElementById("correctCount"),
-      wrongCount: document.getElementById("wrongCount"),
-      accuracyValue: document.getElementById("accuracyValue"),
-      wrongItems: document.getElementById("wrongItems"),
-      restartButton: document.getElementById("restartButton"),
-      homeButton: document.getElementById("homeButton")
-    };
-
-    function initTheme() {
-      let savedTheme = "dark";
-      try {
-        savedTheme = localStorage.getItem("hanhTrinhLichSuTheme") || "dark";
-      } catch (error) {
-        savedTheme = "dark";
-      }
-      applyTheme(savedTheme);
+    function getGrades() {
+      return Object.values(curriculum);
     }
 
-    function applyTheme(theme) {
-      const isLight = theme === "light";
-      document.documentElement.setAttribute("data-theme", isLight ? "light" : "dark");
-      elements.themeIcon.textContent = isLight ? "☀️" : "🌙";
-      elements.themeText.textContent = isLight ? "Light" : "Dark";
-      elements.themeToggle.setAttribute(
-        "aria-label",
-        isLight ? "Chuyển sang dark mode" : "Chuyển sang light mode"
+    function getLessonsByGrade(grade) {
+      const item = curriculum[Number(grade)];
+      return item ? item.lessons.slice() : [];
+    }
+
+    function getVerifiedQuestions() {
+      return questions.filter(q =>
+        q.textbook === "KNTT" &&
+        q.verified === true &&
+        Number.isInteger(q.lesson)
       );
     }
 
-    function toggleTheme() {
-      const currentTheme = document.documentElement.getAttribute("data-theme") === "light"
-        ? "light"
-        : "dark";
-      const nextTheme = currentTheme === "light" ? "dark" : "light";
-      applyTheme(nextTheme);
-      try {
-        localStorage.setItem("hanhTrinhLichSuTheme", nextTheme);
-      } catch (error) {
-        // Giao diện vẫn chuyển đổi trong phiên nếu localStorage không khả dụng.
-      }
+    function getQuestionsByLesson(grade, lessonNumber) {
+      return getVerifiedQuestions().filter(q =>
+        q.grade === Number(grade) && q.lesson === Number(lessonNumber)
+      );
     }
 
-    function initGame() {
-      loadHighScore();
-      initTheme();
-      elements.themeToggle.addEventListener("click", toggleTheme);
-      elements.startButton.addEventListener("click", startGame);
-      elements.nextButton.addEventListener("click", nextQuestion);
-      elements.restartButton.addEventListener("click", restartGame);
-      elements.homeButton.addEventListener("click", goHome);
-      showScreen("home");
+    function getQuestionsByRange(grade, startLesson, endLesson) {
+      return getVerifiedQuestions().filter(q =>
+        q.grade === Number(grade) &&
+        q.lesson >= Number(startLesson) &&
+        q.lesson <= Number(endLesson)
+      );
     }
 
-    function loadHighScore() {
-      try {
-        state.highScore = Number(localStorage.getItem("hanhTrinhLichSuHighScore")) || 0;
-      } catch (error) {
-        state.highScore = 0;
-      }
-      elements.highScoreText.textContent = String(state.highScore);
-    }
-
-    function saveHighScore() {
-      if (state.score <= state.highScore) return;
-      state.highScore = state.score;
-      try {
-        localStorage.setItem("hanhTrinhLichSuHighScore", String(state.highScore));
-      } catch (error) {
-        // Điểm vẫn được giữ trong phiên hiện tại nếu localStorage không khả dụng.
-      }
-      elements.highScoreText.textContent = String(state.highScore);
+    function uniqueQuestions(items) {
+      return Array.from(new Map(items.map(item => [item.id,item])).values());
     }
 
     function shuffleItems(items) {
       const copy = items.slice();
-      for (let i = copy.length - 1; i > 0; i -= 1) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [copy[i], copy[j]] = [copy[j], copy[i]];
+      for (let i=copy.length-1;i>0;i--) {
+        const j=Math.floor(Math.random()*(i+1));
+        [copy[i],copy[j]]=[copy[j],copy[i]];
       }
       return copy;
     }
 
-    function loadQuestions() {
-      const filtered = state.selectedGrade === "all"
-        ? questions.slice()
-        : questions.filter(item => item.grade === Number(state.selectedGrade));
-      return shuffleItems(filtered).slice(0, Math.min(state.questionCount, filtered.length));
+    function escapeHtml(value) {
+      return String(value)
+        .replace(/&/g,"&amp;")
+        .replace(/</g,"&lt;")
+        .replace(/>/g,"&gt;")
+        .replace(/"/g,"&quot;");
     }
 
-    function startGame() {
-      state.selectedGrade = elements.gradeSelect.value;
-      state.questionCount = Number(elements.countSelect.value);
-      state.activeQuestions = loadQuestions();
-      state.currentIndex = 0;
-      state.score = 0;
-      state.correctCount = 0;
-      state.wrongAnswers = [];
-      state.answered = false;
-      showScreen("game");
-      renderQuestion();
+    function navigateTo(hash) {
+      if (location.hash === hash) renderRoute();
+      else location.hash = hash;
     }
 
-    function restartGame() {
-      state.activeQuestions = loadQuestions();
-      state.currentIndex = 0;
-      state.score = 0;
-      state.correctCount = 0;
-      state.wrongAnswers = [];
-      state.answered = false;
-      showScreen("game");
-      renderQuestion();
+    function parseRoute() {
+      const hash = location.hash || "#/home";
+      const parts = hash.replace(/^#/,"").split("/").filter(Boolean);
+      if (parts[0] === "grade" && parts[1]) return {name:"grade",grade:Number(parts[1])};
+      if (parts[0] === "quiz") return {name:"quiz"};
+      if (parts[0] === "result") return {name:"result"};
+      return {name:"home"};
     }
 
-    function goHome() {
-      showScreen("home");
-      loadHighScore();
+    function renderRoute() {
+      closeModal(false);
+      const route=parseRoute();
+      state.route=route.name;
+      if (route.name==="grade") {
+        if (!curriculum[route.grade]) navigateTo("#/home");
+        else renderGradePage(route.grade);
+      } else if (route.name==="quiz") {
+        if (!state.activeQuestions.length) navigateTo("#/home");
+        else renderQuizPage();
+      } else if (route.name==="result") {
+        if (!state.activeQuestions.length) navigateTo("#/home");
+        else renderResultPage();
+      } else renderHome();
+      window.scrollTo({top:0,behavior:"smooth"});
     }
 
-    function showScreen(name) {
-      elements.homeScreen.classList.toggle("active", name === "home");
-      elements.gameScreen.classList.toggle("active", name === "game");
-      elements.resultScreen.classList.toggle("active", name === "result");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+    function renderHome() {
+      const cards=getGrades().map((grade,index) => {
+        const lessonCount=grade.lessons.length;
+        const questionCount=uniqueQuestions(getVerifiedQuestions().filter(q => q.grade===grade.grade)).length;
+        return `
+          <button class="grade-card" type="button" data-grade="${grade.grade}" aria-label="Mở Lịch sử lớp ${grade.grade}">
+            <span class="grade-icon" aria-hidden="true">${gradeIcons[index]}</span>
+            <h2>LỚP ${grade.grade}</h2>
+            <p class="textbook">${escapeHtml(grade.textbook)}</p>
+            <div class="grade-stats"><span><strong>${lessonCount}</strong> bài</span><span><strong>${questionCount}</strong> câu</span></div>
+            <span class="btn btn-primary" style="display:flex;align-items:center;justify-content:center">KHÁM PHÁ</span>
+          </button>`;
+      }).join("");
+      app.innerHTML=`
+        <section class="hero">
+          <div class="history-mark" aria-hidden="true">🏛️</div>
+          <p class="eyebrow">Trò chơi trắc nghiệm</p>
+          <h1>HÀNH TRÌNH LỊCH SỬ</h1>
+          <p class="tagline">Khám phá quá khứ – Chinh phục tri thức</p>
+          <p class="description">Lựa chọn lớp học để bắt đầu hành trình khám phá những sự kiện lịch sử thú vị.</p>
+        </section>
+        <section class="grade-grid" aria-label="Chọn lớp">${cards}</section>`;
+      app.querySelectorAll("[data-grade]").forEach(card =>
+        card.addEventListener("click",()=>navigateTo("#/grade/"+card.dataset.grade))
+      );
     }
 
-    function renderQuestion() {
-      const question = state.activeQuestions[state.currentIndex];
-      state.answered = false;
-      elements.questionNumber.textContent = "Câu " + (state.currentIndex + 1) + "/" + state.activeQuestions.length;
-      elements.gradePill.textContent = state.selectedGrade === "all" ? "Tổng hợp" : "Lớp " + state.selectedGrade;
-      elements.scorePill.textContent = "Điểm: " + state.score;
-      elements.category.textContent = question.category;
-      elements.questionText.textContent = question.question;
-      elements.feedback.className = "feedback";
-      elements.nextButton.className = "btn btn-primary next-btn";
-      elements.nextButton.textContent = state.currentIndex === state.activeQuestions.length - 1 ? "XEM KẾT QUẢ" : "CÂU TIẾP THEO";
+    function renderGradePage(gradeNumber) {
+      const grade=curriculum[gradeNumber];
+      const lessons=grade.lessons;
+      let content;
+      if (!lessons.length) {
+        content=`
+          <div class="empty-state">
+            <strong>Dữ liệu bài học chưa được xác minh</strong>
+            <p>Danh mục bài thuộc phân môn Lịch sử của <b>${escapeHtml(grade.textbook)}</b> chưa được đối chiếu hoàn tất. Trang này không tạo mục lục giả và chưa kích hoạt câu hỏi.</p>
+          </div>`;
+      } else {
+        content='<div class="lesson-grid">'+lessons.map(lesson=>{
+          const count=getQuestionsByLesson(gradeNumber,lesson.lessonNumber).length;
+          const canPlay=count>0;
+          return `
+            <article class="lesson-card">
+              <span class="lesson-number">Bài ${lesson.lessonNumber}</span>
+              <h3>${escapeHtml(lesson.title)}</h3>
+              <div class="lesson-status">${count} câu hỏi đã xác minh</div>
+              <button class="btn ${canPlay?"btn-primary":"btn-secondary"} lesson-button" type="button" data-lesson="${lesson.lessonNumber}" ${canPlay?"": "disabled"}>
+                ${canPlay?"LUYỆN TẬP":"CHƯA CÓ CÂU HỎI"}
+              </button>
+            </article>`;
+        }).join("")+"</div>";
+      }
+      app.innerHTML=`
+        <section>
+          <div class="page-head">
+            <div>
+              <div class="breadcrumb"><button type="button" data-home>Trang chủ</button> &gt; Lớp ${gradeNumber}</div>
+              <h1>LỊCH SỬ LỚP ${gradeNumber}</h1>
+              <p>${escapeHtml(grade.series)} • ${escapeHtml(grade.textbook)}</p>
+            </div>
+            <div class="lesson-toolbar">
+              <button class="btn btn-secondary" type="button" data-home>TRANG CHỦ</button>
+              ${lessons.length?'<button id="rangeButton" class="btn btn-primary" type="button">ÔN TẬP NHIỀU BÀI</button>':""}
+            </div>
+          </div>
+          ${content}
+        </section>`;
+      app.querySelectorAll("[data-home]").forEach(button=>button.addEventListener("click",()=>navigateTo("#/home")));
+      const rangeButton=document.getElementById("rangeButton");
+      if (rangeButton) rangeButton.addEventListener("click",()=>openRangeModal(gradeNumber));
+      app.querySelectorAll(".lesson-button").forEach(button=>button.addEventListener("click",event=>{
+        openQuizModal(gradeNumber,Number(button.dataset.lesson),event.currentTarget);
+      }));
+    }
 
-      updateProgress();
-      elements.answers.replaceChildren();
-      const mappedOptions = question.options.map((text, index) => ({ text, originalIndex: index }));
-      const shuffledOptions = shuffleItems(mappedOptions);
-
-      shuffledOptions.forEach((option, displayIndex) => {
-        const button = document.createElement("button");
-        button.type = "button";
-        button.className = "answer";
-        button.dataset.originalIndex = String(option.originalIndex);
-
-        const letter = document.createElement("span");
-        letter.className = "answer-letter";
-        letter.textContent = String.fromCharCode(65 + displayIndex);
-
-        const text = document.createElement("span");
-        text.textContent = option.text;
-
-        button.append(letter, text);
-        button.addEventListener("click", selectAnswer);
-        elements.answers.appendChild(button);
+    function openQuizModal(gradeNumber,lessonNumber,trigger) {
+      const grade=curriculum[gradeNumber];
+      const lesson=grade.lessons.find(item=>item.lessonNumber===lessonNumber);
+      if (!lesson) return;
+      const pool=getQuestionsByLesson(gradeNumber,lessonNumber);
+      if (!pool.length) return;
+      state.modalTrigger=trigger||document.activeElement;
+      let selected=pool.length>=10?10:pool.length;
+      if (!pool.length) selected=0;
+      modalRoot.innerHTML=`
+        <div class="overlay" role="presentation">
+          <section class="modal" role="dialog" aria-modal="true" aria-labelledby="lessonModalTitle">
+            <div class="modal-head">
+              <div><h2 id="lessonModalTitle">THIẾT LẬP BÀI LUYỆN TẬP</h2><p class="modal-meta">Lớp ${gradeNumber}<br>Bài ${lesson.lessonNumber}: ${escapeHtml(lesson.title)}<br>Tổng số câu: ${pool.length}</p></div>
+              <button class="icon-button" type="button" data-close aria-label="Đóng">×</button>
+            </div>
+            <div class="choice-grid" role="radiogroup" aria-label="Số câu hỏi">
+              ${[5,10,"all"].map(choice=>{
+                const count=choice==="all"?pool.length:Number(choice);
+                const disabled=count>pool.length;
+                const active=count===selected;
+                return `<button class="choice ${active?"active":""}" type="button" data-count="${choice}" ${disabled?"disabled":""}>${choice==="all"?"TẤT CẢ":count+" CÂU"}</button>`;
+              }).join("")}
+            </div>
+            <div class="modal-actions">
+              <button class="btn btn-secondary" type="button" data-close>HỦY</button>
+              <button id="modalStart" class="btn btn-primary" type="button" data-start>BẮT ĐẦU CHƠI</button>
+            </div>
+          </section>
+        </div>`;
+      const overlay=modalRoot.querySelector(".overlay");
+      document.body.style.overflow="hidden";
+      modalRoot.queryAll=()=>[];
+      modalRoot.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>closeQuizModal()));
+      overlay.addEventListener("mousedown",event=>{if(event.target===overlay) closeQuizModal();});
+      modalRoot.querySelectorAll("[data-count]").forEach(button=>button.addEventListener("click",()=>{
+        modalRoot.querySelectorAll("[data-count]").forEach(item=>item.classList.remove("active"));
+        button.classList.add("active");selected=button.dataset.count==="all"?pool.length:Number(button.dataset.count);
+      }));
+      modalRoot.querySelector("[data-start]").addEventListener("click",()=>{
+        closeModal(false);
+        startQuiz(gradeNumber,[lessonNumber],selected,"Bài "+lesson.lessonNumber+": "+lesson.title);
       });
+      modalRoot.querySelector("[data-close]").focus();
+    }
+
+    function openRangeModal(gradeNumber) {
+      const lessons=getLessonsByGrade(gradeNumber);
+      if (!lessons.length) return;
+      state.modalTrigger=document.activeElement;
+      const poolCounts=[5,10,15,20];
+      modalRoot.innerHTML=`
+        <div class="overlay" role="presentation">
+          <section class="modal" role="dialog" aria-modal="true" aria-labelledby="rangeModalTitle">
+            <div class="modal-head">
+              <div><h2 id="rangeModalTitle">ÔN TẬP NHIỀU BÀI</h2><p class="modal-meta">Lớp ${gradeNumber}</p></div>
+              <button class="icon-button" type="button" data-close aria-label="Đóng">×</button>
+            </div>
+            <div class="range-fields">
+              <div><label for="rangeStart">Từ bài</label><select id="rangeStart">${lessons.map(l=>`<option value="${l.lessonNumber}">Bài ${l.lessonNumber}</option>`).join("")}</select></div>
+              <div><label for="rangeEnd">Đến bài</label><select id="rangeEnd">${lessons.map(l=>`<option value="${l.lessonNumber}">Bài ${l.lessonNumber}</option>`).join("")}</select></div>
+            </div>
+            <div class="choice-grid range" id="rangeCounts">
+              ${poolCounts.map(count=>`<button class="choice" type="button" data-count="${count}">${count} CÂU</button>`).join("")}
+              <button class="choice" type="button" data-count="all">TẤT CẢ CÂU HỎI</button>
+            </div>
+            <p id="rangeAvailability" class="modal-meta"></p>
+            <div class="modal-actions">
+              <button class="btn btn-secondary" type="button" data-close>HỦY</button>
+              <button id="rangeStartButton" class="btn btn-primary" type="button" disabled>BẮT ĐẦU CHƠI</button>
+            </div>
+          </section>
+        </div>`;
+      document.body.style.overflow="hidden";
+      const start=document.getElementById("rangeStart");
+      const end=document.getElementById("rangeEnd");
+      let selected="all";
+      const availability=document.getElementById("rangeAvailability");
+      const startButton=document.getElementById("rangeStartButton");
+      function updateRange(){
+        const startValue=Math.min(Number(start.value),Number(end.value));
+        const endValue=Math.max(Number(start.value),Number(end.value));
+        end.value=String(endValue);
+        const pool=uniqueQuestions(getQuestionsByRange(gradeNumber,startValue,endValue));
+        availability.textContent="Số câu hỏi hiện có: "+pool.length;
+        let count=selected==="all"?pool.length:Number(selected);
+        modalRoot.querySelectorAll("[data-count]").forEach(button=>{
+          const option=button.dataset.count==="all"?pool.length:Number(button.dataset.count);
+          button.disabled=option>pool.length;
+          button.classList.toggle("active",button.dataset.count===selected);
+        });
+        startButton.disabled=!pool.length || count<=0;
+      }
+      start.addEventListener("change",()=>{
+        if(Number(end.value)<Number(start.value)) end.value=start.value;
+        updateRange();
+      });
+      end.addEventListener("change",()=>{
+        if(Number(end.value)<Number(start.value)) start.value=end.value;
+        updateRange();
+      });
+      modalRoot.querySelectorAll("[data-count]").forEach(button=>button.addEventListener("click",()=>{
+        if(button.disabled)return;
+        selected=button.dataset.count;updateRange();
+      }));
+      modalRoot.querySelectorAll("[data-close]").forEach(button=>button.addEventListener("click",()=>closeRangeModal()));
+      modalRoot.querySelector(".overlay").addEventListener("mousedown",event=>{
+        if(event.target===event.currentTarget)closeRangeModal();
+      });
+      startButton.addEventListener("click",()=>{
+        const startValue=Number(start.value),endValue=Number(end.value);
+        const pool=uniqueQuestions(getQuestionsByRange(gradeNumber,startValue,endValue));
+        const count=selected==="all"?pool.length:Number(selected);
+        if(!pool.length)return;
+        closeModal(false);
+        startQuiz(gradeNumber,Array.from({length:endValue-startValue+1},(_,i)=>startValue+i),count,"Bài "+startValue+"-"+endValue);
+      });
+      selected="all";updateRange();
+      modalRoot.querySelector("[data-close]").focus();
+    }
+
+    function closeQuizModal(){closeModal(true);}
+    function closeRangeModal(){closeModal(true);}
+
+    function closeModal(restoreFocus) {
+      if (!modalRoot.innerHTML) return;
+      modalRoot.innerHTML="";
+      document.body.style.overflow="";
+      if (restoreFocus && state.modalTrigger) state.modalTrigger.focus();
+      state.modalTrigger=null;
+    }
+
+    function startQuiz(grade,lessonNumbers,count,label) {
+      const pool=uniqueQuestions(lessonNumbers.length===1
+        ? getQuestionsByLesson(grade,lessonNumbers[0])
+        : getQuestionsByRange(grade,Math.min(...lessonNumbers),Math.max(...lessonNumbers)));
+      if (!pool.length) return;
+      state.activeQuestions=shuffleItems(pool).slice(0,Math.min(Number(count),pool.length));
+      state.currentIndex=0;
+      state.score=0;
+      state.correctCount=0;
+      state.wrongAnswers=[];
+      state.answered=false;
+      state.scope={grade:grade,lessons:lessonNumbers,label:label};
+      navigateTo("#/quiz");
+    }
+
+    function renderQuizPage() {
+      const question=state.activeQuestions[state.currentIndex];
+      const grade=state.scope.grade;
+      app.innerHTML=`
+        <section class="quiz-card">
+          <div class="quiz-head">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <span class="pill">Câu ${state.currentIndex+1}/${state.activeQuestions.length}</span>
+              <span class="pill">Lớp ${grade} • ${escapeHtml(state.scope.label)}</span>
+            </div>
+            <span class="pill">Điểm: ${state.score}</span>
+          </div>
+          <div class="progress-track"><div id="progressBar" class="progress-bar"></div></div>
+          <div class="category">${escapeHtml(question.category||"Lịch sử")}</div>
+          <h2 class="question-text">${escapeHtml(question.question)}</h2>
+          <div class="answers" id="answers"></div>
+          <div id="feedback" class="feedback" role="status" aria-live="polite"><div id="feedbackTitle" class="feedback-title"></div><p id="feedbackText"></p></div>
+          <div class="next-row"><button id="quizBack" class="btn btn-secondary" type="button">QUAY LẠI BÀI</button><button id="nextButton" class="btn btn-primary" type="button" hidden>${state.currentIndex===state.activeQuestions.length-1?"XEM KẾT QUẢ":"CÂU TIẾP THEO"}</button></div>
+        </section>`;
+      document.getElementById("quizBack").addEventListener("click",()=>navigateTo("#/grade/"+grade));
+      document.getElementById("nextButton").addEventListener("click",nextQuestion);
+      const shuffled=shuffleItems(question.options.map((text,index)=>({text,index})));
+      const answers=document.getElementById("answers");
+      shuffled.forEach((option,displayIndex)=>{
+        const button=document.createElement("button");
+        button.type="button";button.className="answer";button.dataset.originalIndex=String(option.index);
+        const letter=document.createElement("span");letter.className="answer-letter";letter.textContent=String.fromCharCode(65+displayIndex);
+        const text=document.createElement("span");text.textContent=option.text;
+        button.append(letter,text);button.addEventListener("click",selectAnswer);answers.appendChild(button);
+      });
+      updateProgress();
     }
 
     function selectAnswer(event) {
-      if (state.answered) return;
-      state.answered = true;
-
-      const selectedButton = event.currentTarget;
-      const selectedIndex = Number(selectedButton.dataset.originalIndex);
-      const question = state.activeQuestions[state.currentIndex];
-      const isCorrect = selectedIndex === question.correctAnswer;
-      const answerButtons = Array.from(elements.answers.querySelectorAll(".answer"));
-
-      answerButtons.forEach(button => {
-        button.disabled = true;
-        if (Number(button.dataset.originalIndex) === question.correctAnswer) {
-          button.classList.add("correct-reveal");
-        }
+      if(state.answered)return;
+      state.answered=true;
+      const selected=event.currentTarget;
+      const original=Number(selected.dataset.originalIndex);
+      const question=state.activeQuestions[state.currentIndex];
+      const correct=original===question.correctAnswer;
+      app.querySelectorAll(".answer").forEach(button=>{
+        button.disabled=true;
+        if(Number(button.dataset.originalIndex)===question.correctAnswer) button.classList.add("correct-reveal");
       });
-
-      if (isCorrect) {
-        selectedButton.classList.add("selected", "correct", "correct-pulse");
-        state.score += 10;
-        state.correctCount += 1;
-        elements.feedback.className = "feedback show correct-feedback";
-        elements.feedbackTitle.textContent = "Chính xác! +10 điểm";
-      } else {
-        selectedButton.classList.add("selected", "wrong", "shake");
-        state.wrongAnswers.push({
-          question: question.question,
-          selected: question.options[selectedIndex],
-          correct: question.options[question.correctAnswer],
-          explanation: question.explanation
-        });
-        elements.feedback.className = "feedback show wrong-feedback";
-        elements.feedbackTitle.textContent = "Chưa chính xác";
+      const feedback=document.getElementById("feedback");
+      const title=document.getElementById("feedbackTitle");
+      const text=document.getElementById("feedbackText");
+      if(correct){
+        selected.classList.add("selected","correct","correct-pulse");
+        state.score+=10;state.correctCount++;
+        feedback.className="feedback show correct-feedback";title.textContent="Chính xác! +10 điểm";
+      }else{
+        selected.classList.add("selected","wrong","shake");
+        state.wrongAnswers.push({question:question.question,selected:question.options[original],correct:question.options[question.correctAnswer],explanation:question.explanation});
+        feedback.className="feedback show wrong-feedback";title.textContent="Chưa chính xác";
       }
-
-      elements.feedbackText.textContent = question.explanation;
-      elements.scorePill.textContent = "Điểm: " + state.score;
-      elements.nextButton.className = "btn btn-primary next-btn show";
+      text.textContent=question.explanation;
+      document.getElementById("nextButton").hidden=false;
       updateProgress();
     }
 
     function updateProgress() {
-      const answeredCount = state.answered ? state.currentIndex + 1 : state.currentIndex;
-      const percent = (answeredCount / state.activeQuestions.length) * 100;
-      elements.progressBar.style.width = percent + "%";
+      const answeredCount=state.answered?state.currentIndex+1:state.currentIndex;
+      const percent=state.activeQuestions.length?(answeredCount/state.activeQuestions.length)*100:0;
+      const bar=document.getElementById("progressBar");
+      if(bar)bar.style.width=percent+"%";
     }
 
     function nextQuestion() {
-      if (!state.answered) return;
-      if (state.currentIndex < state.activeQuestions.length - 1) {
-        state.currentIndex += 1;
-        renderQuestion();
-      } else {
-        showResult();
-      }
+      if(!state.answered)return;
+      if(state.currentIndex<state.activeQuestions.length-1){
+        state.currentIndex++;state.answered=false;renderQuizPage();
+      }else navigateTo("#/result");
     }
 
-    function showResult() {
-      saveHighScore();
-      const total = state.activeQuestions.length;
-      const wrong = total - state.correctCount;
-      const accuracy = total ? (state.correctCount / total) * 100 : 0;
-      const rounded = Math.round(accuracy);
-      const titleInfo = getResultTitle(accuracy);
+    function getResultTitle(accuracy){
+      if(accuracy>=90)return{icon:"🏆",title:"NHÀ SỬ HỌC XUẤT SẮC"};
+      if(accuracy>=70)return{icon:"🥇",title:"CHUYÊN GIA LỊCH SỬ"};
+      if(accuracy>=50)return{icon:"🧭",title:"NGƯỜI KHÁM PHÁ"};
+      return{icon:"🎒",title:"NHÀ THÁM HIỂM TẬP SỰ"};
+    }
 
-      elements.trophy.textContent = titleInfo.icon;
-      elements.resultTitle.textContent = titleInfo.title;
-      elements.resultComment.textContent = titleInfo.comment;
-      elements.totalScore.textContent = String(state.score);
-      elements.correctCount.textContent = String(state.correctCount);
-      elements.wrongCount.textContent = String(wrong);
-      elements.accuracyValue.textContent = rounded + "%";
-      renderWrongAnswers();
-      showScreen("result");
+    function renderResultPage() {
+      const total=state.activeQuestions.length;
+      const wrong=total-state.correctCount;
+      const accuracy=total?state.correctCount/total*100:0;
+      const title=getResultTitle(accuracy);
+      saveResult(accuracy);
+      app.innerHTML=`
+        <section class="result-card">
+          <div class="result-head">
+            <div class="trophy" aria-hidden="true">${title.icon}</div>
+            <h2 class="result-title">${title.title}</h2>
+            <p class="result-comment">Lớp ${state.scope.grade} • ${escapeHtml(state.scope.label)}</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><strong>${state.score}</strong><span>Tổng điểm</span></div>
+            <div class="stat"><strong>${state.correctCount}</strong><span>Câu đúng</span></div>
+            <div class="stat"><strong>${wrong}</strong><span>Câu sai</span></div>
+            <div class="stat"><strong>${Math.round(accuracy)}%</strong><span>Tỷ lệ đúng</span></div>
+          </div>
+          <div class="wrong-list"><h3>Câu trả lời cần xem lại</h3><div class="wrong-items">
+            ${state.wrongAnswers.length?state.wrongAnswers.map((item,index)=>`
+              <div class="wrong-item"><strong>${index+1}. ${escapeHtml(item.question)}</strong><div>Bạn chọn: ${escapeHtml(item.selected)} • Đáp án đúng: ${escapeHtml(item.correct)}</div><div>${escapeHtml(item.explanation)}</div></div>`).join(""):
+              '<div class="no-wrong">Xuất sắc! Bạn không trả lời sai câu nào.</div>'}
+          </div></div>
+          <div class="result-actions">
+            <button id="restartQuiz" class="btn btn-primary" type="button">CHƠI LẠI</button>
+            <button id="lessonList" class="btn btn-secondary" type="button">DANH SÁCH BÀI</button>
+            <button id="resultHome" class="btn btn-secondary" type="button">TRANG CHỦ</button>
+          </div>
+        </section>`;
+      document.getElementById("restartQuiz").addEventListener("click",()=>{
+        startQuiz(state.scope.grade,state.scope.lessons,state.activeQuestions.length,state.scope.label);
+      });
+      document.getElementById("lessonList").addEventListener("click",()=>navigateTo("#/grade/"+state.scope.grade));
+      document.getElementById("resultHome").addEventListener("click",()=>navigateTo("#/home"));
       createConfetti();
     }
 
-    function getResultTitle(accuracy) {
-      if (accuracy >= 90) {
-        return { icon: "🏆", title: "NHÀ SỬ HỌC XUẤT SẮC", comment: "Bạn có kiến thức lịch sử bền vững và tư duy phân tích rất tốt!" };
-      }
-      if (accuracy >= 70) {
-        return { icon: "🥇", title: "CHUYÊN GIA LỊCH SỬ", comment: "Kết quả rất ấn tượng. Chỉ cần ôn kỹ vài sự kiện nữa là hoàn hảo!" };
-      }
-      if (accuracy >= 50) {
-        return { icon: "🧭", title: "NGƯỜI KHÁM PHÁ", comment: "Bạn đã có nền tảng tốt. Tiếp tục hành trình để ghi nhớ thêm nhiều mốc lịch sử!" };
-      }
-      return { icon: "🎒", title: "NHÀ THÁM HIỂM TẬP SỰ", comment: "Mỗi câu sai là một cơ hội học thêm. Hãy xem lại phần giải thích và thử lại!" };
+    function resultKey(){
+      return "hanhTrinhLichSu:result:"+state.scope.grade+":"+state.scope.lessons.sort((a,b)=>a-b).join("-");
     }
 
-    function renderWrongAnswers() {
-      elements.wrongItems.replaceChildren();
-      if (state.wrongAnswers.length === 0) {
-        const noWrong = document.createElement("div");
-        noWrong.className = "no-wrong";
-        noWrong.textContent = "Xuất sắc! Bạn không trả lời sai câu nào.";
-        elements.wrongItems.appendChild(noWrong);
-        return;
-      }
-
-      state.wrongAnswers.forEach((item, index) => {
-        const row = document.createElement("div");
-        row.className = "wrong-item";
-        const title = document.createElement("strong");
-        title.textContent = (index + 1) + ". " + item.question;
-        const detail = document.createElement("div");
-        detail.textContent = "Bạn chọn: " + item.selected + " • Đáp án đúng: " + item.correct;
-        const explanation = document.createElement("div");
-        explanation.textContent = item.explanation;
-        row.append(title, detail, explanation);
-        elements.wrongItems.appendChild(row);
-      });
+    function saveResult(accuracy){
+      try{
+        const key=resultKey();
+        const old=JSON.parse(localStorage.getItem(key)||"null");
+        const record={score:state.score,accuracy:accuracy,total:state.activeQuestions.length,updatedAt:Date.now()};
+        if(!old||record.accuracy>old.accuracy||record.accuracy===old.accuracy&&record.score>old.score){
+          localStorage.setItem(key,JSON.stringify(record));
+        }
+      }catch(error){}
     }
 
-    function createConfetti() {
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-      const colors = ["#2563eb", "#f59e0b", "#22c55e", "#ef4444", "#f8fafc"];
-      const fragment = document.createDocumentFragment();
-      for (let i = 0; i < 38; i += 1) {
-        const piece = document.createElement("div");
-        piece.className = "confetti";
-        piece.style.left = Math.random() * 100 + "vw";
-        piece.style.background = colors[i % colors.length];
-        piece.style.setProperty("--drift", (Math.random() * 160 - 80) + "px");
-        piece.style.setProperty("--duration", (2.2 + Math.random() * 1.8) + "s");
-        piece.style.animationDelay = (Math.random() * .5) + "s";
-        fragment.appendChild(piece);
+    function createConfetti(){
+      if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+      const colors=["#2563eb","#f59e0b","#22c55e","#ef4444","#f8fafc"];
+      const fragment=document.createDocumentFragment();
+      for(let i=0;i<38;i++){
+        const piece=document.createElement("div");piece.className="confetti";
+        piece.style.left=(Math.random()*100)+"vw";piece.style.background=colors[i%colors.length];
+        piece.style.setProperty("--drift",(Math.random()*160-80)+"px");
+        piece.style.setProperty("--duration",(2.2+Math.random()*1.8)+"s");
+        piece.style.animationDelay=(Math.random()*.5)+"s";fragment.appendChild(piece);
       }
       document.body.appendChild(fragment);
-      window.setTimeout(() => {
-        document.querySelectorAll(".confetti").forEach(piece => piece.remove());
-      }, 5000);
+      window.setTimeout(()=>document.querySelectorAll(".confetti").forEach(piece=>piece.remove()),5000);
     }
 
-    initGame();
+    function initTheme(){
+      let theme="dark";
+      try{theme=localStorage.getItem("hanhTrinhLichSuTheme")||"dark";}catch(error){}
+      applyTheme(theme);
+    }
+    function applyTheme(theme){
+      const light=theme==="light";
+      document.documentElement.setAttribute("data-theme",light?"light":"dark");
+      document.getElementById("themeIcon").textContent=light?"☀️":"🌙";
+      document.getElementById("themeText").textContent=light?"Light":"Dark";
+    }
+
+    document.getElementById("themeToggle").addEventListener("click",()=>{
+      const current=document.documentElement.getAttribute("data-theme")==="light"?"light":"dark";
+      const next=current==="light"?"dark":"light";
+      applyTheme(next);
+      try{localStorage.setItem("hanhTrinhLichSuTheme",next);}catch(error){}
+    });
+    document.getElementById("brandButton").addEventListener("click",()=>navigateTo("#/home"));
+    window.addEventListener("hashchange",renderRoute);
+    document.addEventListener("keydown",event=>{
+      if(event.key==="Escape"&&modalRoot.innerHTML)closeModal(true);
+    });
+    initTheme();
+    if(!location.hash)history.replaceState(null,"","#/home");
+    renderRoute();
   </script>
 </body>
 </html>

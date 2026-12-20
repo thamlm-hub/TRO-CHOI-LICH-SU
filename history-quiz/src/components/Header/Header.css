@@ -1,0 +1,5 @@
+.site-header{width:min(1120px,calc(100% - 32px));min-height:68px;margin:0 auto 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:10px;border:0;background:transparent;color:var(--text);font-weight:900;text-align:left}
+.brand img{width:38px;height:38px;border-radius:11px}
+.brand-name span{color:#60a5fa}
+.theme-toggle{min-width:112px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:var(--panel-2);font-weight:800}

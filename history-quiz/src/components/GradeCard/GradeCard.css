@@ -1,0 +1,7 @@
+.grade-card{position:relative;min-height:220px;padding:20px;text-align:left;color:var(--text);border:1px solid var(--line);border-radius:22px;background:rgba(23,32,51,.92);box-shadow:var(--shadow);transition:.22s ease}
+:root[data-theme="light"] .grade-card{background:rgba(255,255,255,.94)}
+.grade-card:hover{transform:translateY(-7px);border-color:rgba(96,165,250,.55)}
+.grade-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:rgba(37,99,235,.16);font-size:24px}
+.grade-card h2{margin:16px 0 6px;font-size:21px}.grade-card .textbook{min-height:44px;color:var(--muted);line-height:1.4}
+.grade-stats{display:flex;gap:12px;margin:12px 0 16px;color:var(--muted);font-size:13px}.grade-stats strong{color:var(--text)}
+.grade-card .grade-action{position:absolute;left:20px;right:20px;bottom:20px;display:flex;align-items:center;justify-content:center}
