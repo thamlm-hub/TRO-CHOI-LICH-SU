@@ -1,0 +1,202 @@
+[
+  {
+    "id": "HIS-6-019-001",
+    "grade": 6,
+    "lessonId": 19,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Vương quốc Chăm-pa hình thành trên cơ sở văn hoá khảo cổ tiêu biểu nào?",
+    "options": [
+      "Văn hoá Sa Huỳnh",
+      "Văn hoá Đông Sơn",
+      "Văn hoá Óc Eo",
+      "Văn hoá Hoà Bình"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Cư dân văn hoá Sa Huỳnh ở miền Trung Việt Nam là nền tảng trực tiếp của vương quốc Chăm-pa.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 19",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-019-002",
+    "grade": 6,
+    "lessonId": 19,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Vương quốc Chăm-pa ra đời vào khoảng thế kỉ nào?",
+    "options": [
+      "Thế kỉ II",
+      "Thế kỉ X TCN",
+      "Thế kỉ XV",
+      "Thế kỉ XVIII"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Từ khởi nguồn Lâm Ấp thế kỉ II, Chăm-pa phát triển thành vương quốc cổ - trung đại ở miền Trung.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 19",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-019-003",
+    "grade": 6,
+    "lessonId": 19,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Không gian địa lí chủ yếu của vương quốc Chăm-pa là vùng nào?",
+    "options": [
+      "Duyên hải và các đồng bằng nhỏ hẹp miền Trung Việt Nam",
+      "Đồng bằng sông Hồng",
+      "Tây Nam Bộ",
+      "Cao nguyên Tây Tạng"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Địa hình ven biển, đèo núi tạo nên kinh tế kết hợp nông nghiệp, lâm thổ sản và biển.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 19",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-019-004",
+    "grade": 6,
+    "lessonId": 19,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Quần thể di tích kiến trúc - điêu khắc Chăm-pa nổi tiếng được UNESCO ghi nhận là gì?",
+    "options": [
+      "Thánh địa Mỹ Sơn",
+      "Hoàng thành Thăng Long",
+      "Thành nhà Hồ",
+      "Cố đô Hoa Lư"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Mỹ Sơn là trung tâm đền tháp và tín ngưỡng tiêu biểu của Chăm-pa.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 19",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-019-005",
+    "grade": 6,
+    "lessonId": 19,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Chữ viết cổ của cư dân Chăm-pa phát triển từ nguồn nào?",
+    "options": [
+      "Chữ cổ Ấn Độ (chữ Phạn/Bra-mi)",
+      "Chữ giáp cốt",
+      "Chữ hình nêm",
+      "Chữ cái Ki-rin"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Chữ Chăm cổ là minh chứng sinh động cho giao lưu văn hoá Ấn Độ - Đông Nam Á.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 19",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-019-006",
+    "grade": 6,
+    "lessonId": 19,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Kĩ thuật xây gạch độc đáo của tháp Chăm thể hiện trình độ nào của cư dân Chăm-pa?",
+    "options": [
+      "Kĩ thuật nung gạch, ghép mạch khít chặt và thẩm mĩ kiến trúc - điêu khắc cao",
+      "Xây dựng bằng bê tông cốt thép hiện đại",
+      "Chỉ xếp đá khô không có trang trí",
+      "Sao chép nguyên mẫu kim tự tháp Ai Cập"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Nhiều tháp Chăm tồn tại bền vững qua hàng thế kỉ nhờ kĩ thuật vật liệu và bố cục.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 19",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-019-007",
+    "grade": 6,
+    "lessonId": 19,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Đời sống kinh tế của Chăm-pa từ thế kỉ II đến thế kỉ X có đặc điểm gì nổi bật?",
+    "options": [
+      "Kết hợp trồng lúa nước, khai thác lâm sản - hải sản và trao đổi hàng hải",
+      "Chỉ sống hoàn toàn bằng chăn nuôi du mục",
+      "Không có sản xuất nông nghiệp",
+      "Chỉ dựa vào khai thác dầu mỏ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Điều kiện ven biển - núi rừng thúc đẩy cơ cấu kinh tế đa dạng.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 19",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-019-008",
+    "grade": 6,
+    "lessonId": 19,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Tôn giáo có ảnh hưởng sâu rộng trong đời sống văn hoá Chăm-pa thời kì đầu là gì?",
+    "options": [
+      "Hin-đu giáo (Ấn Độ giáo) và Phật giáo",
+      "Thiên Chúa giáo cải cách",
+      "Do Thái giáo",
+      "Thần đạo Nhật Bản"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Hệ thống đền tháp và tượng thần phản ánh sự tiếp biến tôn giáo Ấn Độ.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 19",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-019-009",
+    "grade": 6,
+    "lessonId": 19,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi giới thiệu di sản Chăm-pa cho du khách, cách diễn đạt nào thể hiện đúng tính thống nhất trong đa dạng của văn hoá Việt Nam?",
+    "options": [
+      "Di sản Chăm-pa là bộ phận quý giá làm giàu thêm kho tàng văn hoá các dân tộc trên đất nước Việt Nam",
+      "Chỉ coi di sản miền Bắc mới thuộc lịch sử Việt Nam",
+      "Tách rời hoàn toàn khỏi lịch sử khu vực",
+      "Bỏ qua công tác bảo tồn"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Văn hoá Việt Nam hình thành từ sự đóng góp của nhiều cộng đồng cư dân qua các thời kì.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 19",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-019-010",
+    "grade": 6,
+    "lessonId": 19,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Nếu so sánh cơ sở khảo cổ tiền đề của Chăm-pa và Văn Lang, cặp nào chính xác?",
+    "options": [
+      "Chăm-pa: văn hoá Sa Huỳnh; Văn Lang: văn hoá Đông Sơn",
+      "Chăm-pa: văn hoá Đông Sơn; Văn Lang: văn hoá Óc Eo",
+      "Chăm-pa: văn hoá Óc Eo; Văn Lang: văn hoá Sa Huỳnh",
+      "Cả hai đều từ văn hoá Hoà Bình muộn"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Ba nền văn hoá lớn thời sơ sử ở Việt Nam gắn với ba không gian hình thành quốc gia sơ kì.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 19",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]

@@ -1,16 +1,15 @@
 import "./GradeCard.css";
 import { navigate } from "../../router/index.js";
 import { getLessonsByGrade } from "../../services/curriculumService.js";
-import { getVerifiedQuestions } from "../../services/questionService.js";
 
 export function GradeCard(grade, icon, index) {
-  const count = getVerifiedQuestions(grade.grade).length;
+  const count = grade.questionCount || 0;
   const lessons = getLessonsByGrade(grade.grade).length;
   const button = document.createElement("button");
   button.type = "button";
   button.className = "grade-card";
   button.style.animation = `slideUp .48s ease ${index * .05}s both`;
-  button.setAttribute("aria-label", `Mở Lịch sử lớp ${grade.grade}`);
+  button.setAttribute("aria-label", `Chọn lớp ${grade.grade}`);
   button.innerHTML = `
     <span class="grade-icon" aria-hidden="true">${icon}</span>
     <h2>LỚP ${grade.grade}</h2>

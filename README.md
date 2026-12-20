@@ -54,30 +54,34 @@ Thư mục `history-quiz/dist/` là bản build sản xuất.
 Ứng dụng sử dụng History API với các route:
 
 - `/` — Trang chủ
-- `/grade/:grade` — Danh sách bài theo lớp
-- `/quiz/:grade/:lesson` — Luyện tập theo một bài
-- `/quiz/:grade/range` — Luyện tập theo khoảng bài
+- `/grade/:grade` — Chọn phân môn với lớp 6–9; hiển thị danh sách bài Lịch sử với lớp 10–12
+- `/grade/:grade/:subject` — Danh sách bài theo phân môn (`lich-su`, `dia-ly`)
+- `/grade/:grade/:subject/bai-:lesson` — Làm quiz của bài
+- `/grade/:grade/:subject/on-tap` — Làm quiz ôn tập nhiều bài
+- `/grade/:grade/:subject/bai-:lesson` — Luyện tập theo một bài
+- `/grade/:grade/:subject/on-tap` — Luyện tập theo khoảng bài
 - `/result` — Kết quả
 - `/*` — Trang không tìm thấy
 
 Vite được cấu hình `appType: "spa"` và có `_redirects` để hỗ trợ refresh route trên môi trường phù hợp.
 
-## Trạng thái dữ liệu
+## Quản lý câu hỏi
 
-Hiện tại chưa xác minh đủ mục lục bài học và câu hỏi cho từng lớp. Vì vậy:
+Header có trang quản trị tại `/admin/login` và `/admin/questions`. Tài khoản local: `admin` / `123456`. CRUD lưu nguyên mảng câu hỏi vào file JSON theo từng lớp/bài; Chrome/Edge cho chọn file trong `history-quiz/src/data/questions/gradeN/` để ghi trực tiếp, trình duyệt khác tải JSON để chép vào thư mục đó. `history-quiz/src/data/` là nguồn dữ liệu duy nhất của ứng dụng.
 
-- `src/data/curriculum.json` chưa khai báo bài học giả.
-- Các file `src/data/questions/grade*.json` đang để trống.
-- Trang lớp hiển thị trạng thái chưa hoàn thiện thay vì tạo dữ liệu giả.
-- Không có câu hỏi chưa xác minh trong quy trình chơi.
+Đây là xác thực frontend-only, không an toàn để bảo vệ website public.
 
-Khi bổ sung dữ liệu, mỗi câu hỏi cần thuộc KNTT, gắn đúng bài học, có nguồn tham khảo và `verified: true`.
+## Nguồn và trạng thái dữ liệu
+
+Mục lục và ngân hàng câu hỏi ứng dụng đều nằm trong `history-quiz/src/data/`. Lệnh `npm run update:data` (tự chạy trước dev/build) chỉ tính lại số câu hợp lệ và phiên bản dữ liệu từ thư mục này; không đọc hoặc ghi thư mục `dataset/`.
+
+Lớp 6 có 20 bài Lịch sử và câu hỏi cho bài 1–20; các mục lục Địa lý và lớp 7–12 sẽ hiển thị khi dữ liệu được bổ sung, không tạo nội dung giả. File câu hỏi có dạng `history-quiz/src/data/questions/grade6/lich-su/lop-6-lich-su-bai-1.json`. Câu hỏi chỉ được chơi khi đúng lớp, phân môn, bài, bộ sách, phiên bản và đủ điều kiện xác minh. Các bài thiếu tệp không thể bắt đầu.
 
 ## Cấu hình dữ liệu
 
 ### 1. Danh mục bài học
 
-Khai báo danh sách bài trong `src/data/curriculum.json`. Mỗi bài phải dùng tên đã xác minh từ mục lục sách, không dùng tên suy đoán.
+Khai báo danh sách bài và phân môn trực tiếp trong `history-quiz/src/data/curriculum.json`. Lớp 6–9 dùng `subjects: ["lich-su", "dia-ly"]`; lớp 10–12 dùng `subjects: ["lich-su"]`. Mỗi mục bài có `subject` tương ứng và phải dùng tên đã đối chiếu từ mục lục sách.
 
 ```json
 {
@@ -86,10 +90,12 @@ Khai báo danh sách bài trong `src/data/curriculum.json`. Mỗi bài phải d�
     "textbook": "Lịch sử và Địa lí 6",
     "series": "Kết nối tri thức với cuộc sống",
     "edition": "2026",
+    "subjects": ["lich-su", "dia-ly"],
     "lessons": [
       {
         "id": "6-1",
         "grade": 6,
+        "subject": "lich-su",
         "lessonNumber": 1,
         "title": "Tên bài đã đối chiếu",
         "verified": true,
@@ -112,13 +118,14 @@ Các trường bắt buộc:
 
 ### 2. Ngân hàng câu hỏi
 
-Khai báo câu hỏi trong `src/data/questions/grade6.json`, `grade7.json`, ..., `grade12.json`. Mỗi file là một mảng JSON.
+Mỗi phân môn/lớp có thư mục riêng; file lịch sử lớp 6 có dạng `history-quiz/src/data/questions/grade6/lich-su/lop-6-lich-su-bai-1.json`, còn file địa lý đặt tại `history-quiz/src/data/questions/grade6/dia-ly/lop-6-dia-ly-bai-1.json`.
 
 ```json
 [
   {
     "id": "HIS-6-001-001",
     "grade": 6,
+    "subject": "lich-su",
     "lessonId": 1,
     "textbook": "KNTT",
     "edition": "2026",
@@ -153,7 +160,7 @@ Sau khi khai báo bài và câu:
 2. LessonCard chỉ kích hoạt nếu bài có ít nhất một câu hợp lệ.
 3. Modal hiển thị số câu hợp lệ và cho chọn 5, 10 hoặc tất cả.
 4. Bài chỉ nên được công bố hoàn chỉnh khi đủ đúng 10 câu đã xác minh.
-5. Không thay đổi `textbook`, `grade`, `lessonId` hoặc `verified` để tránh trộn dữ liệu giữa lớp/bài.
+5. Giữ đúng quy ước tên file `lop-{lớp}-{phân-môn}-bai-{bài}.json`; `subject`, `textbook`, `grade`, `lessonId` và `verified` phải khớp dữ liệu.
 
 ## Kiểm tra
 

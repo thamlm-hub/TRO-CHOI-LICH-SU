@@ -1,0 +1,202 @@
+[
+  {
+    "id": "HIS-6-016-001",
+    "grade": 6,
+    "lessonId": 16,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Cuộc khởi nghĩa Hai Bà Trưng bùng nổ vào năm nào?",
+    "options": [
+      "Năm 40",
+      "Năm 248",
+      "Năm 542",
+      "Năm 722"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Mùa xuân năm 40, Hai Bà Trưng phất cờ khởi nghĩa ở Hát Môn chống quân Đông Hán.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 16",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-016-002",
+    "grade": 6,
+    "lessonId": 16,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Khởi nghĩa Bà Triệu diễn ra vào năm nào?",
+    "options": [
+      "Năm 248",
+      "Năm 40",
+      "Năm 542",
+      "Năm 938"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Năm 248, Bà Triệu lãnh đạo nhân dân Cửu Chân khởi nghĩa chống ách đô hộ nhà Ngô.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 16",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-016-003",
+    "grade": 6,
+    "lessonId": 16,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Ai là người lãnh đạo khởi nghĩa năm 542 và lập nên nhà nước Vạn Xuân?",
+    "options": [
+      "Lý Bí (Lý Nam Đế)",
+      "Phùng Hưng",
+      "Khúc Thừa Dụ",
+      "Triệu Quang Phục"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Sau khi giành thắng lợi năm 542, Lý Bí lên ngôi đặt tên nước là Vạn Xuân (544).",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 16",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-016-004",
+    "grade": 6,
+    "lessonId": 16,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Khởi nghĩa Mai Thúc Loan (Mai Hắc Đế) nổ ra vào thế kỉ nào?",
+    "options": [
+      "Thế kỉ VIII",
+      "Thế kỉ I",
+      "Thế kỉ III",
+      "Thế kỉ X"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Đầu thế kỉ VIII (khoảng năm 722), Mai Thúc Loan lãnh đạo nhân dân Hoan Châu khởi nghĩa chống nhà Đường.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 16",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-016-005",
+    "grade": 6,
+    "lessonId": 16,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Khởi nghĩa Phùng Hưng (Bố Cái Đại Vương) chống lại chính quyền đô hộ nào?",
+    "options": [
+      "Nhà Đường",
+      "Nhà Tần",
+      "Nhà Hán",
+      "Nhà Lương"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Cuối thế kỉ VIII, Phùng Hưng lãnh đạo khởi nghĩa ở Đường Lâm đánh chiếm phủ thành Tống Bình.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 16",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-016-006",
+    "grade": 6,
+    "lessonId": 16,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Điểm chung nổi bật của các cuộc khởi nghĩa tiêu biểu thời Bắc thuộc là gì?",
+    "options": [
+      "Thể hiện ý chí quật cường, tinh thần đoàn kết và khát vọng giành độc lập của dân tộc",
+      "Chỉ diễn ra trong phạm vi một dòng họ nhỏ không có dân hưởng ứng",
+      "Đều nhằm xin sáp nhập làm quận huyện của phương Bắc",
+      "Không có sự tham gia của phụ nữ và các tầng lớp nhân dân"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Dù thắng lợi tạm thời hay thất bại, các cuộc khởi nghĩa đều nuôi dưỡng ý thức độc lập tự chủ.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 16",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-016-007",
+    "grade": 6,
+    "lessonId": 16,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao khởi nghĩa Lý Bí có ý nghĩa đặc biệt so với nhiều cuộc khởi nghĩa trước đó?",
+    "options": [
+      "Không chỉ đánh đuổi quân xâm lược mà còn lập nên nhà nước độc lập Vạn Xuân với niên hiệu riêng",
+      "Diễn ra nhanh nhất trong lịch sử trung đại",
+      "Được nhà Lương công nhận làm chư hầu vĩnh viễn",
+      "Chấm dứt hoàn toàn mọi cuộc đấu tranh sau đó"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Quốc hiệu Vạn Xuân khẳng định tầm nhìn độc lập lâu dài của người Việt.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 16",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-016-008",
+    "grade": 6,
+    "lessonId": 16,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Nguyên nhân chủ yếu khiến nhiều cuộc khởi nghĩa thời Bắc thuộc cuối cùng không giữ được chính quyền lâu dài là gì?",
+    "options": [
+      "Tương quan lực lượng chênh lệch và các triều đại phương Bắc liên tục phản công quy mô lớn",
+      "Nhân dân không ủng hộ nghĩa quân",
+      "Thiếu tinh thần chiến đấu",
+      "Không có địa hình phòng thủ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Lực lượng đô hộ đông đảo, có điều kiện tái tổ chức quân đội đàn áp nhiều đợt.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 16",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-016-009",
+    "grade": 6,
+    "lessonId": 16,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi lập trục thời gian các cuộc khởi nghĩa trước thế kỉ X, cặp mốc nào sắp xếp đúng trình tự?",
+    "options": [
+      "Hai Bà Trưng (40) -> Bà Triệu (248) -> Lý Bí (542) -> Mai Thúc Loan (thế kỉ VIII)",
+      "Lý Bí (542) -> Hai Bà Trưng (40) -> Bà Triệu (248)",
+      "Mai Thúc Loan -> Hai Bà Trưng -> Phùng Hưng",
+      "Bà Triệu (248) -> Hai Bà Trưng (40) -> Phùng Hưng"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Trình tự thời gian tăng dần theo năm diễn ra khởi nghĩa.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 16",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-016-010",
+    "grade": 6,
+    "lessonId": 16,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Trong hoạt động tìm hiểu danh nhân địa phương, việc gắn tên đường, trường học với Hai Bà Trưng, Bà Triệu, Lý Bí thể hiện điều gì?",
+    "options": [
+      "Ghi nhớ công lao giữ nước và giáo dục truyền thống yêu nước cho thế hệ trẻ",
+      "Thay thế sách giáo khoa lịch sử",
+      "Chỉ để phân biệt mã bưu chính",
+      "Xoá bỏ các địa danh cổ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Không gian đô thị lưu giữ ký ức lịch sử giúp cộng đồng tri ân tiền nhân.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 16",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]

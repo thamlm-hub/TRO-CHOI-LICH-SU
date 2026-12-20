@@ -1,0 +1,202 @@
+[
+  {
+    "id": "HIS-6-006-001",
+    "grade": 6,
+    "lessonId": 6,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Khoảng 4 000 - 3 500 năm trước, con người ở vùng nào đã biết sử dụng công cụ bằng đồng?",
+    "options": [
+      "Tây Á và Ai Cập",
+      "Bắc Âu và Bắc Mỹ",
+      "Tây Phi và Nam Cực",
+      "Trung Á và Ô-xtrây-li-a"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Trong lịch sử nhân loại, công cụ kim loại đầu tiên là đồng xuất hiện sớm ở Tây Á và Ai Cập khoảng 4 000 - 3 500 năm trước.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 6",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-006-002",
+    "grade": 6,
+    "lessonId": 6,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Ở Việt Nam, cư dân cổ bắt đầu chế tác và sử dụng công cụ đồng thau phổ biến nhất vào thời kì nào?",
+    "options": [
+      "Phùng Nguyên - Đồng Đậu - Gò Mun - Đông Sơn",
+      "Núi Đọ - An Khê",
+      "Hòa Bình - Bắc Sơn",
+      "Óc Eo - Chân Lạp"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Các giai đoạn khảo cổ nối tiếp từ Phùng Nguyên sang Đồng Đậu, Gò Mun và đỉnh cao là Đông Sơn đánh dấu sự phát triển nghề luyện kim đồng.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 6",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-006-003",
+    "grade": 6,
+    "lessonId": 6,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Phát minh kim loại nào giúp mở rộng diện tích khai hoang, tăng năng suất nông nghiệp rõ rệt nhất ở cuối thời nguyên thuỷ?",
+    "options": [
+      "Công cụ bằng sắt",
+      "Rìu đá ghè đẽo",
+      "Cung tên bằng tre",
+      "Bát gốm thô"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Công cụ sắt cứng và sắc bén hơn đồng, giúp cày vỡ đất nặng và khai phá lưu vực sông lớn.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 6",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-006-004",
+    "grade": 6,
+    "lessonId": 6,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Tác động trực tiếp nhất của việc xuất hiện của cải dư thừa trong xã hội nguyên thuỷ là gì?",
+    "options": [
+      "Phân hoá giàu - nghèo và tan rã dần của công xã thị tộc",
+      "Xoá bỏ hoàn toàn lao động thủ công",
+      "Làm mất chữ viết cổ",
+      "Ngừng trao đổi sản phẩm"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Của cải dư thừa tập trung vào một số gia đình, làm nảy sinh tư hữu và phân hoá xã hội.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 6",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-006-005",
+    "grade": 6,
+    "lessonId": 6,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Khi công xã thị tộc tan rã, hình thức tổ chức xã hội thay thế trực tiếp là gì?",
+    "options": [
+      "Công xã nông thôn (làng, xóm, phum, sóc)",
+      "Đế quốc quân chủ chuyên chế",
+      "Liên bang hiện đại",
+      "Thành bang dân chủ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Quan hệ láng giềng, địa vực dần thay thế quan hệ huyết thống khép kín của thị tộc.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 6",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-006-006",
+    "grade": 6,
+    "lessonId": 6,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao luyện kim được xem là bước ngoặt trong đời sống kinh tế của người nguyên thuỷ?",
+    "options": [
+      "Tạo ra công cụ bền, sắc hơn, nâng cao năng suất và thúc đẩy phân công lao động",
+      "Giúp con người không cần trồng trọt nữa",
+      "Thay thế hoàn toàn ngôn ngữ nói",
+      "Chỉ dùng để trang trí mộ táng"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Kim loại cải thiện hiệu quả sản xuất nông nghiệp và thủ công nghiệp, làm thay đổi cơ cấu xã hội.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 6",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-006-007",
+    "grade": 6,
+    "lessonId": 6,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vai trò của nam giới tăng lên trong giai đoạn chuyển biến của xã hội nguyên thuỷ chủ yếu do đâu?",
+    "options": [
+      "Đảm nhiệm các công việc nặng nhọc như cày bừa, luyện kim, chăn nuôi lớn",
+      "Chỉ phụ trách hái lượm quanh lán",
+      "Không tham gia sản xuất vật chất",
+      "Được quy định bằng hiến pháp"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Sự thay đổi công cụ và ngành nghề làm biến đổi phân công lao động theo giới trong gia đình phụ hệ.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 6",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-006-008",
+    "grade": 6,
+    "lessonId": 6,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Dấu hiệu khảo cổ nào thường giúp nhận biết sự phân hoá giàu - nghèo ở cuối thời nguyên thuỷ?",
+    "options": [
+      "Sự chênh lệch về đồ tuỳ táng và quy mô mộ táng",
+      "Tất cả mộ đều chôn cùng một loại rìu đá",
+      "Không còn dấu vết cư trú cố định",
+      "Mọi công cụ đều làm bằng gỗ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Khảo cổ học đối chiếu của cải chôn theo người chết để nhận diện mức độ tích luỹ tài sản.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 6",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-006-009",
+    "grade": 6,
+    "lessonId": 6,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi giải thích vì sao nhà nước ra đời sau giai đoạn phân hoá xã hội nguyên thuỷ, chuỗi nguyên nhân nào hợp lí nhất?",
+    "options": [
+      "Công cụ kim loại -> năng suất tăng -> của cải dư thừa -> phân hoá giàu nghèo -> mâu thuẫn cần quản lí",
+      "Chữ viết -> công cụ sắt -> bầy người nguyên thuỷ",
+      "Hái lượm -> hết đá -> lập nhà nước",
+      "Đô thị hoá -> luyện đồng -> công xã thị tộc"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Sự phát triển lực lượng sản xuất và phân hoá tài sản tạo nhu cầu về bộ máy điều hành, trị thuỷ và giữ trật tự.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 6",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-006-010",
+    "grade": 6,
+    "lessonId": 6,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Nếu làm poster về 'Từ đá thô sơ đến kim loại', em nên chọn cặp hiện vật nào để thể hiện bước nhảy vọt kĩ thuật?",
+    "options": [
+      "Rìu đá ghè đẽo và lưỡi cày/rìu đồng thau",
+      "Bút bi và máy tính bảng",
+      "Bia đá tiến sĩ và trống đồng",
+      "Bản đồ hành chính và la bàn"
+    ],
+    "correctAnswer": 0,
+    "explanation": "So sánh trực tiếp công cụ đá và công cụ kim loại làm nổi bật sự tiến bộ về vật liệu và công năng.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 6",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]

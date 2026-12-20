@@ -1,0 +1,202 @@
+[
+  {
+    "id": "HIS-6-007-001",
+    "grade": 6,
+    "lessonId": 7,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Văn minh Ai Cập cổ đại hình thành chủ yếu bên lưu vực dòng sông nào?",
+    "options": [
+      "Sông Nin",
+      "Sông Hằng",
+      "Sông Hoàng Hà",
+      "Sông Mê Công"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Sông Nin bồi đắp phù sa và cung cấp nước tưới quyết định sự hình thành Ai Cập cổ đại.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 7",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-007-002",
+    "grade": 6,
+    "lessonId": 7,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Lưỡng Hà cổ đại nằm giữa lưu vực hai con sông nào?",
+    "options": [
+      "Sông Ti-grơ và sông Ơ-phrát",
+      "Sông Nin và sông Ấn",
+      "Sông Dương Tử và sông Hoàng Hà",
+      "Sông Hồng và sông Mã"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Địa danh Lưỡng Hà có nghĩa là vùng đất nằm giữa hai sông Ti-grơ và Ơ-phrát.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 7",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-007-003",
+    "grade": 6,
+    "lessonId": 7,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Người đứng đầu nhà nước Ai Cập cổ đại được gọi là gì?",
+    "options": [
+      "Pha-ra-ông",
+      "Thiên tử",
+      "Hoàng đế",
+      "Lãnh chúa"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Pha-ra-ông nắm quyền lực tối cao ở Ai Cập cổ đại, gắn với quyền lực thần thánh.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 7",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-007-004",
+    "grade": 6,
+    "lessonId": 7,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Chữ viết cổ đặc trưng của cư dân Lưỡng Hà là gì?",
+    "options": [
+      "Chữ hình nêm (chữ tiết hình)",
+      "Chữ tượng hình trên giấy pa-pi-rút",
+      "Chữ Phạn",
+      "Chữ cái La-tinh"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Người Lưỡng Hà dùng que vót nhọn khắc lên đất sét tạo nét giống hình nêm.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 7",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-007-005",
+    "grade": 6,
+    "lessonId": 7,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Bộ luật cổ nổi tiếng nhất của Lưỡng Hà cổ đại là bộ luật nào?",
+    "options": [
+      "Luật Ham-mu-ra-bi",
+      "Luật 12 bảng",
+      "Hồng Đức thiện chính thư",
+      "Luật Ma-nu"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Bộ luật Ham-mu-ra-bi khắc trên cột đá đen là một trong những hệ thống pháp luật cổ sớm nhất.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 7",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-007-006",
+    "grade": 6,
+    "lessonId": 7,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao người Ai Cập cổ đại sớm phát triển hình học và thiên văn học?",
+    "options": [
+      "Do nhu cầu đo đạc lại ruộng đất sau mùa lũ sông Nin và dự đoán chu kì ngập lụt",
+      "Do phục vụ du hành vũ trụ",
+      "Do không có nông nghiệp",
+      "Do bắt chước hải quân hiện đại"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thực tiễn trị thuỷ, canh tác ven sông Nin thúc đẩy tính toán diện tích, thời vụ và làm lịch.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 7",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-007-007",
+    "grade": 6,
+    "lessonId": 7,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Điểm khác biệt đáng chú ý về điều kiện tự nhiên giữa Ai Cập và Lưỡng Hà cổ đại là gì?",
+    "options": [
+      "Ai Cập có sa mạc bao bọc tương đối kín đáo, Lưỡng Hà mở rộng nên dễ giao lưu và biến động chính trị",
+      "Cả hai đều là quần đảo xa bờ",
+      "Lưỡng Hà không có sông lớn",
+      "Ai Cập có khí hậu hàn đới quanh năm"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Địa hình ảnh hưởng tới mức độ ổn định lãnh thổ và tần suất tiếp xúc, xung đột của hai nền văn minh.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 7",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-007-008",
+    "grade": 6,
+    "lessonId": 7,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Kim tự tháp Ai Cập phản ánh rõ nhất thành tựu nào của xã hội cổ đại này?",
+    "options": [
+      "Khả năng tổ chức nhân lực, kĩ thuật xây dựng và tín ngưỡng về thế giới bên kia",
+      "Trình độ đóng tàu ngầm",
+      "Hệ thống giao thông đường sắt",
+      "Chế độ bầu cử phổ thông"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Kim tự tháp vừa là lăng mộ của Pha-ra-ông vừa minh chứng cho trình độ kiến trúc và quản lí.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 7",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-007-009",
+    "grade": 6,
+    "lessonId": 7,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi so sánh vật liệu viết của Ai Cập và Lưỡng Hà để làm bài thuyết trình, cặp nào chính xác?",
+    "options": [
+      "Ai Cập: giấy pa-pi-rút; Lưỡng Hà: đất sét nung",
+      "Ai Cập: đất sét nung; Lưỡng Hà: vỏ sò",
+      "Ai Cập: lá cọ; Lưỡng Hà: lụa tơ tằm",
+      "Ai Cập: giấy dó; Lưỡng Hà: giấy than"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Vật liệu viết gắn với nguồn tài nguyên bản địa của từng lưu vực sông.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 7",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-007-010",
+    "grade": 6,
+    "lessonId": 7,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Nếu chọn một di sản tiêu biểu của Lưỡng Hà cổ đại để giới thiệu về kiến trúc - đô thị, lựa chọn nào phù hợp?",
+    "options": [
+      "Vườn treo Ba-bi-lon / tháp đền Ziggurat",
+      "Đấu trường Cô-li-dê",
+      "Vạn Lý Trường Thành",
+      "Ăng-co Vát"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Các công trình đền tháp và vườn treo phản ánh trình độ quy hoạch, xây dựng của Lưỡng Hà.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 7",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]

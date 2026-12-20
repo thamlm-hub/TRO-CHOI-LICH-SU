@@ -3,3 +3,5 @@
 .brand img{width:38px;height:38px;border-radius:11px}
 .brand-name span{color:#60a5fa}
 .theme-toggle{min-width:112px;min-height:42px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:999px;color:var(--text);background:var(--panel-2);font-weight:800}
+.admin-link{min-height:42px;padding:0 14px;border:1px solid rgba(96,165,250,.32);border-radius:999px;color:#bfdbfe;background:rgba(37,99,235,.14);font-weight:800}
+@media(max-width:620px){.site-header{width:calc(100% - 24px);flex-wrap:wrap;padding:8px 0;gap:8px}.brand{margin-right:auto}.brand-name{max-width:160px;font-size:13px}}

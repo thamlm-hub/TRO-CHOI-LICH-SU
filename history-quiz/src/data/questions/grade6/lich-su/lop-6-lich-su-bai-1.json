@@ -1,0 +1,402 @@
+[
+  {
+    "id": "HIS-6-001-001",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Theo SGK Lịch sử và Địa lí 6, lịch sử được hiểu là gì?",
+    "options": [
+      "Tất cả những gì đã xảy ra trong quá khứ và khoa học nghiên cứu, phục dựng quá khứ",
+      "Chỉ là những câu chuyện truyền miệng về các vị vua thời cổ đại",
+      "Những dự đoán về tương lai của xã hội loài người",
+      "Tập hợp các bản đồ hành chính qua các thời kì"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Lịch sử là tất cả những gì đã xảy ra và còn được hiểu là một khoa học nghiên cứu và phục dựng lại quá khứ.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-002",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Môn Lịch sử tìm hiểu nội dung nào sau đây?",
+    "options": [
+      "Cấu tạo bên trong của Trái Đất và các mảng kiến tạo",
+      "Quá trình hình thành và phát triển của xã hội loài người từ khi xuất hiện đến nay",
+      "Sự phân bố lượng mưa và các đới khí hậu trên thế giới",
+      "Quy luật vận động của các thiên hà trong vũ trụ"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Môn Lịch sử là môn học tìm hiểu quá trình hình thành và phát triển của xã hội loài người từ khi con người xuất hiện trên Trái Đất cho đến ngày nay.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-003",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Trong Hình 1 (Bài 1), máy tính điện tử đầu tiên trên thế giới là ENIAC xuất hiện vào năm nào?",
+    "options": [
+      "1946",
+      "1971",
+      "1980",
+      "1954"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Hình 1 ghi rõ máy tính đầu tiên trên thế giới ENIAC xuất hiện năm 1946.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, Hình 1, tr. 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-004",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Trong Hình 1 (Bài 1), máy tính thế hệ thứ 4 tồn tại trong khoảng thời gian nào?",
+    "options": [
+      "1946 - 1954",
+      "1971 - 1980",
+      "1980 - 1990",
+      "1954 - 1971"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Hình 1 chú thích máy tính thế hệ thứ 4 thuộc giai đoạn 1971 - 1980.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, Hình 1, tr. 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-005",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Vào ngày 19-9-1954, tại Đền Hùng (tỉnh Phú Thọ), Chủ tịch Hồ Chí Minh đã căn dặn các chiến sĩ về công lao của ai?",
+    "options": [
+      "Hai Bà Trưng",
+      "Ngô Quyền",
+      "Các Vua Hùng",
+      "An Dương Vương"
+    ],
+    "correctAnswer": 2,
+    "explanation": "Mục Kết nối với ngày nay trích lời Bác Hồ nhắc Vua Hùng là vị vua khai quốc và các Vua Hùng đã có công dựng nước.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-006",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Hai câu thơ 'Dân ta phải biết sử ta / Cho tường gốc tích nước nhà Việt Nam' là của ai?",
+    "options": [
+      "Ngô Sỹ Liên",
+      "Hồ Chí Minh",
+      "Xi-xê-rông",
+      "Lê Tắc"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Bài 1 trích dẫn hai câu thơ nổi tiếng của Chủ tịch Hồ Chí Minh trong phần 2 (tr. 10).",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-007",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Nhà chính trị nổi tiếng của La Mã cổ đại Xi-xê-rông có câu nói nào được dẫn trong Bài 1?",
+    "options": [
+      "Ai Cập là tặng phẩm của sông Nin",
+      "Lịch sử là thầy dạy của cuộc sống",
+      "Dân xứ ấy rất khó cai trị",
+      "Không có gì quý hơn độc lập, tự do"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Phần Luyện tập và Vận dụng (tr. 10) trích nhận xét của Xi-xê-rông: 'Lịch sử là thầy dạy của cuộc sống'.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-008",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Mục đích trực tiếp của việc học lịch sử để đúc kết kinh nghiệm quá khứ là gì?",
+    "options": [
+      "Thay thế hoàn toàn các môn khoa học tự nhiên",
+      "Phục vụ hiện tại và xây dựng cuộc sống mới trong tương lai",
+      "Chỉ để ghi nhớ các con số năm sinh của danh nhân",
+      "Xóa bỏ mọi khác biệt văn hóa giữa các dân tộc"
+    ],
+    "correctAnswer": 1,
+    "explanation": "SGK nêu rõ học lịch sử để đúc kết bài học kinh nghiệm về thành công và thất bại của quá khứ nhằm phục vụ hiện tại và xây dựng tương lai.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-009",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Bình gốm Hy Lạp ở trang mở đầu Chương 1 có niên đại khoảng thời gian nào?",
+    "options": [
+      "Thế kỉ VI - V trước Công nguyên",
+      "Thế kỉ X sau Công nguyên",
+      "Thế kỉ I - II trước Công nguyên",
+      "Thế kỉ XV - XVI"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Trang mở đầu Chương 1 (tr. 8) giới thiệu bình gốm Hy Lạp có niên đại khoảng thế kỉ VI - V TCN.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Chương 1, tr. 8",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-010",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Trong Hình 2 (Bài 1), tác phẩm nghiên cứu lịch sử nào được minh họa cùng 'Lịch sử Việt Nam'?",
+    "options": [
+      "Lịch sử thế giới cổ đại",
+      "Đại Việt sử ký toàn thư",
+      "Khâm định Việt sử thông giám cương mục",
+      "An Nam chí lược"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Hình 2 (tr. 10) minh họa các tác phẩm nghiên cứu lịch sử gồm 'Lịch sử Việt Nam' và 'Lịch sử thế giới cổ đại'.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, Hình 2, tr. 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-011",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Sự biến đổi của máy tính điện tử từ ENIAC (1946) đến máy tính xách tay hiện nay minh họa rõ nhất điều gì?",
+    "options": [
+      "Mọi sự vật và xã hội loài người đều biến đổi theo thời gian, đó là lịch sử",
+      "Công nghệ chỉ thay đổi khi không có con người can thiệp",
+      "Máy tính hiện đại không còn liên quan đến quá khứ",
+      "Quá khứ và hiện tại hoàn toàn tách biệt"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Bài 1 dùng sự thay đổi của máy tính điện tử làm ví dụ trực quan cho khái niệm lịch sử: sự biến đổi theo thời gian của sự vật và xã hội.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-012",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao học lịch sử giúp con người 'tìm về cội nguồn'?",
+    "options": [
+      "Vì lịch sử chỉ ghi chép phả hệ của các dòng họ quý tộc",
+      "Vì lịch sử giúp hiểu quá khứ của bản thân, gia đình, dòng họ, dân tộc và nhân loại",
+      "Vì lịch sử cho biết chính xác mọi sự kiện chưa từng xảy ra",
+      "Vì lịch sử thay thế vai trò của gia đình trong giáo dục"
+    ],
+    "correctAnswer": 1,
+    "explanation": "Học lịch sử giúp tìm hiểu quá khứ, qua đó nhận biết cội nguồn của cá nhân, gia đình, dòng họ, dân tộc và nhân loại.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-013",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Mối quan hệ giữa hai nghĩa của từ 'lịch sử' trong Bài 1 là gì?",
+    "options": [
+      "Một nghĩa chỉ hiện thực quá khứ đã diễn ra, nghĩa kia chỉ khoa học nghiên cứu và phục dựng quá khứ đó",
+      "Hai nghĩa hoàn toàn đối lập nhau và loại trừ lẫn nhau",
+      "Một nghĩa chỉ văn học dân gian, nghĩa kia chỉ địa lí tự nhiên",
+      "Không có sự khác biệt nào về sắc thái"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Lịch sử vừa là tất cả những gì đã xảy ra trong quá khứ, vừa là ngành khoa học nghiên cứu, phục dựng lại quá khứ.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-014",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Tại sao học sinh yêu thích Toán hoặc Ngữ văn vẫn cần biết lịch sử?",
+    "options": [
+      "Vì mọi lĩnh vực khoa học và đời sống đều có quá trình hình thành, phát triển gắn với lịch sử",
+      "Vì không thể làm bài tập Toán nếu không thuộc niên đại",
+      "Vì lịch sử là môn bắt buộc thay cho kiểm tra định kì các môn khác",
+      "Vì kiến thức lịch sử trùng lặp hoàn toàn với Ngữ văn"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Gợi ý ở câu 4 phần Luyện tập và Vận dụng hướng tới việc nhận thấy sự phát triển của tri thức và xã hội gắn liền với lịch sử.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-015",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Hoạt động học sinh chăm sóc nghĩa trang liệt sĩ trong ảnh minh họa Bài 1 thể hiện thái độ nào đối với lịch sử?",
+    "options": [
+      "Tri ân quá khứ và gìn giữ truyền thống 'uống nước nhớ nguồn'",
+      "Nghiên cứu khảo cổ học chuyên sâu",
+      "Sao chép tư liệu lưu trữ quốc gia",
+      "Thay đổi niên đại các sự kiện chiến tranh"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Việc tưởng niệm, chăm sóc phần mộ liệt sĩ thể hiện lòng biết ơn đối với những người đã hi sinh trong lịch sử dân tộc.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-016",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Biên soạn các tác phẩm như 'Lịch sử Việt Nam' hay 'Lịch sử thế giới cổ đại' có tác dụng gì?",
+    "options": [
+      "Hệ thống hóa, lưu giữ và truyền bá tri thức quá khứ cho các thế hệ sau",
+      "Làm biến mất các tranh luận khoa học về quá khứ",
+      "Thay thế hoàn toàn việc tham quan di tích",
+      "Chỉ phục vụ cho việc giải trí ngắn hạn"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Tác phẩm nghiên cứu giúp tổng hợp, bảo tồn và phổ biến hiểu biết lịch sử một cách có hệ thống.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, Hình 2, tr. 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-017",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Lời dặn của Bác Hồ tại Đền Hùng năm 1954 nhấn mạnh trách nhiệm nào của thế hệ sau?",
+    "options": [
+      "Đoàn kết giữ gìn đất nước mà các Vua Hùng đã có công dựng nên",
+      "Chỉ tập trung vào hoạt động quân sự ở biên giới",
+      "Ngừng nghiên cứu lịch sử cổ đại",
+      "Di dời kinh đô về Phú Thọ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Bác Hồ nhắc nhở 'Các Vua Hùng đã có công dựng nước, Bác cháu ta phải cùng nhau giữ lấy nước'.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-018",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi trường tổ chức tham quan di tích lịch sử địa phương, em nên làm gì để vận dụng tốt nhất ý nghĩa của môn Lịch sử?",
+    "options": [
+      "Quan sát hiện vật, ghi chép thông tin, đối chiếu với bài học và chia sẻ bài học rút ra",
+      "Chỉ chụp ảnh tự sướng rồi bỏ qua phần thuyết minh",
+      "Xem chuyến đi như giờ nghỉ giải lao không cần ghi nhớ gì",
+      "Tự bịa thêm truyền thuyết để kể cho bạn bè"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Kết hợp quan sát thực tế với kiến thức đã học giúp hiểu sâu quá khứ và rút ra bài học thiết thực.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 9-10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-019",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Để lập một cuốn 'Nhật kí lịch sử gia đình', bước đầu tiên phù hợp với tinh thần Bài 1 là gì?",
+    "options": [
+      "Phỏng vấn ông bà, cha mẹ và xem ảnh, giấy tờ cũ để ghi lại các mốc biến đổi theo thời gian",
+      "Sao chép nguyên văn một cuốn sách lịch sử nước ngoài",
+      "Viết các sự kiện tưởng tượng không có nhân chứng",
+      "Bỏ qua giai đoạn trước khi em sinh ra"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Lịch sử gia đình bắt đầu từ việc ghi nhận những sự kiện, biến đổi thực tế qua các thế hệ dựa trên tư liệu gần gũi.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 9-10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-001-020",
+    "grade": 6,
+    "lessonId": 1,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Nếu một bạn nói 'Lịch sử chỉ là chuyện đã qua nên không giúp ích gì cho việc phòng chống thiên tai hay bảo vệ môi trường hôm nay', em sẽ phản hồi thế nào theo Bài 1?",
+    "options": [
+      "Phản bác vì rút kinh nghiệm từ quá khứ giúp con người ứng xử phù hợp hơn ở hiện tại và tương lai",
+      "Đồng ý hoàn toàn vì môi trường chỉ thuộc môn Địa lí",
+      "Chỉ tranh luận về năm sinh của các nhà khoa học",
+      "Đề nghị bỏ môn Lịch sử khỏi chương trình học"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Bài 1 khẳng định học lịch sử giúp đúc kết kinh nghiệm thành công, thất bại để phục vụ hiện tại và xây dựng tương lai.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 1, tr. 10",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]

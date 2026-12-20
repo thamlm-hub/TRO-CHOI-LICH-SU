@@ -1,0 +1,12 @@
+.admin-login{width:min(460px,100%);margin:38px auto;padding:26px;animation:slideUp .35s ease both}
+.admin-login h1{margin-bottom:8px;font-size:28px}
+.admin-login .lead,.admin-warning{color:var(--muted);line-height:1.55}
+.admin-warning{padding:11px 13px;border:1px solid rgba(245,158,11,.28);border-radius:12px;background:rgba(245,158,11,.08);font-size:13px}
+.admin-login-form{display:grid;gap:14px;margin-top:18px}
+.admin-login-form label,.question-form label{display:grid;gap:7px;color:var(--muted);font-size:13px;font-weight:800}
+.admin-login-form input,.question-form input,.question-form textarea,.question-form select,.admin-select{
+  width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--line);border-radius:11px;
+  color:var(--text);background:var(--panel-2);font:inherit
+}
+.admin-login-form input:focus,.question-form input:focus,.question-form textarea:focus,.question-form select:focus,.admin-select:focus{outline:2px solid rgba(96,165,250,.55)}
+.admin-error{min-height:20px;margin:0;color:#fca5a5;font-size:13px}

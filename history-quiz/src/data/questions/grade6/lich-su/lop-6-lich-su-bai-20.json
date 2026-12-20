@@ -1,0 +1,202 @@
+[
+  {
+    "id": "HIS-6-020-001",
+    "grade": 6,
+    "lessonId": 20,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Vương quốc Phù Nam hình thành và phát triển chủ yếu ở khu vực nào?",
+    "options": [
+      "Lưu vực hạ lưu sông Mê Công, gắn với vùng Nam Bộ Việt Nam ngày nay",
+      "Lưu vực sông Hồng",
+      "Duyên hải Bắc Trung Bộ",
+      "Cao nguyên phía bắc"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Phù Nam là một trong những quốc gia cổ lớn nhất ở Đông Nam Á giai đoạn đầu Công nguyên.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 20",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-020-002",
+    "grade": 6,
+    "lessonId": 20,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Nền văn hoá khảo cổ tiêu biểu gắn liền với vương quốc Phù Nam là gì?",
+    "options": [
+      "Văn hoá Óc Eo",
+      "Văn hoá Đông Sơn",
+      "Văn hoá Sa Huỳnh",
+      "Văn hoá Bắc Sơn"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Di chỉ Óc Eo (An Giang) và hệ thống kênh rạch cổ phản ánh sự thịnh vượng của Phù Nam.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 20",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-020-003",
+    "grade": 6,
+    "lessonId": 20,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Ngành kinh tế nào đưa Phù Nam trở thành trung tâm giao thương nổi tiếng trong khu vực?",
+    "options": [
+      "Ngoại thương và hàng hải đường biển (kết hợp nông nghiệp, thủ công nghiệp)",
+      "Khai thác than hầm lò",
+      "Chăn nuôi cừu trên núi cao",
+      "Công nghiệp hàng không"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thương cảng và tuyến đường thuỷ giúp Phù Nam trao đổi hàng hoá với Ấn Độ, Trung Quốc và nhiều nơi khác.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 20",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-020-004",
+    "grade": 6,
+    "lessonId": 20,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Hiện vật khảo cổ nào thường thấy trong các di tích văn hoá Óc Eo - Phù Nam?",
+    "options": [
+      "Đồ trang sức vàng, tiền xu, con dấu, tượng Phật và thần Ấn Độ giáo",
+      "Trống đồng loại I cỡ lớn",
+      "Bia đá khắc chữ Nôm",
+      "Tiền giấy thời Lý - Trần"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Các hiện vật kim hoàn, tiền tệ và điêu khắc cho thấy mức độ đô thị hoá và giao lưu quốc tế cao.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 20",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-020-005",
+    "grade": 6,
+    "lessonId": 20,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Hệ thống giao thông đặc trưng của cư dân Phù Nam trên vùng châu thổ là gì?",
+    "options": [
+      "Kênh rạch, đường sông và thuyền bè",
+      "Đường hầm xuyên núi đá vôi",
+      "Xa lộ lát đá kiểu La Mã",
+      "Đường ray xe lửa"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Kênh đào vừa phục vụ tưới tiêu, thoát phèn vừa nối liền vùng cư trú với cảng biển.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 20",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-020-006",
+    "grade": 6,
+    "lessonId": 20,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Dấu hiệu nào chứng tỏ Phù Nam có quan hệ thương mại rộng lớn ở đầu Công nguyên?",
+    "options": [
+      "Phát hiện tiền xu, đá quý, đồ gốm và hiện vật có nguồn gốc từ nhiều nền văn hoá khác nhau",
+      "Chỉ tìm thấy công cụ đá cuội ghè đẽo thô sơ",
+      "Không có bất kì di vật kim loại nào",
+      "Toàn bộ hiện vật đều ghi năm sản xuất thế kỉ XX"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Khảo cổ học Óc Eo ghi nhận mạng lưới trao đổi xuyên khu vực.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 20",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-020-007",
+    "grade": 6,
+    "lessonId": 20,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao cư dân Phù Nam sớm phát triển kĩ thuật làm nhà sàn và đào kênh mương?",
+    "options": [
+      "Thích ứng với địa hình sông rạch chằng chịt, mùa lũ và vùng trũng ngập nước",
+      "Do thiếu đất bằng để canh tác",
+      "Để chống băng giá mùa đông",
+      "Chỉ phục vụ mục đích quân sự trên sa mạc"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Kĩ thuật cư trú và thuỷ lợi phản ánh năng lực thích nghi môi trường châu thổ.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 20",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-020-008",
+    "grade": 6,
+    "lessonId": 20,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Sự suy yếu và sáp nhập của Phù Nam vào khoảng thế kỉ VII liên quan tới biến động nào ở khu vực?",
+    "options": [
+      "Sự vươn lên của các trung tâm chính trị lân cận (như Chân Lạp) và thay đổi tuyến giao thương",
+      "Sự xâm lược của đế quốc La Mã",
+      "Cách mạng tư sản châu Âu",
+      "Băng hà bao trùm toàn Đông Nam Á"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Cục diện chính trị - thương mại lưu vực Mê Công chuyển dịch dần từ thế kỉ VI - VII.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 20",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-020-009",
+    "grade": 6,
+    "lessonId": 20,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi liên hệ lịch sử Phù Nam với vùng Tây Nam Bộ hôm nay, nét tương đồng nổi bật nhất là gì?",
+    "options": [
+      "Văn minh sông nước, hệ thống kênh rạch và vai trò cửa ngõ giao thương",
+      "Địa hình núi cao hiểm trở quanh năm",
+      "Nền kinh tế chỉ dựa vào khai thác than đá",
+      "Thiếu vắng hoạt động nông nghiệp"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Không gian châu thổ sông Mê Công tạo nên tính liên tục về sinh kế và kết nối vùng.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 20",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-020-010",
+    "grade": 6,
+    "lessonId": 20,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Nếu làm thẻ ôn tập nhanh cho 3 quốc gia cổ trên lãnh thổ Việt Nam, dòng nào ghép đúng trung tâm tiêu biểu?",
+    "options": [
+      "Văn Lang - Âu Lạc (sông Hồng) | Chăm-pa (miền Trung) | Phù Nam (hạ lưu Mê Công)",
+      "Văn Lang (Mê Công) | Chăm-pa (sông Hồng) | Phù Nam (miền Trung)",
+      "Văn Lang (miền Trung) | Chăm-pa (Mê Công) | Phù Nam (sông Hồng)",
+      "Cả ba đều ở lưu vực sông Hồng"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Đối chiếu đúng không gian địa lí giúp hệ thống hoá trọn vẹn lịch sử lớp 6.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 20",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]

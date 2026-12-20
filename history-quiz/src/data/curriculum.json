@@ -1,9 +1,309 @@
 {
-  "6": {"grade":6,"textbook":"Lịch sử và Địa lí 6","series":"Kết nối tri thức với cuộc sống","edition":"2026","lessons":[]},
-  "7": {"grade":7,"textbook":"Lịch sử và Địa lí 7","series":"Kết nối tri thức với cuộc sống","edition":"2026","lessons":[]},
-  "8": {"grade":8,"textbook":"Lịch sử và Địa lí 8","series":"Kết nối tri thức với cuộc sống","edition":"2026","lessons":[]},
-  "9": {"grade":9,"textbook":"Lịch sử và Địa lí 9","series":"Kết nối tri thức với cuộc sống","edition":"2026","lessons":[]},
-  "10": {"grade":10,"textbook":"Lịch sử 10","series":"Kết nối tri thức với cuộc sống","edition":"2026","lessons":[]},
-  "11": {"grade":11,"textbook":"Lịch sử 11","series":"Kết nối tri thức với cuộc sống","edition":"current","lessons":[]},
-  "12": {"grade":12,"textbook":"Lịch sử 12","series":"Kết nối tri thức với cuộc sống","edition":"current","lessons":[]}
+  "6": {
+    "grade": 6,
+    "textbook": "Lịch sử và Địa lí 6",
+    "series": "Kết nối tri thức với cuộc sống",
+    "edition": "2026",
+    "lessons": [
+      {
+        "id": "6-1",
+        "grade": 6,
+        "lessonNumber": 1,
+        "title": "Lịch sử và cuộc sống",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 20,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-2",
+        "grade": 6,
+        "lessonNumber": 2,
+        "title": "Dựa vào đâu để biết và dựng lại lịch sử?",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 20,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-3",
+        "grade": 6,
+        "lessonNumber": 3,
+        "title": "Thời gian trong lịch sử",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 20,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-4",
+        "grade": 6,
+        "lessonNumber": 4,
+        "title": "Nguồn gốc loài người",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 20,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-5",
+        "grade": 6,
+        "lessonNumber": 5,
+        "title": "Xã hội nguyên thuỷ",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 20,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-6",
+        "grade": 6,
+        "lessonNumber": 6,
+        "title": "Sự chuyển biến và phân hoá của xã hội nguyên thuỷ",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-7",
+        "grade": 6,
+        "lessonNumber": 7,
+        "title": "Ai Cập và Lưỡng Hà cổ đại",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-8",
+        "grade": 6,
+        "lessonNumber": 8,
+        "title": "Ấn Độ cổ đại",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-9",
+        "grade": 6,
+        "lessonNumber": 9,
+        "title": "Trung Quốc cổ đại",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-10",
+        "grade": 6,
+        "lessonNumber": 10,
+        "title": "Hy Lạp và La Mã cổ đại",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-11",
+        "grade": 6,
+        "lessonNumber": 11,
+        "title": "Các quốc gia sơ kì ở Đông Nam Á",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-12",
+        "grade": 6,
+        "lessonNumber": 12,
+        "title": "Sự hình thành và bước đầu phát triển của các vương quốc phong kiến ở Đông Nam Á (từ thế kỉ VII đến thế kỉ X)",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-13",
+        "grade": 6,
+        "lessonNumber": 13,
+        "title": "Giao lưu văn hoá ở Đông Nam Á từ đầu Công nguyên đến thế kỉ X",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-14",
+        "grade": 6,
+        "lessonNumber": 14,
+        "title": "Nhà nước Văn Lang, Âu Lạc",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-15",
+        "grade": 6,
+        "lessonNumber": 15,
+        "title": "Chính sách cai trị của các triều đại phong kiến phương Bắc và sự chuyển biến của xã hội Âu Lạc",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-16",
+        "grade": 6,
+        "lessonNumber": 16,
+        "title": "Các cuộc khởi nghĩa tiêu biểu giành độc lập trước thế kỉ X",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-17",
+        "grade": 6,
+        "lessonNumber": 17,
+        "title": "Cuộc đấu tranh bảo tồn và phát triển văn hoá dân tộc của người Việt",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-18",
+        "grade": 6,
+        "lessonNumber": 18,
+        "title": "Bước ngoặt lịch sử đầu thế kỉ X",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-19",
+        "grade": 6,
+        "lessonNumber": 19,
+        "title": "Vương quốc Chăm-pa từ thế kỉ II đến thế kỉ X",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      },
+      {
+        "id": "6-20",
+        "grade": 6,
+        "lessonNumber": 20,
+        "title": "Vương quốc Phù Nam",
+        "verified": true,
+        "source": "Mục lục KNTT - Lịch sử và Địa lí 6 (bản 2026)",
+        "questionCount": 10,
+        "subject": "lich-su"
+      }
+    ],
+    "questionCount": 250,
+    "subjects": [
+      "lich-su",
+      "dia-ly"
+    ],
+    "questionCounts": {
+      "lich-su": 250,
+      "dia-ly": 0
+    }
+  },
+  "7": {
+    "grade": 7,
+    "textbook": "Lịch sử và Địa lí 7",
+    "series": "Kết nối tri thức với cuộc sống",
+    "edition": "2026",
+    "lessons": [],
+    "questionCount": 0,
+    "subjects": [
+      "lich-su",
+      "dia-ly"
+    ],
+    "questionCounts": {
+      "lich-su": 0,
+      "dia-ly": 0
+    }
+  },
+  "8": {
+    "grade": 8,
+    "textbook": "Lịch sử và Địa lí 8",
+    "series": "Kết nối tri thức với cuộc sống",
+    "edition": "2026",
+    "lessons": [],
+    "questionCount": 0,
+    "subjects": [
+      "lich-su",
+      "dia-ly"
+    ],
+    "questionCounts": {
+      "lich-su": 0,
+      "dia-ly": 0
+    }
+  },
+  "9": {
+    "grade": 9,
+    "textbook": "Lịch sử và Địa lí 9",
+    "series": "Kết nối tri thức với cuộc sống",
+    "edition": "2026",
+    "lessons": [],
+    "questionCount": 0,
+    "subjects": [
+      "lich-su",
+      "dia-ly"
+    ],
+    "questionCounts": {
+      "lich-su": 0,
+      "dia-ly": 0
+    }
+  },
+  "10": {
+    "grade": 10,
+    "textbook": "Lịch sử 10",
+    "series": "Kết nối tri thức với cuộc sống",
+    "edition": "2026",
+    "lessons": [],
+    "questionCount": 0,
+    "subjects": [
+      "lich-su"
+    ],
+    "questionCounts": {
+      "lich-su": 0
+    }
+  },
+  "11": {
+    "grade": 11,
+    "textbook": "Lịch sử 11",
+    "series": "Kết nối tri thức với cuộc sống",
+    "edition": "current",
+    "lessons": [],
+    "questionCount": 0,
+    "subjects": [
+      "lich-su"
+    ],
+    "questionCounts": {
+      "lich-su": 0
+    }
+  },
+  "12": {
+    "grade": 12,
+    "textbook": "Lịch sử 12",
+    "series": "Kết nối tri thức với cuộc sống",
+    "edition": "current",
+    "lessons": [],
+    "questionCount": 0,
+    "subjects": [
+      "lich-su"
+    ],
+    "questionCounts": {
+      "lich-su": 0
+    }
+  }
 }

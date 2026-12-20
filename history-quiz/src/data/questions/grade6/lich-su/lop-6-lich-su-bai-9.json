@@ -1,0 +1,202 @@
+[
+  {
+    "id": "HIS-6-009-001",
+    "grade": 6,
+    "lessonId": 9,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Văn minh Trung Quốc cổ đại phát sinh sớm nhất ở lưu vực dòng sông nào?",
+    "options": [
+      "Sông Hoàng Hà",
+      "Sông Nin",
+      "Sông Ấn",
+      "Sông Ơ-phrát"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Lưu vực Hoàng Hà là cái nôi sớm nhất của nhà nước và văn minh Trung Hoa cổ đại.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-009-002",
+    "grade": 6,
+    "lessonId": 9,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Loại chữ viết cổ nhất của Trung Quốc được khắc trên mai rùa, xương thú là gì?",
+    "options": [
+      "Chữ giáp cốt",
+      "Chữ hình nêm",
+      "Chữ Phạn",
+      "Chữ Hy Lạp"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Chữ giáp cốt xuất hiện từ thời Thương - Ân, là tiền đề cho sự phát triển chữ Hán.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-009-003",
+    "grade": 6,
+    "lessonId": 9,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Triều đại nào thống nhất Trung Quốc và lập ra chế độ Hoàng đế đầu tiên năm 221 TCN?",
+    "options": [
+      "Nhà Tần",
+      "Nhà Hạ",
+      "Nhà Đường",
+      "Nhà Minh"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Tần Thuỷ Hoàng thống nhất Trung Quốc, xưng Hoàng đế và chuẩn hoá đo lường, tiền tệ, chữ viết.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-009-004",
+    "grade": 6,
+    "lessonId": 9,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Công trình phòng thủ quy mô lớn gắn với thời Tần - Hán ở Trung Quốc là gì?",
+    "options": [
+      "Vạn Lý Trường Thành",
+      "Kim tự tháp Kê-ốp",
+      "Đền Pác-tê-nông",
+      "Khải Hoàn Môn"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Vạn Lý Trường Thành được nối liền và mở rộng qua nhiều triều đại nhằm bảo vệ biên giới phía bắc.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-009-005",
+    "grade": 6,
+    "lessonId": 9,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Tư tưởng triết học nào do Khổng Tử sáng lập ở Trung Quốc cổ đại?",
+    "options": [
+      "Nho giáo",
+      "Đạo Cơ-đốc",
+      "Hồi giáo",
+      "Bái hoả giáo"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Nho giáo đề cao trật tự xã hội, đạo đức, lễ nghĩa và giáo dục.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-009-006",
+    "grade": 6,
+    "lessonId": 9,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao cư dân Trung Quốc cổ đại đặc biệt chú trọng trị thuỷ trên sông Hoàng Hà?",
+    "options": [
+      "Sông thường xuyên gây lũ lụt lớn đe dọa sản xuất nông nghiệp và đời sống",
+      "Sông đóng băng quanh năm",
+      "Sông không có phù sa",
+      "Chỉ để phục vụ đua thuyền"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Trị thuỷ gắn liền với ổn định nông nghiệp và củng cố quyền lực nhà nước trung ương.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-009-007",
+    "grade": 6,
+    "lessonId": 9,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Chính sách thống nhất chữ viết, tiền tệ và đo lường của nhà Tần có tác dụng gì?",
+    "options": [
+      "Tăng cường liên kết kinh tế, hành chính và văn hoá trên lãnh thổ rộng lớn",
+      "Làm chia cắt các địa phương",
+      "Xoá bỏ giao thương nội địa",
+      "Thay thế hoàn toàn nông nghiệp"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Chuẩn hoá giúp giảm rào cản giao dịch và quản lí thống nhất đế chế.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-009-008",
+    "grade": 6,
+    "lessonId": 9,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Tác phẩm sử học nổi tiếng của Tư Mã Thiên thời Tây Hán là gì?",
+    "options": [
+      "Sử kí",
+      "Vê-đa",
+      "I-li-át",
+      "Đại Việt sử ký toàn thư"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Sử kí đặt nền móng cho truyền thống biên niên - kỉ truyện của sử học Đông Á.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-009-009",
+    "grade": 6,
+    "lessonId": 9,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi giải thích ảnh hưởng của văn minh Trung Quốc cổ đại tới khu vực, yếu tố nào thường được nhắc đầu tiên?",
+    "options": [
+      "Chữ viết, tư tưởng Nho giáo và kĩ thuật thủ công (như làm giấy, tơ lụa)",
+      "Hệ thống chữ số Ả Rập",
+      "Luật 12 bảng",
+      "Dân chủ trực tiếp ở thành bang"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Chữ viết, học thuyết chính trị - đạo đức và kĩ thuật lan toả sâu rộng ở Đông Á và Đông Nam Á.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 9",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-009-010",
+    "grade": 6,
+    "lessonId": 9,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Để minh họa cho sự chuyển biến từ kĩ thuật ghi chép cổ sang phổ biến tri thức ở Trung Quốc, em nên chọn cặp nào?",
+    "options": [
+      "Mai rùa/xương thú (giáp cốt) và giấy viết",
+      "Đá cuội và lá cọ",
+      "Đất sét nung và bia đá",
+      "Bản đồ sao và la bàn"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Sự ra đời của giấy giúp việc ghi chép và truyền bá tri thức nhẹ, rẻ và rộng rãi hơn.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 9",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]

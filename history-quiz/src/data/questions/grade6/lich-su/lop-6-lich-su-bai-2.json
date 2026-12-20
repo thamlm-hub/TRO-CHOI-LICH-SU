@@ -1,0 +1,402 @@
+[
+  {
+    "id": "HIS-6-002-001",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Tư liệu hiện vật là gì theo SGK Lịch sử và Địa lí 6?",
+    "options": [
+      "Những di tích, đồ vật của người xưa còn lưu giữ trong lòng đất hay trên mặt đất",
+      "Những câu chuyện thần thoại, cổ tích kể truyền miệng",
+      "Các bộ sử biên soạn ở thời hiện đại",
+      "Bản đồ phân bố dân cư hiện nay"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Tư liệu hiện vật là những di tích, đồ vật,... của người xưa còn lưu giữ lại trong lòng đất hay trên mặt đất.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 11",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-002",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Hiện vật tiêu biểu của nền văn minh Việt cổ được giới thiệu ở đầu Bài 2 là gì?",
+    "options": [
+      "Mặt trống đồng Ngọc Lũ",
+      "Bia đá Văn Miếu",
+      "Tranh Đông Hồ Thánh Gióng",
+      "Di chúc của Chủ tịch Hồ Chí Minh"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Hình 1 minh họa mặt trống đồng Ngọc Lũ, hiện vật tiêu biểu của nền văn minh Việt cổ.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, Hình 1, tr. 11",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-003",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Trong Hình 3 (Bài 2), ngói úp trang trí đôi chim phượng bằng đất nung được tìm thấy ở đâu?",
+    "options": [
+      "Hoàng thành Thăng Long",
+      "Đền Hùng",
+      "Thánh địa Mỹ Sơn",
+      "Thành Cổ Loa"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Hình 3 chú thích ngói úp trang trí đôi chim phượng bằng đất nung tìm thấy ở Hoàng thành Thăng Long.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, Hình 3, tr. 11",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-004",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Tư liệu chữ viết bao gồm những loại nào?",
+    "options": [
+      "Những bản ghi, tài liệu chép tay hay sách được in, khắc chữ",
+      "Chỉ các bức tượng đá và đồ gốm",
+      "Các bài hát ru và câu đố dân gian",
+      "Dấu vết hóa thạch trong hang động"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Những bản ghi, tài liệu chép tay hay sách được in, khắc chữ được gọi chung là tư liệu chữ viết.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-005",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Hình 4 (Bài 2) minh họa những tấm bia ghi tên người đỗ Tiến sĩ thời xưa ở đâu?",
+    "options": [
+      "Văn Miếu (thành phố Hà Nội)",
+      "Cố đô Hoa Lư (Ninh Bình)",
+      "Thành nhà Hồ (Thanh Hóa)",
+      "Chùa Một Cột (Hà Nội)"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Hình 4 là những tấm bia ghi tên người đỗ Tiến sĩ thời xưa ở Văn Miếu (Hà Nội).",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, Hình 4, tr. 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-006",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Đoạn tư liệu trích dẫn trong mục 2 (Bài 2) lấy từ tác phẩm nào của Chủ tịch Hồ Chí Minh?",
+    "options": [
+      "Di chúc",
+      "Tuyên ngôn Độc lập",
+      "Bản án chế độ thực dân Pháp",
+      "Nhật kí trong tù"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Mục 2 trích đoạn Di chúc của Chủ tịch Hồ Chí Minh (ngày 10/5/1969).",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-007",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Tư liệu truyền miệng là gì?",
+    "options": [
+      "Những câu chuyện dân gian kể truyền miệng từ đời này qua đời khác",
+      "Các văn bản hành chính lưu trữ trên giấy",
+      "Di tích kiến trúc dưới lòng đất",
+      "Báo cáo khảo cổ học có số liệu"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Tư liệu truyền miệng là thần thoại, truyền thuyết, cổ tích,... được kể truyền miệng qua các thế hệ.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 13",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-008",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Hình 5 (Bài 2) - tranh dân gian Đông Hồ 'Thánh Gióng đánh giặc Ân' gợi liên tưởng đến truyền thuyết nào?",
+    "options": [
+      "Truyền thuyết Thánh Gióng",
+      "Truyền thuyết Sơn Tinh - Thủy Tinh",
+      "Truyền thuyết An Dương Vương",
+      "Truyền thuyết Sự tích trầu cau"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Hình 5 gắn với truyền thuyết Thánh Gióng đánh giặc Ân.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, Hình 5, tr. 13",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-009",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Tư liệu gốc còn được gọi là gì?",
+    "options": [
+      "Tư liệu sơ cấp",
+      "Tư liệu thứ cấp",
+      "Tư liệu giả định",
+      "Tư liệu hư cấu"
+    ],
+    "correctAnswer": 0,
+    "explanation": "SGK nêu tư liệu gốc hay còn gọi là tư liệu sơ cấp.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 13",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-010",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Tư liệu thứ cấp được tạo ra bằng cách nào?",
+    "options": [
+      "Thu thập, tổng hợp, phân tích, rút ra từ các tư liệu gốc",
+      "Chôn giấu hiện vật trong lòng đất",
+      "Chỉ dựa vào phỏng đoán cá nhân",
+      "Tự động xuất hiện cùng sự kiện"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Tư liệu thứ cấp là thông tin, tài liệu được thu thập, tổng hợp, phân tích, rút ra từ tư liệu gốc.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 13",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-011",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Hạn chế thường gặp của tư liệu chữ viết theo SGK là gì?",
+    "options": [
+      "Thường mang ý thức chủ quan của tác giả tư liệu",
+      "Không bao giờ ghi chép được sự kiện",
+      "Chỉ tồn tại ở dạng truyền thuyết",
+      "Luôn có niên đại sai lệch tuyệt đối"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Tư liệu chữ viết ghi chép tương đối đầy đủ nhưng thường mang ý thức chủ quan của người viết.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-012",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao tư liệu truyền miệng thường không cho biết chính xác thời gian và địa điểm?",
+    "options": [
+      "Vì được lưu truyền qua nhiều thế hệ, dễ thêm bớt hoặc biến đổi chi tiết",
+      "Vì không có bất kì liên hệ nào với đời sống",
+      "Vì chỉ được ghi trên bia đá cổ",
+      "Vì bị cấm kể trong dân gian"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Tư liệu truyền miệng thường không xác định chính xác thời gian, địa điểm nhưng phần nào phản ánh hiện thực lịch sử.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 13",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-013",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao tư liệu gốc được coi là nguồn đáng tin cậy nhất khi tìm hiểu lịch sử?",
+    "options": [
+      "Vì cung cấp thông tin đầu tiên và trực tiếp về sự kiện hoặc thời kì lịch sử",
+      "Vì đã qua nhiều lần dịch thuật và tóm tắt",
+      "Vì không cần đối chiếu với bất kì nguồn nào khác",
+      "Vì chỉ gồm tranh minh họa hiện đại"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Tư liệu gốc phản ánh trực tiếp, ban đầu nên có độ tin cậy cao nhất.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 13",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-014",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Tại sao bia Tiến sĩ ở Văn Miếu được xếp vào tư liệu chữ viết?",
+    "options": [
+      "Vì trên bia có khắc chữ ghi tên người đỗ Tiến sĩ thời xưa",
+      "Vì bia làm bằng đất sét nung",
+      "Vì bia là câu chuyện kể dân gian",
+      "Vì bia không có nội dung ghi chép"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Bia Tiến sĩ khắc chữ ghi chép thông tin khoa cử nên thuộc tư liệu chữ viết (đồng thời là hiện vật khảo cổ).",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-015",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao cùng một sự việc trong quá khứ có thể có nhiều cách giải thích khác nhau?",
+    "options": [
+      "Vì mỗi nhà sử học chỉ làm sáng tỏ được một phần lịch sử theo quan điểm và tư liệu tiếp cận",
+      "Vì lịch sử không có chứng cứ khoa học",
+      "Vì tư liệu gốc luôn bị tiêu hủy hoàn toàn",
+      "Vì người xưa không có ngôn ngữ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "SGK nêu mỗi nhà sử học thường làm sáng tỏ một phần lịch sử theo quan điểm của mình dựa trên tư liệu.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 13",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-016",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Đoạn trích Di chúc của Chủ tịch Hồ Chí Minh (10/5/1969) cho biết thông tin gì?",
+    "options": [
+      "Niềm tin chắc chắn cuộc chống Mỹ, cứu nước sẽ thắng lợi hoàn toàn và dự định thăm đồng bào hai miền",
+      "Kĩ thuật đúc trống đồng của người Việt cổ",
+      "Tên các đẳng cấp ở Ấn Độ cổ đại",
+      "Cách làm đồng hồ mặt trời"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Đoạn trích thể hiện niềm tin thắng lợi và mong muốn đi thăm hai miền Nam - Bắc.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-017",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Trong các nguồn được nêu ở Bài 2, những tư liệu nào thuộc tư liệu gốc?",
+    "options": [
+      "Đoạn trích Di chúc, di tích Hoàng thành Thăng Long, ngói phượng, bia Tiến sĩ",
+      "Chỉ có tranh minh họa vẽ năm 2020",
+      "Chỉ có sách giáo khoa lịch sử hiện nay",
+      "Không có tư liệu nào thuộc tư liệu gốc"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Văn bản gốc (Di chúc), di tích và hiện vật/bia khắc đương thời là tư liệu gốc; tranh vẽ sau này là tham khảo/thứ cấp.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 11-13",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-018",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi tìm hiểu lịch sử một ngôi đình cổ ở quê em, nguồn nào vừa là tư liệu hiện vật vừa giúp đối chiếu tư liệu gốc?",
+    "options": [
+      "Bản thân kiến trúc đình và hoành phi, câu đối khắc chữ còn lưu giữ tại đình",
+      "Một bài đăng mạng xã hội không ghi nguồn",
+      "Câu chuyện đồn đoán chưa kiểm chứng",
+      "Ảnh chụp phong cảnh không liên quan"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Kiến trúc và văn khắc tại chỗ là bằng chứng trực tiếp giúp xác minh thông tin lịch sử di tích.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 11-13",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-019",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Nếu làm bài thuyết trình về đời sống người Việt cổ, em nên kết hợp tư liệu như thế nào để đảm bảo khách quan?",
+    "options": [
+      "Kết hợp hiện vật khảo cổ (trống đồng) với thư tịch và phân tích khoa học hiện đại",
+      "Chỉ dùng một truyền thuyết duy nhất",
+      "Bỏ qua mọi hiện vật và chỉ kể chuyện suy đoán",
+      "Sửa số liệu theo ý thích cá nhân"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Phối hợp nhiều loại tư liệu giúp bù đắp hạn chế của từng nguồn và dựng lại lịch sử trung thực hơn.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 11-13",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-002-020",
+    "grade": 6,
+    "lessonId": 2,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi đọc một cuốn sách tham khảo viết về khởi nghĩa Hai Bà Trưng có trích dẫn thư tịch cổ, cuốn sách đó thuộc nhóm nào?",
+    "options": [
+      "Tư liệu thứ cấp",
+      "Tư liệu hiện vật",
+      "Tư liệu truyền miệng nguyên bản",
+      "Hiện vật khảo cổ tầng dưới"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Sách tổng hợp, phân tích từ nguồn tư liệu gốc là tư liệu thứ cấp.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 2, tr. 13",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]

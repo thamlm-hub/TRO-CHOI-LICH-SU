@@ -1,0 +1,202 @@
+[
+  {
+    "id": "HIS-6-012-001",
+    "grade": 6,
+    "lessonId": 12,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Từ thế kỉ VII đến thế kỉ X, ở Đông Nam Á diễn ra xu hướng lịch sử nổi bật nào?",
+    "options": [
+      "Hình thành và bước đầu phát triển của các vương quốc phong kiến",
+      "Khởi nghĩa chống thực dân giành độc lập hiện đại",
+      "Cách mạng công nghiệp lần thứ tư",
+      "Thành lập khối liên minh tiền tệ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Nhiều vương quốc phong kiến dân tộc xác lập và củng cố quyền lực trung ương trong giai đoạn này.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-012-002",
+    "grade": 6,
+    "lessonId": 12,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Vương quốc biển hùng mạnh chi phối các eo biển ở Đông Nam Á từ khoảng thế kỉ VII là vương quốc nào?",
+    "options": [
+      "Sri Vi-giay-a (Srijaya)",
+      "Chăm-pa",
+      "Đại Việt",
+      "Lan Xang"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Sri Vi-giay-a kiểm soát tuyến hàng hải qua eo biển Ma-lắc-ca và vùng quần đảo Mã Lai - In-đô-nê-xi-a.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-012-003",
+    "grade": 6,
+    "lessonId": 12,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Ở lưu vực sông Mê Công, sự hợp nhất các tiểu quốc tiền thân dẫn tới sự hình thành vương quốc nào?",
+    "options": [
+      "Cam-pu-chia (thời kì Chân Lạp - Ăng-co)",
+      "Xiêm",
+      "Mi-an-ma",
+      "Bru-nây"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Quá trình thống nhất các trung tâm chính trị ở lưu vực Mê Công đặt nền móng cho vương quốc Cam-pu-chia.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-012-004",
+    "grade": 6,
+    "lessonId": 12,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Nền tảng kinh tế chủ yếu của các vương quốc phong kiến lục địa Đông Nam Á là gì?",
+    "options": [
+      "Nông nghiệp trồng lúa nước kết hợp thuỷ lợi",
+      "Khai thác dầu khí ngoài khơi",
+      "Chăn nuôi gia súc lớn trên thảo nguyên",
+      "Công nghiệp chế tạo máy"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Các lưu vực sông lớn tạo điều kiện canh tác lúa nước và xây dựng hệ thống kênh mương, hồ chứa.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-012-005",
+    "grade": 6,
+    "lessonId": 12,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Các vương quốc phong kiến hải đảo ở Đông Nam Á có thế mạnh nổi bật nào?",
+    "options": [
+      "Hàng hải, thương mại quốc tế và kiểm soát tuyến đường biển",
+      "Trồng lúa mì trên cao nguyên khô",
+      "Khai thác băng tuyết",
+      "Không có quan hệ ngoại thương"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Đội tàu buôn và vị trí eo biển giúp các vương quốc hải đảo tích luỹ của cải và ảnh hưởng.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-012-006",
+    "grade": 6,
+    "lessonId": 12,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Sự chuyển biến từ các quốc gia sơ kì sang vương quốc phong kiến thể hiện rõ nhất ở điểm nào?",
+    "options": [
+      "Phạm vi lãnh thổ mở rộng, bộ máy nhà nước chặt chẽ hơn và bản sắc văn hoá định hình rõ",
+      "Quay lại đời sống bầy người nguyên thuỷ",
+      "Xoá bỏ hoàn toàn tôn giáo và kiến trúc",
+      "Chỉ tồn tại các làng chài nhỏ lẻ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Tính tập quyền và khả năng huy động nguồn lực của các vương quốc tăng lên đáng kể.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-012-007",
+    "grade": 6,
+    "lessonId": 12,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao thuỷ lợi đóng vai trò sống còn đối với nhiều vương quốc lục địa Đông Nam Á?",
+    "options": [
+      "Điều tiết nước cho lúa nước trong bối cảnh khí hậu có mùa khô - mùa mưa rõ rệt",
+      "Ngăn chặn tàu thuyền cập cảng",
+      "Thay thế hoàn toàn nghề rèn sắt",
+      "Chỉ để làm cảnh cho cung điện"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Hệ thống hồ chứa, kênh dẫn giúp ổn định sản lượng lương thực và nuôi sống đô thị.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-012-008",
+    "grade": 6,
+    "lessonId": 12,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Đời sống tôn giáo của các vương quốc phong kiến Đông Nam Á giai đoạn này có đặc điểm gì?",
+    "options": [
+      "Đan xen giữa tín ngưỡng bản địa với Phật giáo và Hin-đu giáo",
+      "Chỉ có duy nhất một tôn giáo thống trị tuyệt đối mọi nơi",
+      "Bài trừ hoàn toàn mọi nghi lễ dân gian",
+      "Không có công trình đền tháp"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Sự dung hợp giữa yếu tố ngoại nhập và truyền thống địa phương tạo nên sắc thái riêng của khu vực.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-012-009",
+    "grade": 6,
+    "lessonId": 12,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi lập bảng phân loại các vương quốc Đông Nam Á (thế kỉ VII - X) theo không gian địa lí, hai nhóm chính là gì?",
+    "options": [
+      "Vương quốc lục địa và vương quốc hải đảo",
+      "Vương quốc Bắc Cực và vương quốc Nam Cực",
+      "Quốc gia công nghiệp và quốc gia hậu công nghiệp",
+      "Đế quốc sa mạc và liên bang đảo san hô"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Phân nhóm theo lục địa và hải đảo giúp làm rõ khác biệt về kinh tế và chiến lược.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 12",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-012-010",
+    "grade": 6,
+    "lessonId": 12,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Nếu đặt sự kiện bước ngoặt đầu thế kỉ X ở Việt Nam (chiến thắng Bạch Đằng 938) vào bức tranh khu vực, ý nghĩa lớn nhất là gì?",
+    "options": [
+      "Chấm dứt ách thống trị phương Bắc, khẳng định nền độc lập tự chủ của quốc gia phong kiến Việt Nam",
+      "Biến Việt Nam thành thuộc địa hải đảo",
+      "Chấm dứt hoàn toàn giao thương với Đông Nam Á",
+      "Thay đổi hệ thống sông ngòi miền Bắc"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Độc lập tự chủ tạo điều kiện để quốc gia dân tộc phát triển đồng hành cùng xu hướng khu vực.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 12",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]

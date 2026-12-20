@@ -18,13 +18,13 @@ npm run preview
 
 ## Trạng thái dữ liệu
 
-Mục lục bài học và ngân hàng câu hỏi chưa được xác minh nên mặc định để trống. Không thêm dữ liệu bài hoặc câu hỏi chưa đối chiếu sách giáo khoa chính thức.
+`src/data/` là nguồn dữ liệu duy nhất được ứng dụng sử dụng. Lớp 6 hiện có 20 bài Lịch sử và dữ liệu câu hỏi cho bài 1–20; dữ liệu Địa lý và các lớp khác chưa được trích xuất. Ứng dụng không đọc hoặc đồng bộ dữ liệu từ thư mục bên ngoài `src/data/`.
 
 ## Cấu hình dữ liệu
 
 ### Curriculum
 
-Thêm bài đã đối chiếu vào `src/data/curriculum.json`. Ví dụ:
+Mục lục và phân môn được khai báo trực tiếp tại `src/data/curriculum.json`. Lớp 6–9 dùng `subjects: ["lich-su", "dia-ly"]`, lớp 10–12 dùng `subjects: ["lich-su"]`. Mỗi bài có trường `subject` trùng một trong các phân môn của lớp. Ví dụ:
 
 ```json
 {
@@ -33,10 +33,12 @@ Thêm bài đã đối chiếu vào `src/data/curriculum.json`. Ví dụ:
     "textbook": "Lịch sử và Địa lí 6",
     "series": "Kết nối tri thức với cuộc sống",
     "edition": "2026",
+    "subjects": ["lich-su", "dia-ly"],
     "lessons": [
       {
         "id": "6-1",
         "grade": 6,
+        "subject": "lich-su",
         "lessonNumber": 1,
         "title": "Tên bài đã đối chiếu",
         "verified": true,
@@ -51,13 +53,14 @@ Thêm bài đã đối chiếu vào `src/data/curriculum.json`. Ví dụ:
 
 ### Ngân hàng câu hỏi
 
-Mỗi file `src/data/questions/grade6.json` đến `grade12.json` là một mảng câu hỏi. Ví dụ:
+Mỗi bài có một file riêng theo lớp và phân môn, ví dụ `src/data/questions/grade6/lich-su/lop-6-lich-su-bai-1.json`. File là mảng câu hỏi:
 
 ```json
 [
   {
     "id": "HIS-6-001-001",
     "grade": 6,
+    "subject": "lich-su",
     "lessonId": 1,
     "textbook": "KNTT",
     "edition": "2026",
@@ -75,6 +78,7 @@ Mỗi file `src/data/questions/grade6.json` đến `grade12.json` là một mả
 Điều kiện chạy:
 
 - `grade` trùng lớp của file.
+- `subject` trùng phân môn của thư mục (`lich-su` hoặc `dia-ly`).
 - `lessonId` trùng `lessonNumber` trong curriculum.
 - `textbook` bắt buộc là `KNTT`.
 - `options` có đúng 4 phần tử.
@@ -82,11 +86,31 @@ Mỗi file `src/data/questions/grade6.json` đến `grade12.json` là một mả
 - `verified` bắt buộc là `true`.
 - Mỗi bài mục tiêu có 10 câu: 5 nhận biết, 3 thông hiểu, 2 vận dụng.
 
+### Cập nhật và nạp dữ liệu
+
+```bash
+npm run update:data
+npm run dev
+```
+
+`npm run dev` và `npm run build` tự chạy script cập nhật metadata từ `src/data/`: tính lại số câu hợp lệ theo lớp/phân môn trong curriculum và phiên bản dữ liệu. Khi thêm lớp hoặc bài, cập nhật `src/data/curriculum.json` và tạo file theo quy ước `src/data/questions/gradeN/{lich-su|dia-ly}/lop-{lớp}-{phân-môn}-bai-{bài}.json`.
+
+QuestionService dùng `import.meta.glob` với import động; trang danh sách chỉ dùng số lượng trong curriculum. Tệp câu hỏi của một bài chỉ được tải khi mở modal luyện tập bài đó; ôn tập khoảng bài chỉ tải các file trong phạm vi. Các bài chưa có dữ liệu hiện số câu 0 và bị khóa.
+
 ## Route SPA
 
 - `/`
-- `/grade/:grade`
-- `/quiz/:grade/:lesson`
-- `/quiz/:grade/range`
+- `/grade/:grade` (chọn phân môn ở lớp 6–9; vào Lịch sử ở lớp 10–12)
+- `/grade/:grade/:subject` (danh sách bài)
+- `/grade/:grade/:subject/bai-:lesson` (quiz theo bài)
+- `/grade/:grade/:subject/on-tap` (quiz ôn tập)
 - `/result`
 - `/*` hiển thị trang Không tìm thấy
+
+## Quản lý câu hỏi
+
+Header có mục **Quản lý Câu hỏi**. Đăng nhập bằng username `admin`, password `123456`; phiên đăng nhập chỉ tồn tại trong tab trình duyệt. Trang quản trị cho phép chọn lớp/phân môn/bài, thêm/sửa/xóa bản nháp và lưu cả mảng câu hỏi vào file `lop-{lớp}-{phân-môn}-bai-{bài}.json`.
+
+Trên Chrome/Edge ở localhost, nút **LƯU JSON** mở hộp thoại để chọn/ghi file trong `src/data/questions/gradeN/{lich-su|dia-ly}/`. Trình duyệt không hỗ trợ File System Access API sẽ tải JSON; hãy chép file tải về vào đúng thư mục phân môn. Các thay đổi trong ứng dụng được áp dụng ngay.
+
+**Lưu ý bảo mật:** thông tin đăng nhập được kiểm tra ở frontend nên chỉ phù hợp công cụ nội bộ/local. Không triển khai trang này lên website công khai nếu cần kiểm soát truy cập thực sự.

@@ -3,22 +3,24 @@ import { quizStore } from "../../store/quizStore.js";
 import { navigate } from "../../router/index.js";
 import { ProgressBar } from "../../components/ProgressBar/ProgressBar.js";
 import { QuestionCard } from "../../components/QuestionCard/QuestionCard.js";
+import { getSubjectLabel } from "../../services/curriculumService.js";
+import { getSubjectPath } from "../../router/routes.js";
 
 export function renderQuiz(container) {
   const question = quizStore.activeQuestions[quizStore.currentIndex];
   const section = document.createElement("section");
   section.className = "quiz-card";
   section.innerHTML = `
-    <div class="quiz-head"><div class="quiz-meta"><span class="pill">Câu ${quizStore.currentIndex + 1}/${quizStore.activeQuestions.length}</span><span class="pill">Lớp ${quizStore.scope.grade} • ${quizStore.scope.label}</span></div><span class="pill">Điểm: ${quizStore.score}</span></div>
+    <div class="quiz-head"><div class="quiz-meta"><span class="pill">Câu ${quizStore.currentIndex + 1}/${quizStore.activeQuestions.length}</span><span class="pill">Lớp ${quizStore.scope.grade} • ${getSubjectLabel(quizStore.scope.subject)} • ${quizStore.scope.label}</span></div><span class="pill">Điểm: ${quizStore.score}</span></div>
     ${ProgressBar()}
-    <div class="category">${question.category || "Lịch sử"}</div>
+    <div class="category">${question.category || getSubjectLabel(quizStore.scope.subject)}</div>
     <h2 class="question-text">${question.question}</h2>
     <div id="question-slot"></div>
     <div class="feedback" role="status" aria-live="polite"><div class="feedback-title"></div><p></p></div>
     <div class="next-row"><button class="btn btn-secondary" type="button" data-back>QUAY LẠI BÀI</button><button class="btn btn-primary" type="button" data-next hidden>${quizStore.currentIndex === quizStore.activeQuestions.length - 1 ? "XEM KẾT QUẢ" : "CÂU TIẾP THEO"}</button></div>`;
   const slot = section.querySelector("#question-slot");
   slot.appendChild(QuestionCard(question, (selectedIndex, selectedButton) => selectAnswer(section, selectedIndex, selectedButton)));
-  section.querySelector("[data-back]").addEventListener("click", () => navigate(`/grade/${quizStore.scope.grade}`));
+  section.querySelector("[data-back]").addEventListener("click", () => navigate(getSubjectPath(quizStore.scope.grade, quizStore.scope.subject)));
   section.querySelector("[data-next]").addEventListener("click", () => {
     if (!quizStore.answered) return;
     if (quizStore.currentIndex < quizStore.activeQuestions.length - 1) {

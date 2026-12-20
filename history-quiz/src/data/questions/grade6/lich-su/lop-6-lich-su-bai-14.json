@@ -1,0 +1,202 @@
+[
+  {
+    "id": "HIS-6-014-001",
+    "grade": 6,
+    "lessonId": 14,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Nhà nước Văn Lang ra đời trên cơ sở văn hoá khảo cổ tiêu biểu nào?",
+    "options": [
+      "Văn hoá Đông Sơn",
+      "Văn hoá Óc Eo",
+      "Văn hoá Sa Huỳnh",
+      "Văn hoá Sơn Vi"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Văn hoá Đông Sơn với nghề nông lúa nước và đúc đồng phát triển rực rỡ là nền tảng của Văn Lang - Âu Lạc.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 14",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-014-002",
+    "grade": 6,
+    "lessonId": 14,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Kinh đô của nhà nước Văn Lang đặt ở đâu?",
+    "options": [
+      "Phong Châu (Phú Thọ)",
+      "Cổ Loa (Hà Nội)",
+      "Hoa Lư (Ninh Bình)",
+      "Thăng Long (Hà Nội)"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Vùng Phong Châu (đất Tổ Phú Thọ) là trung tâm chính trị của các Vua Hùng.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 14",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-014-003",
+    "grade": 6,
+    "lessonId": 14,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Ai là người lập ra nhà nước Âu Lạc và đóng đô ở Cổ Loa?",
+    "options": [
+      "Thục Phán (An Dương Vương)",
+      "Hùng Vương thứ nhất",
+      "Triệu Đà",
+      "Mai Thúc Loan"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Khoảng năm 208 TCN, Thục Phán hợp nhất Lạc Việt và Âu Việt lập nên nước Âu Lạc.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 14",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-014-004",
+    "grade": 6,
+    "lessonId": 14,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Hiện vật khảo cổ tiêu biểu phản ánh đời sống vật chất và tinh thần của cư dân Văn Lang - Âu Lạc là gì?",
+    "options": [
+      "Trống đồng Đông Sơn",
+      "Bia đá Chăm-pa",
+      "Tiền giấy thời Lý",
+      "Gốm men ngọc thời Minh"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Hoa văn trên trống đồng khắc hoạ nhà sàn, lễ hội, trang phục, thuyền chiến và nhịp sống cộng đồng.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 14",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-014-005",
+    "grade": 6,
+    "lessonId": 14,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Vũ khí nổi tiếng gắn với quân đội nước Âu Lạc là gì?",
+    "options": [
+      "Nỏ bắn nhiều mũi tên đồng (nỏ Cổ Loa)",
+      "Đại bác thần công",
+      "Kiếm thép Damascus",
+      "Cung tên thuỷ tinh"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Hàng vạn mũi tên đồng tìm thấy ở Cầu Vực - Cổ Loa minh chứng cho kĩ thuật quân sự của Âu Lạc.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 14",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-014-006",
+    "grade": 6,
+    "lessonId": 14,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Nhu cầu cấp thiết nào thúc đẩy sự liên kết cộng đồng và hình thành nhà nước Văn Lang?",
+    "options": [
+      "Trị thuỷ, làm thuỷ lợi phục vụ lúa nước và chống giặc ngoại xâm",
+      "Mở rộng thuộc địa sang châu Âu",
+      "Phát triển ngân hàng thương mại",
+      "Khai thác vàng ròng ở sa mạc"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Quản lí đê điều, kênh mương và quốc phòng đòi hỏi tổ chức thống nhất trên lưu vực sông Hồng.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 14",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-014-007",
+    "grade": 6,
+    "lessonId": 14,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Điểm phát triển nổi bật của Âu Lạc so với Văn Lang là gì?",
+    "options": [
+      "Mở rộng quy mô liên kết tộc người, dời đô về Cổ Loa với thành luỹ kiên cố và vũ khí tiến bộ hơn",
+      "Thu hẹp lãnh thổ về một thung lũng nhỏ",
+      "Bỏ hẳn nghề trồng lúa nước",
+      "Chuyển sang chế độ thuộc địa"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thành Cổ Loa và vũ khí đồng cho thấy bước phát triển mới về quốc phòng và tổ chức nhà nước.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 14",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-014-008",
+    "grade": 6,
+    "lessonId": 14,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Tổ chức nhà nước Văn Lang - Âu Lạc có đặc điểm gì về mức độ quản lí?",
+    "options": [
+      "Còn đơn giản, đứng đầu là vua (Hùng Vương/An Dương Vương), dưới có Lạc hầu, Lạc tướng, Bồ chính",
+      "Đã có hiến pháp thành văn và nghị viện lưỡng viện",
+      "Phân chia thành hàng trăm tỉnh tự trị độc lập hoàn toàn",
+      "Không có người đứng đầu"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Bộ máy sơ khai dựa nhiều vào quan hệ dòng tộc và làng xã tự quản.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 14",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-014-009",
+    "grade": 6,
+    "lessonId": 14,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi giải thích ý nghĩa của Tín ngưỡng thờ cúng Hùng Vương đối với dân tộc Việt Nam, luận điểm nào sát nhất?",
+    "options": [
+      "Bồi đắp tinh thần đoàn kết, ý thức cội nguồn và trách nhiệm bảo vệ đất nước",
+      "Thay thế hoàn toàn việc nghiên cứu khảo cổ học",
+      "Chỉ dành cho cư dân tỉnh Phú Thọ",
+      "Giới hạn trong phạm vi gia đình"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Tín ngưỡng cội nguồn tạo sợi dây gắn kết cộng đồng qua nhiều thế hệ.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 14",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-014-010",
+    "grade": 6,
+    "lessonId": 14,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Nếu làm bài giới thiệu Khu di tích Cổ Loa, em nên nêu cặp giá trị nào để làm rõ tầm vóc của Âu Lạc?",
+    "options": [
+      "Kiến trúc phòng thủ vòng thành độc đáo và di vật mũi tên đồng gắn với lịch sử giữ nước",
+      "Hệ thống đường sắt cao tốc và nhà chọc trời",
+      "Bia đá khắc chữ Latinh cổ",
+      "Lăng mộ Pha-ra-ông"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thành luỹ và vũ khí cổ là chứng cứ vật chất tiêu biểu cho thời kì dựng nước - giữ nước đầu tiên.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 14",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]

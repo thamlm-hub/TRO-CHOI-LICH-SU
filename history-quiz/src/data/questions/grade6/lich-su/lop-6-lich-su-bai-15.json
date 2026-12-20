@@ -1,0 +1,202 @@
+[
+  {
+    "id": "HIS-6-015-001",
+    "grade": 6,
+    "lessonId": 15,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Mục tiêu xuyên suốt trong chính sách cai trị của các triều đại phong kiến phương Bắc đối với Âu Lạc - Giao Châu là gì?",
+    "options": [
+      "Vơ vét kinh tế, đồng hoá văn hoá và biến đất ta thành quận, huyện của họ",
+      "Hỗ trợ phát triển công nghiệp độc lập cho người Việt",
+      "Bảo tồn nguyên vẹn tiếng nói và phong tục bản địa",
+      "Trao quyền tự trị hoàn toàn cho các làng xã"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Chính quyền đô hộ kết hợp áp bức hành chính, bóc lột thuế khoá với đồng hoá dân tộc.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-015-002",
+    "grade": 6,
+    "lessonId": 15,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Về hành chính, chính quyền phương Bắc chia nước ta thành các đơn vị nào trong thời kì Bắc thuộc?",
+    "options": [
+      "Quận, huyện (sau có châu, phủ)",
+      "Bang, hạt tự trị",
+      "Công quốc, lãnh địa",
+      "Tỉnh liên bang"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Việc sáp nhập thành quận, huyện nhằm xoá bỏ tên nước cũ và siết chặt kiểm soát.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-015-003",
+    "grade": 6,
+    "lessonId": 15,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Hình thức bóc lột kinh tế nặng nề nhất của chính quyền đô hộ là gì?",
+    "options": [
+      "Đặt ra nhiều thứ thuế (ruộng đất, muối, sắt...) và cống nạp sản vật quý",
+      "Miễn thuế vĩnh viễn cho nông dân",
+      "Trợ cấp lương thực miễn phí cho mọi làng",
+      "Xoá bỏ lao dịch"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thuế khoá, lao dịch và cống nạp dồn gánh nặng lên đời sống cư dân nông nghiệp.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-015-004",
+    "grade": 6,
+    "lessonId": 15,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Biểu hiện rõ nhất của chính sách đồng hoá văn hoá thời Bắc thuộc là gì?",
+    "options": [
+      "Bắt dân ta học chữ Hán, theo phong tục, luật lệ phương Bắc và đưa người Hán sang ở lẫn",
+      "Khuyến khích dùng chữ Nôm trong chiếu chỉ",
+      "Cấm mọi hoạt động thương mại",
+      "Đưa dân Âu Lạc sang cai quản Trung Hoa"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Đồng hoá nhằm làm mai một ý thức tộc người và truyền thống văn hoá Việt.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-015-005",
+    "grade": 6,
+    "lessonId": 15,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Độc quyền nào về kinh tế thường được chính quyền phương Bắc nắm giữ để kiểm soát đời sống người Việt?",
+    "options": [
+      "Độc quyền về muối và sắt",
+      "Độc quyền về cao su",
+      "Độc quyền về cà phê",
+      "Độc quyền về điện ảnh"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Muối thiết yếu cho sức khoẻ và sắt quan trọng cho nông cụ, vũ khí nên bị kiểm soát chặt.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-015-006",
+    "grade": 6,
+    "lessonId": 15,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Dưới tác động của cai trị phương Bắc, xã hội Âu Lạc chuyển biến như thế nào?",
+    "options": [
+      "Tầng lớp quý tộc cũ suy giảm quyền lực, hình thành bộ máy quan lại đô hộ và phân hoá sâu sắc hơn",
+      "Xoá bỏ hoàn toàn làng xã",
+      "Trở thành xã hội công nghiệp hiện đại",
+      "Không có thay đổi nào về tầng lớp xã hội"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Quyền cai quản cấp cao bị tước đoạt, trong khi mâu thuẫn giữa dân bản địa và chính quyền đô hộ gay gắt hơn.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-015-007",
+    "grade": 6,
+    "lessonId": 15,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao chính sách đồng hoá không xoá sổ được dân tộc Việt Nam sau hàng nghìn năm Bắc thuộc?",
+    "options": [
+      "Cộng đồng làng xã bền chặt, văn hoá bản địa ăn sâu và tinh thần đấu tranh kiên cường",
+      "Do chính quyền phương Bắc không bao giờ đặt quan cai trị",
+      "Do dân cư không có quan hệ với nhau",
+      "Do không có chữ viết nào tồn tại ở khu vực"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Cấu trúc làng xã và ý thức cội nguồn đóng vai trò 'pháo đài' bảo vệ bản sắc.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-015-008",
+    "grade": 6,
+    "lessonId": 15,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Bên cạnh hậu quả nặng nề, thời kì này có yếu tố khách quan nào diễn ra trong sản xuất?",
+    "options": [
+      "Giao lưu kĩ thuật canh tác, công cụ sắt và một số nghề thủ công có sự tiếp xúc",
+      "Mất hoàn toàn nghề trồng lúa",
+      "Không có bất kì công cụ kim loại nào",
+      "Dân số giảm về 0"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Cần phân biệt rõ bản chất bóc lột, đồng hoá của ách cai trị với những biến đổi khách quan trong đời sống kinh tế - xã hội.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-015-009",
+    "grade": 6,
+    "lessonId": 15,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi lập bảng tóm tắt chính sách cai trị thời Bắc thuộc, em nên chia thành các cột nào để dễ đối chiếu?",
+    "options": [
+      "Chính trị - hành chính, kinh tế, văn hoá - xã hội và biểu hiện/hậu quả",
+      "Thời tiết, thuỷ triều, múi giờ, dân số đô thị",
+      "Giá vàng, tỉ giá, lãi suất, chứng khoán",
+      "Tên phim, diễn viên, đạo diễn, năm chiếu"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Phân cột theo lĩnh vực giúp thấy tính hệ thống của chính sách đô hộ.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-015-010",
+    "grade": 6,
+    "lessonId": 15,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Nếu giải thích nguyên nhân bùng nổ các cuộc khởi nghĩa lớn thời Bắc thuộc, luận điểm nào trọng tâm nhất?",
+    "options": [
+      "Ách áp bức, bóc lột khốc liệt và âm mưu đồng hoá khơi dậy khát vọng độc lập của người Việt",
+      "Thiếu hụt các cuộc thi thể thao",
+      "Mâu thuẫn về bản quyền xuất bản",
+      "Thay đổi lịch dương sang lịch âm"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Mâu thuẫn dân tộc sâu sắc là động lực trực tiếp dẫn tới các cuộc đấu tranh giành lại quyền tự chủ.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 15",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]

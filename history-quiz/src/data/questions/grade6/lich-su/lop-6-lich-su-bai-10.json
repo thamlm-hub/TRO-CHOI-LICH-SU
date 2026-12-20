@@ -1,0 +1,202 @@
+[
+  {
+    "id": "HIS-6-010-001",
+    "grade": 6,
+    "lessonId": 10,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Hy Lạp và La Mã cổ đại hình thành chủ yếu ở khu vực biển nào?",
+    "options": [
+      "Địa Trung Hải",
+      "Biển Đỏ",
+      "Biển Ban-tích",
+      "Biển Nhật Bản"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Văn minh Hy Lạp và La Mã cổ đại là hai nền văn minh tiêu biểu của khu vực Địa Trung Hải.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-010-002",
+    "grade": 6,
+    "lessonId": 10,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Hình thức tổ chức chính trị phổ biến của Hy Lạp cổ đại là gì?",
+    "options": [
+      "Nhà nước thành bang",
+      "Đế chế du mục",
+      "Chế độ thị tộc mẫu hệ",
+      "Công xã nông thôn"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Mỗi thành bang (như A-ten, Xpác) có lãnh thổ, chính quyền và luật lệ riêng.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-010-003",
+    "grade": 6,
+    "lessonId": 10,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Thành bang nào ở Hy Lạp cổ đại nổi tiếng với nền dân chủ chủ nô?",
+    "options": [
+      "A-ten",
+      "Ba-bi-lon",
+      "Mê-mít",
+      "Trường An"
+    ],
+    "correctAnswer": 0,
+    "explanation": "A-ten là đại diện tiêu biểu cho thể chế dân chủ cổ đại (dù quyền công dân chưa bao trùm nô lệ, phụ nữ).",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-010-004",
+    "grade": 6,
+    "lessonId": 10,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Công trình kiến trúc tiêu biểu gắn với La Mã cổ đại là gì?",
+    "options": [
+      "Đấu trường Cô-li-dê",
+      "Vạn Lý Trường Thành",
+      "Kim tự tháp Kê-ốp",
+      "Chùa Một Cột"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Đấu trường Cô-li-dê thể hiện trình độ kĩ thuật vòm và quy mô xây dựng của La Mã.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-010-005",
+    "grade": 6,
+    "lessonId": 10,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Đền Pác-tê-nông (Parthenon) nằm ở thành bang nào?",
+    "options": [
+      "A-ten (Hy Lạp)",
+      "Rô-ma (Ý)",
+      "Luân Đôn (Anh)",
+      "Pa-ri (Pháp)"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Đền Pác-tê-nông là kiệt tác kiến trúc cổ điển trên đồi A-crô-pôn ở A-ten.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-010-006",
+    "grade": 6,
+    "lessonId": 10,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Điều kiện tự nhiên Địa Trung Hải thuận lợi nhất cho hoạt động kinh tế nào của Hy Lạp và La Mã?",
+    "options": [
+      "Thủ công nghiệp, hàng hải và giao thương đường biển",
+      "Trồng lúa nước ngập sâu trên đồng bằng châu thổ lớn",
+      "Chăn nuôi tuần lộc vùng băng giá",
+      "Khai thác rừng mưa nhiệt đới"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Đất canh tác hạn chế nhưng nhiều vịnh, cảng biển thúc đẩy đóng tàu, buôn bán và trao đổi.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-010-007",
+    "grade": 6,
+    "lessonId": 10,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao nói nền dân chủ ở A-ten cổ đại còn có hạn chế?",
+    "options": [
+      "Quyền công dân không dành cho nô lệ, phụ nữ và ngoại kiều",
+      "Không có đại hội công dân",
+      "Mọi quyết định đều do một vua chuyên chế ban hành",
+      "Không có luật pháp"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Dân chủ cổ đại đặt trên nền tảng xã hội chiếm hữu nô lệ nên phạm vi công dân bị thu hẹp.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-010-008",
+    "grade": 6,
+    "lessonId": 10,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Di sản nào của La Mã cổ đại vẫn ảnh hưởng sâu sắc đến thế giới hiện đại?",
+    "options": [
+      "Chữ cái La-tinh, hệ thống pháp luật và kiến trúc cầu đường",
+      "Chữ giáp cốt và bói mai rùa",
+      "Hệ thống đẳng cấp Va-na",
+      "Chế độ thái ấp phong kiến"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Chữ La-tinh, tư duy pháp lí và kĩ thuật xây dựng là trụ cột di sản La Mã.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-010-009",
+    "grade": 6,
+    "lessonId": 10,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi giải thích nguồn gốc tên gọi Thế vận hội Ô-lim-pích hiện đại, em liên hệ tới sự kiện nào?",
+    "options": [
+      "Đại hội thể thao cổ đại tổ chức ở Hy Lạp",
+      "Lễ hội thu hoạch ở sông Nin",
+      "Khoa thi Tiến sĩ ở Văn Miếu",
+      "Hội nghị thành bang Lưỡng Hà"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thế vận hội hiện đại kế thừa truyền thống thi đấu thể thao và tinh thần hoà bình của Hy Lạp cổ đại.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 10",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-010-010",
+    "grade": 6,
+    "lessonId": 10,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Nếu so sánh nhanh nền tảng kinh tế của văn minh phương Đông cổ đại (Ai Cập, Lưỡng Hà, Trung Quốc) với Hy Lạp - La Mã, điểm khác biệt chính là gì?",
+    "options": [
+      "Phương Đông thiên về nông nghiệp lưu vực sông; Hy Lạp - La Mã nổi bật về thủ công nghiệp và thương mại biển",
+      "Phương Đông không có nông nghiệp",
+      "Hy Lạp - La Mã không dùng tiền xu",
+      "Cả hai giống hệt nhau về địa hình"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Sự khác biệt về điều kiện tự nhiên tạo nên thế mạnh kinh tế đặc trưng giữa hai nhóm văn minh.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 10",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]

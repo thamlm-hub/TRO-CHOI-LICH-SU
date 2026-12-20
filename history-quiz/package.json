@@ -4,7 +4,10 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "update:data": "node scripts/updateDataManifest.js",
+    "predev": "npm run update:data",
     "dev": "vite",
+    "prebuild": "npm run update:data",
     "build": "vite build",
     "preview": "vite preview"
   },

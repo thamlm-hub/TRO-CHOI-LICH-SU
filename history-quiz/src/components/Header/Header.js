@@ -1,5 +1,6 @@
 import "./Header.css";
 import { navigate } from "../../router/index.js";
+import { isAdminAuthenticated } from "../../services/adminAuthService.js";
 
 export function renderHeader(container) {
   container.insertAdjacentHTML("afterbegin", `
@@ -11,8 +12,12 @@ export function renderHeader(container) {
       <button class="theme-toggle" type="button" aria-label="Chuyển giao diện">
         <span class="theme-icon" aria-hidden="true">🌙</span><span class="theme-text">Dark</span>
       </button>
+      <button class="admin-link" type="button">Quản lý Câu hỏi</button>
     </header>`);
   container.querySelector(".brand").addEventListener("click", () => navigate("/"));
+  container.querySelector(".admin-link").addEventListener("click", () => {
+    navigate(isAdminAuthenticated() ? "/admin/questions" : "/admin/login");
+  });
   const saved = (() => { try { return localStorage.getItem("historyTheme") || "dark"; } catch { return "dark"; } })();
   applyTheme(saved);
   container.querySelector(".theme-toggle").addEventListener("click", () => {

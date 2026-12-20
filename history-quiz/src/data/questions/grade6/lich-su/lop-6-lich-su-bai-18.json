@@ -1,0 +1,202 @@
+[
+  {
+    "id": "HIS-6-018-001",
+    "grade": 6,
+    "lessonId": 18,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Sự kiện mở đầu cho cục diện tự chủ của người Việt đầu thế kỉ X là cuộc nổi dậy của ai vào năm 905?",
+    "options": [
+      "Khúc Thừa Dụ",
+      "Ngô Quyền",
+      "Dương Đình Nghệ",
+      "Lý Thường Kiệt"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Năm 905, Khúc Thừa Dụ đánh chiếm thành Tống Bình, giành quyền tự chủ trên thực tế.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 18",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-018-002",
+    "grade": 6,
+    "lessonId": 18,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Chiến thắng Bạch Đằng do Ngô Quyền lãnh đạo diễn ra vào năm nào?",
+    "options": [
+      "Năm 938",
+      "Năm 905",
+      "Năm 931",
+      "Năm 981"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Cuối năm 938, quân dân ta đánh bại quân Nam Hán trên sông Bạch Đằng.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 18",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-018-003",
+    "grade": 6,
+    "lessonId": 18,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Đạo quân xâm lược nào bị Ngô Quyền đánh bại trên sông Bạch Đằng năm 938?",
+    "options": [
+      "Quân Nam Hán",
+      "Quân Mông - Nguyên",
+      "Quân Tống",
+      "Quân Thanh"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Lợi dụng cơ hội nội bộ phương Bắc rối ren, quân Nam Hán kéo sang xâm lược và bị đánh tan.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 18",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-018-004",
+    "grade": 6,
+    "lessonId": 18,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Cách đánh độc đáo nổi tiếng của Ngô Quyền trên sông Bạch Đằng là gì?",
+    "options": [
+      "Bố trí bãi cọc gỗ ngầm (có bịt sắt) kết hợp thuỷ triều để nhử địch vào trận địa",
+      "Xây tường thành đá chắn ngang toàn bộ cửa biển",
+      "Dùng pháo binh đặt trên đồi cao",
+      "Đốt cháy toàn bộ rừng ven sông trước khi địch tới"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Kế sách cắm cọc tận dụng thuỷ triều phá vỡ đội hình chiến thuyền của quân Nam Hán.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 18",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-018-005",
+    "grade": 6,
+    "lessonId": 18,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Sau chiến thắng Bạch Đằng (938), Ngô Quyền xưng vương và đóng đô ở đâu?",
+    "options": [
+      "Cổ Loa",
+      "Thăng Long",
+      "Phú Xuân",
+      "Tây Đô"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Năm 939, Ngô Quyền xưng vương, chọn Cổ Loa làm kinh đô, mở ra kỉ nguyên độc lập lâu dài.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 18",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-018-006",
+    "grade": 6,
+    "lessonId": 18,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao chiến thắng Bạch Đằng năm 938 được coi là bước ngoặt lịch sử vĩ đại?",
+    "options": [
+      "Chấm dứt hơn một nghìn năm Bắc thuộc, mở ra thời kì độc lập, tự chủ của dân tộc",
+      "Đưa nước ta trở thành chư hầu của Nam Hán",
+      "Chấm dứt hoàn toàn giao thương đường biển",
+      "Chuyển kinh đô vào tận Nam Bộ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thắng lợi quân sự tạo nền tảng chính trị vững chắc cho các triều đại phong kiến độc lập sau này.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 18",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-018-007",
+    "grade": 6,
+    "lessonId": 18,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Bối cảnh lịch sử nào tạo thuận lợi cho họ Khúc và Ngô Quyền giành, giữ nền tự chủ đầu thế kỉ X?",
+    "options": [
+      "Nhà Đường suy sụp, phương Bắc phân liệt và nội lực đấu tranh của người Việt đã tích luỹ lâu dài",
+      "Phương Bắc bước vào thời kì thịnh trị nhất",
+      "Nước ta không còn bất kì mối đe doạ quân sự nào",
+      "Các nước láng giềng cùng liên minh viện trợ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thời cơ khách quan kết hợp với sự chuẩn bị chủ quan làm nên bước ngoặt.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 18",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-018-008",
+    "grade": 6,
+    "lessonId": 18,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Việc Ngô Quyền chọn lại Cổ Loa làm kinh đô năm 939 có ý nghĩa gì?",
+    "options": [
+      "Khẳng định sự tiếp nối truyền thống dựng nước - giữ nước từ thời Âu Lạc",
+      "Chứng tỏ không còn địa điểm nào khác ở đồng bằng",
+      "Nhằm phục vụ khai thác mỏ than",
+      "Xoá bỏ ký ức về các Vua Hùng"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Cổ Loa là biểu tượng của chủ quyền dân tộc lâu đời.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 18",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-018-009",
+    "grade": 6,
+    "lessonId": 18,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi phân tích nghệ thuật quân sự của Ngô Quyền, yếu tố nào cho thấy sự am hiểu quy luật tự nhiên?",
+    "options": [
+      "Tính toán chính xác con nước lên - xuống của thuỷ triều trên sông Bạch Đằng",
+      "Sử dụng vệ tinh dự báo bão",
+      "Xây đập thuỷ điện thượng nguồn",
+      "Chỉ tác chiến vào mùa đông khô hạn"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Kết hợp địa hình sông biển với nhịp thuỷ triều nhân bội sức mạnh của quân ta.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 18",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-018-010",
+    "grade": 6,
+    "lessonId": 18,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Nếu làm bài thuyết trình nối tiếp giữa Bài 14 (Âu Lạc) và Bài 18 (Ngô Quyền), chủ đề nào bao quát nhất?",
+    "options": [
+      "Sức sống của truyền thống dựng nước và giữ nước qua thử thách nghìn năm",
+      "Sự phát triển của đô thị công nghiệp thế kỉ XX",
+      "Lịch sử các cuộc thám hiểm đại dương châu Âu",
+      "Sự hình thành chữ tượng hình Ai Cập"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Cổ Loa - Bạch Đằng thể hiện sự kế thừa liên tục của ý chí độc lập dân tộc.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 18",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]

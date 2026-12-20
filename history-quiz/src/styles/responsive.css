@@ -3,9 +3,9 @@
 }
 @media(max-width:620px) {
   .app { width:calc(100% - 24px); padding:20px 0; }
-  .grade-grid,.lesson-grid,.answers,.stats,.range-fields { grid-template-columns:1fr !important; }
-  .brand-name { max-width:190px;font-size:14px; }
+  .grade-grid,.lesson-grid,.subject-grid,.answers,.stats,.range-fields { grid-template-columns:1fr !important; }
   .theme-toggle { min-width:84px; }
+  .admin-link { min-height:38px;padding:0 10px;font-size:12px; }
   .page-head { align-items:flex-start; }
   .lesson-toolbar { flex-direction:column; }
   .modal-actions { display:grid;grid-template-columns:1fr 1fr; }

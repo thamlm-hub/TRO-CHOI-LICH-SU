@@ -1,0 +1,402 @@
+[
+  {
+    "id": "HIS-6-003-001",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Âm lịch là hệ lịch được tính theo chu kì chuyển động nào?",
+    "options": [
+      "Chu kì chuyển động của Mặt Trăng quanh Trái Đất",
+      "Chu kì chuyển động của Trái Đất quanh Mặt Trời",
+      "Chu kì tự quay của Mặt Trời",
+      "Chu kì thủy triều Đại Tây Dương"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Âm lịch tính theo chu kì chuyển động của Mặt Trăng quanh Trái Đất.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-002",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Dương lịch là hệ lịch được tính theo chu kì chuyển động nào?",
+    "options": [
+      "Chu kì chuyển động của Trái Đất quanh Mặt Trời",
+      "Chu kì chuyển động của Mặt Trăng quanh Trái Đất",
+      "Chu kì mọc - lặn của sao Hỏa",
+      "Chu kì đổi mùa của gió mùa"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Dương lịch tính theo chu kì chuyển động của Trái Đất quanh Mặt Trời.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-003",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Công lịch lấy mốc thời gian nào làm năm đầu tiên của Công nguyên?",
+    "options": [
+      "Năm ra đời của Chúa Giê-su",
+      "Năm lập nước Âu Lạc",
+      "Năm chiến thắng Bạch Đằng",
+      "Năm phát minh ra giấy"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Công lịch lấy năm ra đời của Chúa Giê-su làm năm đầu tiên của Công nguyên.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-004",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Một thập kỉ gồm bao nhiêu năm?",
+    "options": [
+      "10 năm",
+      "100 năm",
+      "1 000 năm",
+      "50 năm"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thập kỉ là khoảng thời gian 10 năm.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-005",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Một thế kỉ gồm bao nhiêu năm?",
+    "options": [
+      "100 năm",
+      "10 năm",
+      "1 000 năm",
+      "200 năm"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thế kỉ là khoảng thời gian 100 năm.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-006",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Một thiên niên kỉ gồm bao nhiêu năm?",
+    "options": [
+      "1 000 năm",
+      "100 năm",
+      "10 000 năm",
+      "500 năm"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thiên niên kỉ là khoảng thời gian 1 000 năm.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-007",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Trong Hình 2 (Bài 3), dụng cụ nào KHÔNG thuộc nhóm đồng hồ đo thời gian của người xưa được minh họa?",
+    "options": [
+      "Đồng hồ cát",
+      "Đồng hồ nước",
+      "Đồng hồ mặt trời",
+      "Đồng hồ nguyên tử"
+    ],
+    "correctAnswer": 3,
+    "explanation": "Hình 2 minh họa đồng hồ cát, đồng hồ nước và đồng hồ mặt trời.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, Hình 2, tr. 14",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-008",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Ở Việt Nam hiện nay, loại lịch nào được dùng chính thức trong các cơ quan và văn bản nhà nước?",
+    "options": [
+      "Công lịch",
+      "Âm lịch",
+      "Lịch La Mã cổ",
+      "Lịch thiên văn cổ Ai Cập"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Công lịch được dùng chính thức trong cơ quan và văn bản nhà nước ở Việt Nam.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-009",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Khoảng năm nào Thục Phán lập ra nước Âu Lạc theo câu hỏi Luyện tập (Bài 3)?",
+    "options": [
+      "Khoảng năm 208 TCN",
+      "Khoảng năm 938",
+      "Khoảng năm 40",
+      "Khoảng năm 542"
+    ],
+    "correctAnswer": 0,
+    "explanation": "SGK nêu Thục Phán lập ra nước Âu Lạc vào khoảng năm 208 TCN.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-010",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "recognition",
+    "question": "Viết tắt 'TCN' trong lịch sử có nghĩa là gì?",
+    "options": [
+      "Trước Công nguyên",
+      "Thời đại Cộng hòa mới",
+      "Thế kỉ Công nguyên",
+      "Trung tâm Công nghệ"
+    ],
+    "correctAnswer": 0,
+    "explanation": "TCN là viết tắt của Trước Công nguyên.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-011",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao trên tờ lịch treo tường ở Việt Nam thường in cả ngày dương lịch và ngày âm lịch?",
+    "options": [
+      "Vì Công lịch dùng chính thức trong nhà nước còn âm lịch vẫn phổ biến rộng rãi trong nhân dân",
+      "Vì hai hệ lịch có cùng số ngày trong mọi tháng",
+      "Vì người Việt không sử dụng dương lịch trong sinh hoạt",
+      "Vì để trang trí cho đẹp hơn"
+    ],
+    "correctAnswer": 0,
+    "explanation": "SGK giải thích trên tờ lịch in cả hai loại lịch do tính phổ biến song song của Công lịch và âm lịch.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-012",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Vì sao cần xác định thời gian khi nghiên cứu và dựng lại lịch sử?",
+    "options": [
+      "Để sắp xếp các sự kiện theo đúng trình tự quá khứ và hiểu mối liên hệ nhân - quả",
+      "Để biến các sự kiện cổ đại thành hiện đại",
+      "Để xóa bỏ các mốc trước Công nguyên",
+      "Để giảm bớt số lượng tư liệu cần đọc"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Lịch sử diễn ra theo trình tự thời gian nên cần sắp xếp đúng trật tự để hiểu và dựng lại.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 14",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-013",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Cách tính khoảng cách năm từ một mốc TCN đến năm hiện tại (sau Công nguyên) là gì?",
+    "options": [
+      "Lấy số năm TCN cộng với năm hiện tại (lưu ý không có năm 0 trong Công lịch)",
+      "Lấy năm hiện tại trừ đi số năm TCN",
+      "Chia số năm TCN cho 100",
+      "Nhân năm hiện tại với 2"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Mốc TCN nằm trước năm 1 CN nên khoảng cách xấp xỉ bằng số năm TCN cộng năm hiện tại.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-014",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Khi so sánh hai mốc 2000 TCN và 208 TCN, sự kiện nào xảy ra sớm hơn?",
+    "options": [
+      "2000 TCN",
+      "208 TCN",
+      "Hai mốc xảy ra cùng năm",
+      "Không thể so sánh"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Trước Công nguyên tính lùi về quá khứ nên 2000 TCN cách xa hiện tại hơn và xảy ra sớm hơn 208 TCN.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-015",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Cư dân cổ đại ở châu Âu (như người La Mã) và phương Đông có điểm nào khác nhau trong cách làm lịch theo Bài 3?",
+    "options": [
+      "Nhiều cư dân phương Đông tính theo âm lịch, người La Mã và nhiều tộc người châu Âu tính theo dương lịch",
+      "Cả hai đều chỉ dùng lịch điện tử",
+      "Người La Mã không biết làm lịch",
+      "Phương Đông không có khái niệm tháng"
+    ],
+    "correctAnswer": 0,
+    "explanation": "SGK nêu sự hình thành âm lịch ở phương Đông và dương lịch ở La Mã, châu Âu.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-016",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Phát biểu nào đúng về mối quan hệ giữa thập kỉ, thế kỉ và thiên niên kỉ?",
+    "options": [
+      "1 thiên niên kỉ = 10 thế kỉ = 100 thập kỉ",
+      "1 thế kỉ = 10 thiên niên kỉ",
+      "1 thập kỉ = 100 năm",
+      "1 thiên niên kỉ = 100 năm"
+    ],
+    "correctAnswer": 0,
+    "explanation": "10 năm (thập kỉ), 100 năm (thế kỉ), 1 000 năm (thiên niên kỉ).",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-017",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "understanding",
+    "question": "Sự kiện 'người Ai Cập đã biết làm lịch vào khoảng thiên niên kỉ III TCN' nằm ở khoảng thời gian nào?",
+    "options": [
+      "Khoảng 3000 - 2001 TCN",
+      "Khoảng 1 - 1000 CN",
+      "Khoảng 1900 - 2000 CN",
+      "Sau năm 1000 TCN"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Thiên niên kỉ III TCN tính từ năm 3000 TCN đến hết năm 2001 TCN.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-018",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Năm 2026 thuộc thế kỉ nào và thiên niên kỉ nào?",
+    "options": [
+      "Thế kỉ XXI, thiên niên kỉ III",
+      "Thế kỉ XX, thiên niên kỉ II",
+      "Thế kỉ XXII, thiên niên kỉ III",
+      "Thế kỉ XIX, thiên niên kỉ II"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Từ 2001 đến 2100 là thế kỉ XXI (thuộc thiên niên kỉ III, từ 2001 đến 3000).",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-019",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Tính đến năm 2026, sự kiện nước Âu Lạc ra đời (khoảng năm 208 TCN) xảy ra cách đây khoảng bao nhiêu năm?",
+    "options": [
+      "Khoảng 2 234 năm",
+      "Khoảng 1 818 năm",
+      "Khoảng 208 năm",
+      "Khoảng 2 026 năm"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Khoảng cách xấp xỉ: 208 + 2026 = 2 234 năm.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 15",
+    "verified": true,
+    "subject": "lich-su"
+  },
+  {
+    "id": "HIS-6-003-020",
+    "grade": 6,
+    "lessonId": 3,
+    "textbook": "KNTT",
+    "edition": "2026",
+    "difficulty": "application",
+    "question": "Khi làm trục thời gian 5 năm gần đây của bản thân, em nên chọn cách trình bày nào để người xem dễ theo dõi nhất?",
+    "options": [
+      "Sắp xếp mốc năm tăng dần từ trái sang phải kèm tên sự kiện ngắn gọn",
+      "Ghi ngẫu nhiên không theo thứ tự năm",
+      "Chỉ ghi tháng mà bỏ năm",
+      "Trộn lẫn mốc tương lai chưa xảy ra"
+    ],
+    "correctAnswer": 0,
+    "explanation": "Trình tự thời gian tăng dần giúp nắm bắt diễn biến rõ ràng.",
+    "source": "SGK Lịch sử và Địa lí 6 - KNTT (2026), Bài 3, tr. 14-15",
+    "verified": true,
+    "subject": "lich-su"
+  }
+]
