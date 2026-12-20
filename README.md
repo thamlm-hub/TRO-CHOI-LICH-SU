@@ -169,4 +169,4 @@ cd history-quiz
 npm run build
 ```
 
-Build hiện tại đã thành công bằng Vite.
+Build hiện tại đã thành công bằng Vite./
